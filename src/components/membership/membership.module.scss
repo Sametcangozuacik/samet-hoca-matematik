@@ -3,83 +3,89 @@
 .memberShipSection {
     padding: 40px;
     font-family: $primary-font;
-    border-radius: 8px; // Kenarları yuvarlat
-    margin: 20px auto; // Üst ve alt boşluk
-    max-width: 1200px; // Maksimum genişlik
+    border-radius: 8px;
+    margin: 20px auto;
+    max-width: 1200px;
 
-    // Responsive tasarım için medya sorguları
     @media (max-width: 768px) {
-        padding: 20px; // Küçük ekranlarda iç boşluğu azalt
-        width: 90%; // Ekranın daha geniş kısmını kullan
+        padding: 20px;
+        width: 90%;
     }
 }
 
 .memberShipSectionHeading {
-    font-size: 2.5rem; /* Başlık boyutunu büyütür */
-    color: #333; /* Başlık rengi */
-    text-align: center; /* Ortalar */
-    font-weight: 700; /* Kalın yazı stili */
-    letter-spacing: 1px; /* Harfler arası boşluk */
-    padding-bottom: 20px; /* Alt kısımdan boşluk */
-    margin-bottom: 30px; /* Başlıktan sonra boşluk bırakır */
-    position: relative; /* Altındaki çizgiyi yerleştirmek için gerekli */
+    font-size: 2.5rem;
+    color: #333;
+    text-align: center;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+    position: relative;
 
-    // Responsive tasarım için medya sorguları
     @media (max-width: 768px) {
-        font-size: 2rem; // Küçük ekranlarda başlık boyutunu küçült
-        margin-bottom: 20px; // Alt boşluğu azalt
+        font-size: 2rem;
+        margin-bottom: 20px;
     }
 }
 
 .memberShipSectionContent {
-    display: flex; // Flexbox ile yan yana hizalama
-    align-items: center; // Dikey ortalama
-    justify-content: space-between; // İçeriklerin arasını aç
-    margin-top: 20px; // Üstten boşluk
-    gap: 20px; // İçerikler arasındaki boşluk
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 20px;
+    gap: 20px;
 
-    // Responsive tasarım için medya sorguları
+    img {
+        max-width: 420px; // 350px'ten 420px'e çıkarıldı
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        border-radius: 8px;
+    }
+
     @media (max-width: 768px) {
-        flex-direction: column; // Küçük ekranlarda dikey hizalama
-        align-items: center; // İçerikleri ortala
+        flex-direction: column;
+        align-items: center;
+
+        img {
+            max-width: 300px; // 260px'ten 300px'e çıkarıldı
+        }
     }
 }
 
 .memberShipSectionContentText {
-    max-width: 600px; // Metin içeriği için maksimum genişlik
-    margin-left: 20px; // Resim ile metin arasına boşluk ekler
+    max-width: 600px;
+    margin-left: 20px;
 
     @media (max-width: 768px) {
-        margin-left: 0; // Küçük ekranlarda soldan boşluğu kaldır
-        text-align: justify; // Metni ortala
-        margin-top: 20px; // Üstte boşluk ekle
+        margin-left: 0;
+        text-align: justify;
+        margin-top: 20px;
     }
 }
 
 .stepTitle {
-    font-size: 1.5rem; // Başlık boyutu
-    font-weight: 600; // Orta kalınlık
-    margin-bottom: 10px; // Altında boşluk
-    color: #0070f3; // Mavi renk
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #0070f3;
 
-    // Responsive tasarım için medya sorguları
     @media (max-width: 768px) {
-        font-size: 1.25rem; // Küçük ekranlarda başlık boyutunu küçült
+        font-size: 1.25rem;
     }
 }
 
-// Yerel bir sınıf ile paragraf stili
 .memberShipParagraph {
-    font-size: 1rem; // Metin boyutu
-    line-height: 1.6; // Satır aralığı
-    color: #555; // Metin rengi
-    margin-top: 10px; // Üstte boşluk
-    text-align: justify; // Metni iki yana yasla
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #555;
+    margin-top: 10px;
+    text-align: justify;
     font-weight: 600;
 
-    // Responsive tasarım için medya sorguları
     @media (max-width: 768px) {
-        font-size: 0.9rem; // Küçük ekranlarda metin boyutunu küçült
-        text-align: center; // Metni ortala
+        font-size: 0.9rem;
+        text-align: center;
     }
 }

@@ -184,7 +184,7 @@ export default function Footer() {
       <footer className={styles.footerBottom}>
         <div className={styles.footerBottomBox}>
           <p className={styles.footerBottomText}>
-            © 2025 Lokasyon Matematik. Tüm Hakları Saklıdır.
+            © 2026 Lokasyon Matematik. Tüm Hakları Saklıdır.
           </p>
         </div>
       </footer>
