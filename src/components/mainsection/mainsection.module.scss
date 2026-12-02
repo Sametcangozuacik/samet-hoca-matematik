@@ -1,157 +1,202 @@
 @use "../../app/_variables.scss" as vars;
 
-// Genel Animasyonlar
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+// Renk ve Efekt Değişkenleri
+$accent-neon: rgb(10, 255, 148);
+$surface-light: rgb(255, 254, 252);
+$ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+// Ortak Başlık Stili Mixin'i
+@mixin title-pill($bg-color, $font-size) {
+    font-size: $font-size;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    padding: 10px 22px;
+    border-radius: 16px;
+    text-align: center;
+    color: vars.$secondary-color;
+    background: $bg-color;
+    border: 2px solid $bg-color;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    margin: 0;
+    transition: transform 0.3s $ease-smooth, box-shadow 0.3s $ease-smooth;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+    }
 }
 
-@keyframes slideInLeft {
-    from { opacity: 0; transform: translateX(-50px); }
-    to { opacity: 1; transform: translateX(0); }
+// Temizlenmiş Giriş Animasyonları (Sadece opacity ve pozisyon odaklı)
+@keyframes slideUpFade {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-@keyframes rotateIn {
-    from { opacity: 0; transform: rotate(-10deg) scale(0.8); }
-    to { opacity: 1; transform: rotate(0deg) scale(1); }
+@keyframes imageReveal {
+    from {
+        opacity: 0;
+        transform: scale(0.94) translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
 }
 
-// Ana Konteyner: İçerik yukarıda ve ortalanmış
+// Ana Konteyner (Animasyon kaldırıldı, çakışma önlendi)
 .mainSection {
     display: flex;
     flex-direction: row;
-    align-items: flex-start;        // içerik yukarıda hizalı
-    justify-content: center;        // yatay ortalama
-    min-height: 70vh;
-    padding-top: 60px;              // üst boşluk
-    gap: 30px;
-    animation: fadeIn 1s ease-in-out;
-    padding-left: 15px;
-    padding-right: 15px;
+    align-items: center;
+    justify-content: center;
+    min-height: 75vh;
+    padding: 60px 20px;
+    gap: 32px;
     box-sizing: border-box;
 }
 
-// İçerik Kutusu
+// İçerik Kutusu (Kapsayıcı animasyonu kaldırıldı, yakınlık korundu)
 .mainSectionBox {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 100px;
-    padding: 20px;
-    animation: slideInLeft 1s ease-in-out;
+    gap: clamp(24px, 3.5vw, 48px);
+    padding: 24px;
     width: 100%;
-    max-width: 1200px;
+    max-width: 1100px;
     flex-wrap: wrap;
 
     @media (max-width: 768px) {
         flex-direction: column;
-        gap: 20px;
-        padding: 10px;
+        justify-content: center;
+        text-align: center;
+        gap: 24px;
+        padding: 12px;
     }
 }
 
-/* Başlıklar */
-.mainSectionTitleOne,
-.mainSectionTitleTwo,
-.mainSectionTitleThree {
-    font-weight: 700;
-    padding: 8px 15px;
-    border-radius: 15px;
-    text-align: center;
-    color: vars.$secondary-color;
-    margin: 0;
-
-    @media (max-width: 1024px) {
-        font-size: 2rem;
-    }
-
-    @media (max-width: 768px) {
-        font-size: 1.7rem;
-        letter-spacing: 1px;
-    }
-
-    @media (max-width: 480px) {
-        font-size: 1.5rem;
-        letter-spacing: 0.8px;
-    }
-}
-
+// Başlıklar (Sırayla alttan yumuşak geliş)
 .mainSectionTitleOne {
-    font-size: 3rem;
-    background: rgb(10, 255, 148);
-    border: 2px solid rgb(10, 255, 148);
+    @include title-pill($accent-neon, clamp(1.8rem, 4vw, 3rem));
+    position: relative;
+    z-index: 2;
+    animation: slideUpFade 0.65s $ease-smooth 0.05s both;
 }
 
-.mainSectionTitleTwo,
+.mainSectionTitleTwo {
+    @include title-pill($surface-light, clamp(1.5rem, 3.2vw, 2.4rem));
+    margin-top: -8px;
+    position: relative;
+    z-index: 1;
+    animation: slideUpFade 0.65s $ease-smooth 0.15s both;
+}
+
 .mainSectionTitleThree {
-    font-size: 2.5rem;
-    background: rgb(255, 254, 252);
-    border: 2px solid rgb(255, 254, 252);
-    margin-top: -10px;
+    @include title-pill($surface-light, clamp(1.5rem, 3.2vw, 2.4rem));
+    margin-top: -8px;
+    position: relative;
+    z-index: 1;
+    animation: slideUpFade 0.65s $ease-smooth 0.25s both;
 }
 
-// Paragraf
+// Paragraf (Başlıklardan hemen sonra gelir)
 .mainP {
-    font-size: 1rem;
+    font-size: clamp(0.95rem, 1.2vw, 1.05rem);
     font-weight: 500;
+    line-height: 1.65;
     color: vars.$secondary-color;
     text-align: start;
-    border-radius: 15px;
     max-width: 480px;
-    margin: 1.5rem 0;
+    margin: 1.75rem 0;
+    opacity: 0.9;
+    animation: slideUpFade 0.65s $ease-smooth 0.35s both;
 
     @media (max-width: 768px) {
-        font-size: 0.8rem;
-        letter-spacing: 1px;
+        text-align: center;
         max-width: 100%;
-    }
-
-    @media (max-width: 480px) {
-        font-size: 0.7rem;
-        letter-spacing: 0.8px;
+        margin: 1.25rem 0;
     }
 }
 
-// Resim Animasyonu
+// Görsel (Dönme kaldırıldı, temiz ölçeklenme ve hover)
 .mainSectionImage {
-    max-width: 500px;
-    max-height: 600px;
-    border-radius: 15%;
-    animation: rotateIn 1.2s ease-in-out;
+    width: 100%;
+    max-width: 460px;
+    max-height: 560px;
+    object-fit: cover;
+    border-radius: 28px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.14);
+    animation: imageReveal 0.85s $ease-smooth 0.2s both;
+    transition: transform 0.35s $ease-smooth, box-shadow 0.35s $ease-smooth;
+
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 28px 55px rgba(10, 255, 148, 0.25);
+    }
 
     @media (max-width: 768px) {
         display: none;
     }
 }
 
-// Buton Stilleri
+// Buton Stilleri (En son belirir, hover ile çakışmaz)
 .mainSectionButton {
-    border: 2px solid vars.$secondary-color;
-    color: vars.$secondary-color;
-    padding: 10px 20px;
-    border-radius: 10px;
-    font-weight: 600;
-    text-align: center;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.3s ease;
+    gap: 8px;
+    padding: 12px 28px;
+    border: 2px solid vars.$secondary-color;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
     text-decoration: none;
-    background-color: rgba(255, 255, 255, 0.5);
-    backdrop-filter: blur(5px);
-    max-width: 140px;
+    color: vars.$secondary-color;
+    background-color: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     cursor: pointer;
-    animation: fadeIn 0.8s ease-in-out;
+    animation: slideUpFade 0.65s $ease-smooth 0.45s both;
+    transition: background-color 0.25s $ease-smooth,
+                border-color 0.25s $ease-smooth,
+                transform 0.25s $ease-smooth,
+                box-shadow 0.25s $ease-smooth;
 
     &:hover {
-        background-color: rgba(255, 255, 255, 0.7);
-        color: vars.$primary-color;
-        transform: scale(1.05);
-        box-shadow: 0 0 15px rgba(10, 255, 148, 0.7);
+        background-color: $accent-neon;
+        border-color: $accent-neon;
+        color: vars.$secondary-color;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 24px rgba(10, 255, 148, 0.45);
     }
 
     &:active {
-        transform: scale(1);
-        box-shadow: none;
+        transform: translateY(0) scale(0.98);
+        box-shadow: 0 4px 10px rgba(10, 255, 148, 0.3);
+    }
+
+    &:focus-visible {
+        outline: 3px solid $accent-neon;
+        outline-offset: 3px;
+    }
+}
+
+// Erişilebilirlik: Hareket azaltma tercihi olan cihazlarda animasyonları kapatır
+@media (prefers-reduced-motion: reduce) {
+    .mainSectionTitleOne,
+    .mainSectionTitleTwo,
+    .mainSectionTitleThree,
+    .mainP,
+    .mainSectionImage,
+    .mainSectionButton {
+        animation: none !important;
+        transition: none !important;
     }
 }
