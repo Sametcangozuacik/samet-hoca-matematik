@@ -8,27 +8,27 @@ export default function MainTable() {
   const [abilities] = useState([
     {
       name: "İlköğretim Matematik",
-      image: "/maintable/maintabloone.svg"
+      image: "/maintable/maintabloone.svg",
     },
     {
       name: "Ortaokul Matematik",
-      image: "/maintable/maintablotwo.svg"
+      image: "/maintable/maintablotwo.svg",
     },
     {
       name: "Lise Matematik",
-      image: "/maintable/maintablothree.svg"
+      image: "/maintable/maintablothree.svg",
     },
     {
-      name: "Kpss Matematik",
-      image: "/maintable/maintablofour.svg"
+      name: "KPSS Matematik",
+      image: "/maintable/maintablofour.svg",
     },
     {
       name: "Üniversite Matematik",
-      image: "/maintable/maintablofive.svg"
+      image: "/maintable/maintablofive.svg",
     },
     {
-      name: "Yks Matematik",
-      image: "/maintable/maintablosix.svg"
+      name: "YKS Matematik",
+      image: "/maintable/maintablosix.svg",
     },
   ]);
 
@@ -46,7 +46,7 @@ export default function MainTable() {
               width={48}
               height={48}
               className={styles.abilityImage}
-              priority={index < 3} // İlk 3 ikon için öncelikli yükleme
+              priority={index < 3}
             />
             <p className={styles.abilityName}>{name}</p>
           </div>
