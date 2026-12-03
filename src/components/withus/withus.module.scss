@@ -2,6 +2,7 @@
 @use "../../app/_variables.scss" as *;
 
 .withus {
+  box-sizing: border-box;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -35,7 +36,7 @@
     pointer-events: none;
   }
 
-  /* 2. EFEKT: Nefes Alan Renkli Işık Küreleri (Ambient Glow) */
+  /* 2. EFEKT: Nefes Alan Renkli Işık Küreleri */
   &::after {
     content: "";
     position: absolute;
@@ -47,23 +48,21 @@
     pointer-events: none;
   }
 
-  /* İçeriklerin arka plan katmanlarının üzerinde kalması için */
   > * {
     position: relative;
     z-index: 2;
   }
 
-  /* Başlık Stili & Genişleyen Alt Çizgi Efekti */
   h1 {
     font-family: $primary-font;
-    font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+    font-size: clamp(1.75rem, 3.6vw, 2.85rem);
     font-weight: 800;
     color: $secondary-color;
     letter-spacing: -0.02em;
     line-height: 1.25;
     margin: 0 0 1.4rem;
     max-width: 860px;
-    animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+    animation: fadeIn 0.8s ease 0.15s both;
 
     &::after {
       content: "";
@@ -81,32 +80,38 @@
     }
   }
 
-  /* Açıklama Metni */
   p {
     font-family: $primary-font;
-    font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+    font-size: clamp(1rem, 1.8vw, 1.25rem);
     color: rgba($secondary-color, 0.8);
     line-height: 1.75;
     max-width: 740px;
     margin: 0 0 2.5rem;
-    animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+    animation: fadeIn 0.8s ease 0.3s both;
   }
 
   @media (max-width: 768px) {
-    padding: 3.75rem 1.25rem;
+    padding: 3.5rem 1.25rem;
     margin: 1.5rem 1rem;
     border-radius: 24px;
   }
+
+  @media (max-width: 480px) {
+    padding: 2.75rem 1rem;
+    margin: 1rem 0.75rem;
+    border-radius: 20px;
+  }
 }
 
-/* 3. EFEKT: Havada Süzülen Logo (Floating Animation) */
+/* 3. EFEKT: Havada Süzülen Logo */
 .withusLogo {
   max-width: 240px;
+  width: 100%;
   height: auto;
   margin-bottom: 1.85rem;
   filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.1));
   animation: 
-    fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both,
+    fadeIn 0.8s ease both,
     floatLogo 4.5s ease-in-out 0.8s infinite;
   transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.4s ease;
 
@@ -121,17 +126,21 @@
   }
 }
 
-/* 4. EFEKT: Parıltı Geçişli ve Nabız Efektli Buton */
+/* 4. EFEKT: Responsive & Çakışmasız Buton */
 .mainSectionBoxButton {
+  box-sizing: border-box;
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.65rem;
-  padding: 1.05rem 2.5rem;
+  min-height: 52px;
+  padding: 0.95rem 2.4rem;
   font-family: $primary-font;
   font-size: 1.05rem;
   font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
   letter-spacing: 0.3px;
   color: #ffffff;
   background: linear-gradient(
@@ -145,9 +154,14 @@
   overflow: hidden;
   cursor: pointer;
   animation: 
-    fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both,
+    fadeIn 0.8s ease 0.45s both,
     btnPulse 3s infinite 1.5s;
-  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.3s ease;
 
   /* Işık Hüzmesi Katmanı */
   &::before {
@@ -165,6 +179,7 @@
     );
     transform: skewX(-25deg);
     transition: left 0.65s ease;
+    pointer-events: none;
   }
 
   &:hover {
@@ -172,8 +187,8 @@
     background: $primary-color;
     color: $secondary-color;
     border-color: $secondary-color;
-    transform: translateY(-5px) scale(1.03);
-    box-shadow: 0 16px 34px rgba($primary-color, 0.4);
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 14px 30px rgba($primary-color, 0.4);
 
     &::before {
       left: 150%;
@@ -185,23 +200,34 @@
     box-shadow: 0 6px 15px rgba($secondary-color, 0.25);
   }
 
+  /* Tablet & Büyük Mobil */
   @media (max-width: 768px) {
-    padding: 0.9rem 1.85rem;
-    font-size: 0.95rem;
+    min-height: 48px;
+    padding: 0.85rem 2rem;
+    font-size: 0.98rem;
+    width: auto;
+    max-width: 100%;
+  }
+
+  /* Küçük Mobil (480px ve altı) */
+  @media (max-width: 480px) {
+    display: flex;
     width: 100%;
-    max-width: 290px;
+    max-width: 280px;
+    margin: 0 auto;
+    padding: 0.85rem 1.25rem;
+    font-size: 0.92rem;
+    border-radius: 14px;
   }
 }
 
 /* === KEYFRAME ANİMASYONLARI === */
-@keyframes fadeUp {
+@keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(24px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
@@ -239,7 +265,7 @@
     box-shadow: 0 10px 25px rgba($secondary-color, 0.25), 0 0 0 0 rgba($primary-color, 0.45);
   }
   70% {
-    box-shadow: 0 10px 25px rgba($secondary-color, 0.25), 0 0 0 12px rgba($primary-color, 0);
+    box-shadow: 0 10px 25px rgba($secondary-color, 0.25), 0 0 0 10px rgba($primary-color, 0);
   }
   100% {
     box-shadow: 0 10px 25px rgba($secondary-color, 0.25), 0 0 0 0 rgba($primary-color, 0);
