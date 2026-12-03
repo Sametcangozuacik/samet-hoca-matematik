@@ -1,4 +1,4 @@
-@use "../../app/_variables.scss" as vars;
+ @use "../../app/_variables.scss" as vars;
 
 // Renk ve Efekt Değişkenleri
 $accent-neon: rgb(10, 255, 148);
@@ -25,9 +25,15 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
         transform: translateY(-2px);
         box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
     }
+
+    @media (max-width: 768px) {
+        margin-left: auto;
+        margin-right: auto;
+        max-width: 100%;
+    }
 }
 
-// Temizlenmiş Giriş Animasyonları (Sadece opacity ve pozisyon odaklı)
+// Temizlenmiş Giriş Animasyonları
 @keyframes slideUpFade {
     from {
         opacity: 0;
@@ -50,19 +56,26 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     }
 }
 
-// Ana Konteyner (Animasyon kaldırıldı, çakışma önlendi)
+// Ana Konteyner
 .mainSection {
     display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: center;
+    width: 100%;
     min-height: 75vh;
     padding: 60px 20px;
     gap: 32px;
     box-sizing: border-box;
+
+    @media (max-width: 768px) {
+        flex-direction: column;
+        padding: 40px 16px;
+        min-height: auto;
+    }
 }
 
-// İçerik Kutusu (Kapsayıcı animasyonu kaldırıldı, yakınlık korundu)
+// İçerik Kutusu
 .mainSectionBox {
     display: flex;
     align-items: center;
@@ -71,18 +84,35 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     padding: 24px;
     width: 100%;
     max-width: 1100px;
+    margin: 0 auto;
     flex-wrap: wrap;
+    box-sizing: border-box;
+
+    // İçteki sol metin sarmalayıcı div'i mobilde tam ortalar
+    > div {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+        @media (max-width: 768px) {
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            width: 100%;
+        }
+    }
 
     @media (max-width: 768px) {
         flex-direction: column;
+        align-items: center;
         justify-content: center;
         text-align: center;
-        gap: 24px;
-        padding: 12px;
+        gap: 20px;
+        padding: 0;
     }
 }
 
-// Başlıklar (Sırayla alttan yumuşak geliş)
+// Başlıklar
 .mainSectionTitleOne {
     @include title-pill($accent-neon, clamp(1.8rem, 4vw, 3rem));
     position: relative;
@@ -106,7 +136,7 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     animation: slideUpFade 0.65s $ease-smooth 0.25s both;
 }
 
-// Paragraf (Başlıklardan hemen sonra gelir)
+// Paragraf
 .mainP {
     font-size: clamp(0.95rem, 1.2vw, 1.05rem);
     font-weight: 500;
@@ -120,12 +150,13 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
     @media (max-width: 768px) {
         text-align: center;
-        max-width: 100%;
-        margin: 1.25rem 0;
+        max-width: 440px;
+        width: 100%;
+        margin: 1.25rem auto;
     }
 }
 
-// Görsel (Dönme kaldırıldı, temiz ölçeklenme ve hover)
+// Görsel
 .mainSectionImage {
     width: 100%;
     max-width: 460px;
@@ -146,7 +177,7 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     }
 }
 
-// Buton Stilleri (En son belirir, hover ile çakışmaz)
+// Buton Stilleri
 .mainSectionButton {
     display: inline-flex;
     align-items: center;
@@ -186,9 +217,14 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
         outline: 3px solid $accent-neon;
         outline-offset: 3px;
     }
+
+    @media (max-width: 768px) {
+        margin: 0 auto;
+        align-self: center;
+    }
 }
 
-// Erişilebilirlik: Hareket azaltma tercihi olan cihazlarda animasyonları kapatır
+// Erişilebilirlik
 @media (prefers-reduced-motion: reduce) {
     .mainSectionTitleOne,
     .mainSectionTitleTwo,
