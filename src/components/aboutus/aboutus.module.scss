@@ -1,32 +1,93 @@
 @use "../../app/_variables.scss" as *;
 
 .aboutUs {
-  border: 2px solid $secondary-color; // Kenar çizgisi
-  color: $secondary-color; // Metin rengi
-  padding: 2rem; // İç boşluk
-  border-radius: 12px; // Daha yuvarlak kenarlar
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1); // Hafif gölgelendirme
-  max-width: 1000px; // Daha geniş bir maksimum genişlik
-  background-color: #f9f9f9; // Arka plan rengi
-  margin: 0 auto; // Ortaya hizalama
-  transition: box-shadow 0.3s ease, transform 0.3s ease; // Geçiş efektleri
-
-  h1 {
-    font-size: 2.2rem; // Başlık boyutu
-    color: $primary-color; // Başlık rengi
-    margin-bottom: 1rem; // Alt boşluk
-    text-align: center; // Ortaya hizalama
+    position: relative;
+    width: calc(100% - 32px);
+    max-width: 1000px;
+    margin: clamp(24px, 4vw, 48px) auto;
+    padding: clamp(24px, 5vw, 56px) clamp(20px, 5vw, 60px);
     font-family: $primary-font;
-    font-weight: bold; // Başlık için kalın yazı tipi
-  }
+    background: #ffffff;
+    border-radius: clamp(16px, 2.5vw, 24px);
+    border: 1px solid rgba($secondary-color, 0.12);
+    box-shadow: 
+        0 20px 40px -15px rgba(15, 23, 42, 0.07),
+        0 4px 12px rgba(0, 0, 0, 0.03);
+    box-sizing: border-box;
+    overflow: hidden;
 
-  p {
-    font-size: 1.1rem; // Paragraf yazı boyutu
-    line-height: 1.8; // Satır aralığı
-    text-align: justify; // Yazı hizalama
-    color: $secondary-color; // Paragraf metin rengi
-    font-family: $primary-font;
-    margin: 0; // Paragraflar arasında boşluk bırakma
-    padding: 0.5rem 0; // Paragraflara iç boşluk ekleme
-  }
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, $primary-color, lighten($primary-color, 18%));
+    }
+
+    h1 {
+        position: relative;
+        font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+        color: $primary-color;
+        margin: 0 auto clamp(24px, 4vw, 36px);
+        padding-bottom: 16px;
+        text-align: center;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+
+        &::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 56px;
+            height: 3px;
+            border-radius: 2px;
+            background: rgba($primary-color, 0.35);
+        }
+    }
+
+    p {
+        position: relative;
+        font-size: clamp(0.96rem, 1.5vw, 1.08rem);
+        line-height: 1.85;
+        text-align: left;
+        color: $secondary-color;
+        margin: 0 0 22px;
+        padding: 0 0 0 22px;
+        font-weight: 450;
+
+        // Satır başı noktası (Asılı madde işareti hizalaması)
+        &::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            top: -2px;
+            color: $primary-color;
+            font-weight: 800;
+            font-size: 1.35em;
+            line-height: 1.45;
+        }
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    @media (max-width: 768px) {
+        width: calc(100% - 20px);
+
+        p {
+            line-height: 1.75;
+            margin-bottom: 18px;
+            padding-left: 18px;
+
+            &::before {
+                font-size: 1.25em;
+            }
+        }
+    }
 }

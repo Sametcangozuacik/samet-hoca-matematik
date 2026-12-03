@@ -3,109 +3,247 @@
     justify-content: center;
     align-items: flex-start;
     min-height: 100vh;
-    padding: 40px;
-  }
-  
-  .oursContainer {
+    padding: clamp(20px, 4vw, 48px) clamp(12px, 3vw, 40px);
+    box-sizing: border-box;
+}
+
+.oursContainer {
     width: 100%;
     max-width: 1200px;
-    border-radius: 15px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: clamp(14px, 2vw, 20px);
+    box-shadow: 
+        0 20px 40px -15px rgba(15, 23, 42, 0.08),
+        0 0 0 1px rgba(15, 23, 42, 0.05);
     overflow: hidden;
-    transition: transform 0.3s ease;
-  
-  }
-  
-  .oursContent {
-    padding: 20px;
-    background-color: #0070f3; /* Ana renk */
-    color: white;
+    box-sizing: border-box;
+    animation: containerReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.oursContent {
+    padding: clamp(16px, 3vw, 24px);
+    background: linear-gradient(135deg, #0070f3 0%, #005bb5 50%, #004494 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 10s ease infinite; // Arka planda yavaşça nefes alan renk geçişi
+    color: #ffffff;
     text-align: center;
     position: relative;
-  }
-  
-  .oursContentLinkBox {
+    overflow: hidden;
+}
+
+.oursContentLinkBox {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
+    align-items: center;
+    gap: clamp(8px, 2vw, 24px);
     margin: 0;
     padding: 0;
-    list-style-type: none;
-  
+    list-style: none;
+
     li {
-      margin: 0 15px;
+        margin: 0;
+        // Menü elemanlarının sırayla (stagger) yukarı süzülerek gelmesi
+        animation: itemSlideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+
+        @for $i from 1 through 6 {
+            &:nth-child(#{$i}) {
+                animation-delay: #{$i * 0.07}s;
+            }
+        }
     }
-  }
-  
-  .oursContentLink {
+}
+
+.oursContentLink {
     background: transparent;
     border: none;
-    color: white;
-    font-size: 1.2rem;
-    font-weight: bold;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: clamp(1rem, 1.8vw, 1.15rem);
+    font-weight: 600;
     padding: 10px 20px;
+    border-radius: 10px;
     cursor: pointer;
     position: relative;
-    transition: color 0.3s ease;
-  
+    overflow: hidden; // Shimmer (ışık süzmesi) efekti için gerekli
+    transition: 
+        color 0.3s ease,
+        background-color 0.3s ease,
+        transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); // Yaylanmalı (spring) kalkış
+
+    // Butonun üzerinden kayan ince parlama ışığı (Shimmer)
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 60%;
+        height: 100%;
+        background: linear-gradient(
+            120deg,
+            transparent,
+            rgba(255, 255, 255, 0.28),
+            transparent
+        );
+        transform: skewX(-25deg);
+        transition: left 0.6s ease;
+        pointer-events: none;
+    }
+
+    // Yaylanarak açılan turuncu alt çizgi
     &::after {
-      content: '';
-      display: block;
-      height: 3px;
-      width: 0;
-      background: #f5a623;
-      transition: width 0.3s ease;
-      position: absolute;
-      bottom: -5px;
-      left: 50%;
-      transform: translateX(-50%);
+        content: "";
+        display: block;
+        height: 3px;
+        width: 70%;
+        background: #f5a623;
+        border-radius: 2px;
+        position: absolute;
+        bottom: 3px;
+        left: 50%;
+        transform: translateX(-50%) scaleX(0);
+        transform-origin: center;
+        transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-  
+
     &:hover {
-      color: #f5a623;
-  
-      &::after {
-        width: 100%;
-      }
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.14);
+        transform: translateY(-2px); // Üzerine gelince hafifçe yukarı kalkar
+
+        &::before {
+            left: 140%; // Işık soldan sağa kayar
+        }
+
+        &::after {
+            transform: translateX(-50%) scaleX(1);
+        }
     }
-  }
-  
-  .componentContainer {
-    padding: 30px;
-    color: #333;
-    border-top: 1px solid #eaeaea;
-    transition: all 0.3s ease-in-out;
-  
+
+    // Tıklama anında fiziksel basılma tepkisi
+    &:active {
+        transform: translateY(0) scale(0.96);
+    }
+
+    // Aktif seçili sekme
+    &.active {
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.2);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+
+        &::after {
+            transform: translateX(-50%) scaleX(1);
+            box-shadow: 0 0 8px rgba(245, 166, 35, 0.7);
+        }
+    }
+
+    &:focus-visible {
+        outline: 2px solid #f5a623;
+        outline-offset: 2px;
+    }
+}
+
+.componentContainer {
+    padding: clamp(20px, 4vw, 40px);
+    color: #334155;
+    border-top: 1px solid #e2e8f0;
+    box-sizing: border-box;
+    animation: contentFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+
     h2 {
-      font-size: 1.8rem;
-      margin-bottom: 20px;
-      color: #0070f3;
+        font-size: clamp(1.4rem, 2.8vw, 1.85rem);
+        font-weight: 700;
+        margin: 0 0 18px;
+        color: #0070f3;
+        letter-spacing: -0.02em;
     }
-  
+
     p {
-      font-size: 1rem;
-      line-height: 1.5;
-      margin: 10px 0;
+        font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+        line-height: 1.7;
+        margin: 0 0 14px;
+        color: #475569;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
     }
-  }
-  
-  /* Mobil cihazlara uygun yapı */
-  @media (max-width: 768px) {
+}
+
+/* Keyframe Animasyonları */
+@keyframes containerReveal {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes itemSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes contentFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Mobil cihazlara uygun yapı */
+@media (max-width: 768px) {
     .oursContentLinkBox {
-      flex-direction: column;
-      align-items: center;
+        flex-direction: column;
+        width: 100%;
+        gap: 8px;
+
+        li {
+            width: 100%;
+            max-width: 320px;
+        }
     }
-  
+
     .oursContentLink {
-      margin-bottom: 10px;
+        width: 100%;
+        padding: 12px 16px;
+        text-align: center;
     }
-  
-    .oursContainer {
-      margin: 10px;
-      border-radius: 10px;
-    }
-  
+}
+
+/* Hareket hassasiyeti olan kullanıcılar için erişilebilirlik */
+@media (prefers-reduced-motion: reduce) {
+    .oursContainer,
+    .oursContent,
+    .oursContentLinkBox li,
+    .oursContentLink,
     .componentContainer {
-      padding: 20px;
+        animation: none !important;
+        transition: none !important;
     }
-  }
-  
+}
