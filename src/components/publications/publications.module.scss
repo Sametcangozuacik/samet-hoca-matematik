@@ -7,92 +7,138 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  
+
   @media (max-width: 768px) {
-    margin: 60px 16px;
-    padding: 0 12px;
+    margin: 60px auto;
+    padding: 0 16px;
   }
 
   @media (max-width: 480px) {
-    margin: 40px 8px;
+    margin: 40px auto;
+    padding: 0 12px;
   }
 }
 
 .title {
-  font-size: 2.75rem;
+  font-size: 2.5rem;
   font-weight: 700;
   text-align: center;
-  margin-bottom: 60px;
+  margin-bottom: 52px;
   color: $secondary-color;
-  letter-spacing: 1.5px;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  letter-spacing: 1px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
 
   @media (max-width: 768px) {
     font-size: 2rem;
-    margin-bottom: 40px;
+    margin-bottom: 36px;
   }
 
   @media (max-width: 480px) {
-    font-size: 1.75rem;
-    margin-bottom: 30px;
+    font-size: 1.65rem;
+    margin-bottom: 28px;
   }
 }
 
 .publicationsBox {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 32px;
-  padding: 0 12px;
+  grid-template-columns: repeat(4, 1fr); // Masaüstünde sabit 4 sütun
+  gap: 24px;
   width: 100%;
-  max-width: 1100px;
-  justify-content: center;
+  max-width: 1060px;
 
-  @media (max-width: 768px) {
-    gap: 24px;
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(2, 1fr); // Tabletlerde 2 sütun
+    gap: 18px;
   }
 
   @media (max-width: 480px) {
-    gap: 16px;
+    grid-template-columns: repeat(2, 1fr); // Mobilde 2 sütun
+    gap: 14px;
   }
 }
 
-.publicationsBoxLogo {
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(14, 165, 233, 0.15));
-  backdrop-filter: blur(20px);
-  border-radius: 20px;
-  padding: 30px 24px;
-  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.12);
-  border: 1.5px solid rgba(255, 255, 255, 0.5);
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-  cursor: pointer;
+.logoCard {
+  position: relative;
+  overflow: hidden;
+  height: 105px;
+  background: linear-gradient(
+    135deg,
+    rgba(56, 189, 248, 0.22),
+    rgba(14, 165, 233, 0.1)
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 18px;
+  padding: 20px 24px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.09);
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
   display: flex;
   align-items: center;
   justify-content: center;
-  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.1));
+  cursor: pointer;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
 
-  &:hover {
-    transform: translateY(-8px) scale(1.08);
-    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.18);
-    border-color: rgba(56, 189, 248, 0.8);
-    filter: drop-shadow(0 4px 10px rgba(56,189,248,0.35));
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle at top left,
+      rgba(255, 255, 255, 0.45),
+      transparent 70%
+    );
+    opacity: 0.6;
+    pointer-events: none;
   }
 
-  img {
-    max-width: 180px;
-    height: auto;
+  &:hover {
+    transform: translateY(-6px);
+    background: linear-gradient(
+      135deg,
+      rgba(56, 189, 248, 0.3),
+      rgba(14, 165, 233, 0.18)
+    );
+    box-shadow: 0 20px 40px rgba(14, 165, 233, 0.18);
+    border-color: rgba(56, 189, 248, 0.85);
 
-    @media (max-width: 480px) {
-      max-width: 140px;
+    .publicationsBoxLogo {
+      transform: scale(1.05);
+      filter: drop-shadow(0 4px 10px rgba(56, 189, 248, 0.25));
     }
   }
 
   @media (max-width: 768px) {
-    padding: 24px 16px;
-    max-width: 100%;
-    margin: 0 auto;
+    height: 90px;
+    padding: 16px 18px;
   }
 
   @media (max-width: 480px) {
-    padding: 20px 12px;
+    height: 80px;
+    padding: 14px;
+    border-radius: 14px;
+  }
+}
+
+.publicationsBoxLogo {
+  width: auto;
+  height: auto;
+  max-width: 135px;
+  max-height: 44px;
+  object-fit: contain;
+  transition: transform 0.3s ease, filter 0.3s ease;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.08));
+
+  @media (max-width: 768px) {
+    max-width: 115px;
+    max-height: 38px;
+  }
+
+  @media (max-width: 480px) {
+    max-width: 95px;
+    max-height: 32px;
   }
 }
