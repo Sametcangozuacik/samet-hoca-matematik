@@ -6,16 +6,12 @@ import styles from "./globals.module.scss";
 
 const inter = Inter({ subsets: ["latin"] });
 
-// ✅ Metadata API (Next.js 13+)
 export const metadata = {
   title: "Lokasyon Matematik | Ankara Matematik Özel Ders",
   description:
     "Ankara’da birebir matematik özel dersiyle başarıya ulaşın. TYT, AYT, LGS ve KPSS için deneyimli öğretmenlerle özel ders fırsatı.",
   keywords:
     "matematik özel ders, Ankara özel ders, LGS, AYT, TYT, KPSS, birebir ders, özel matematik dersi",
-  verification: {
-    google: "QAtb7knyIzq3uGuvSkZebkQhMNgZj7OB4pFaq3E7bgI",
-  },
   openGraph: {
     title: "Lokasyon Matematik | Matematik Özel Ders Ankara",
     description:
@@ -49,6 +45,12 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="tr" className={styles.root}>
+      <head>
+        <meta
+          name="google-site-verification"
+          content="QAtb7knyIzq3uGuvSkZebkQhMNgZj7OB4pFaq3E7bgI"
+        />
+      </head>
       <body className={inter.className}>
         {/* ✅ JSON-LD Schema (Google için) */}
         <Script
