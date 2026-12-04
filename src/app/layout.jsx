@@ -24,7 +24,7 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "https://lokasyonmatematik.com/header/sametmathsicon.png", // PNG olmalı!
+        url: "https://lokasyonmatematik.com/header/sametmathsicon.png",
         width: 1200,
         height: 630,
         alt: "Lokasyon Matematik Logo",
