@@ -59,8 +59,6 @@ export default function Home() {
           <MainSection />
           <Membership />
           <MainTable />
-          <DemoLesson />
-          <Publications />
           <FixedIcons />
           <WithUs />
           <JoinUs />
