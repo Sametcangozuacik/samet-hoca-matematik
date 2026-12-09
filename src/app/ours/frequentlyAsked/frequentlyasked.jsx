@@ -184,7 +184,6 @@ export default function FrequentlyAsked({
 
     const searchInputRef = useRef(null);
 
-    // WhatsApp link üretici (Genel veya soruya özel mesaj için)
     const buildWhatsappUrl = useCallback(
         (customText) => {
             const cleanPhone = whatsappPhone.replace(/\D/g, "");
@@ -196,7 +195,6 @@ export default function FrequentlyAsked({
 
     const defaultWhatsappUrl = useMemo(() => buildWhatsappUrl(), [buildWhatsappUrl]);
 
-    // 1. Klavye kısayolu: '/' tuşuna basınca arama kutusuna odaklan
     useEffect(() => {
         const handleKeyDown = (e) => {
             const tag = e.target.tagName.toLowerCase();
@@ -209,7 +207,6 @@ export default function FrequentlyAsked({
         return () => window.removeEventListener("keydown", handleKeyDown);
     }, []);
 
-    // 2. URL Hash (#soru-id) ile sayfa açıldığında ilgili soruyu otomatik aç ve kaydır
     useEffect(() => {
         const hash = window.location.hash.replace("#", "");
         if (!hash) return;
@@ -279,7 +276,6 @@ export default function FrequentlyAsked({
         });
     }, [items, selectedCategory, searchQuery]);
 
-    // Arama veya kategori seçili değilse sayfalama (Daha Fazla Göster) uygula
     const isFiltering = selectedCategory !== "all" || searchQuery.trim() !== "";
     const visibleFaqs = useMemo(() => {
         if (isFiltering || showAll) return filteredFaqs;
@@ -368,7 +364,6 @@ export default function FrequentlyAsked({
                 </aside>
 
                 <div className={styles.rightColumn}>
-                    {/* Arama Alanı + Kısayol İpucu */}
                     <div className={styles.searchWrapper}>
                         <label htmlFor="faq-search-input" className={styles.srOnly}>
                             Sıkça sorulan sorularda ara
@@ -412,7 +407,6 @@ export default function FrequentlyAsked({
                             )}
                         </div>
 
-                        {/* Hızlı Arama Etiketleri */}
                         <div className={styles.popularTags}>
                             <span className={styles.popularLabel}>Popüler aramalar:</span>
                             {popularTags.map((tag) => (
@@ -438,7 +432,6 @@ export default function FrequentlyAsked({
                         </div>
                     </div>
 
-                    {/* Kategori Sekmeleri */}
                     <div className={styles.toolbar}>
                         <div
                             className={styles.categoryTabs}
@@ -478,7 +471,6 @@ export default function FrequentlyAsked({
                         )}
                     </div>
 
-                    {/* Sorular Listesi */}
                     <div
                         className={styles.frequentlyAskedContainer}
                         aria-live="polite"
@@ -564,7 +556,6 @@ export default function FrequentlyAsked({
                                                         />
                                                     </p>
 
-                                                    {/* Cevap Altı Etkileşim ve WhatsApp Çubuğu */}
                                                     <div className={styles.answerFooter}>
                                                         <a
                                                             href={
@@ -601,7 +592,7 @@ export default function FrequentlyAsked({
                         ) : (
                             <div className={styles.emptyState}>
                                 <p>
-                                    "<strong>{searchQuery}</strong>" aramasına uygun bir soru bulunamadı.
+                                    &quot;<strong>{searchQuery}</strong>&quot; aramasına uygun bir soru bulunamadı.
                                 </p>
                                 <button type="button" onClick={handleResetFilters}>
                                     Filtreleri Temizle ve Tümünü Göster
@@ -610,7 +601,6 @@ export default function FrequentlyAsked({
                         )}
                     </div>
 
-                    {/* Daha Fazla Göster / Daralt Butonu */}
                     {!isFiltering && filteredFaqs.length > initialVisibleCount && (
                         <div className={styles.loadMoreWrapper}>
                             <button
