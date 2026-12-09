@@ -1,7 +1,8 @@
 "use client";
 import React, { useState } from "react";
-import emailjs from '@emailjs/browser';
-import Image from 'next/image';
+import emailjs from "@emailjs/browser";
+import Image from "next/image";
+import Link from "next/link";
 import whatsapp from "../../../public/ınform/wplogicon.svg";
 import gmail from "../../../public/ınform/gmaillogoicon.svg";
 import location from "../../../public/CommunicationPage/location.icon.svg";
@@ -9,87 +10,442 @@ import instagramicon from "../../../public/footer/instagramicon.svg";
 import styles from "./CommunicationPage.module.scss";
 
 export default function CommunicationPage() {
-    const [name, setName] = useState('');
-    const [email, setEmail] = useState('');
-    const [subject, setSubject] = useState('');
-    const [phone, setPhone] = useState('');
+  const [formData, setFormData] = useState({
+    name: "",
+    phone: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
 
-    function handleNameChange(event) {
-        setName(event.target.value);
+  const [errors, setErrors] = useState({});
+  const [kvkkAccepted, setKvkkAccepted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [status, setStatus] = useState({ type: "", text: "" });
+  const [copied, setCopied] = useState(false);
+
+  function formatPhoneNumber(value) {
+    const digits = value.replace(/\D/g, "").slice(0, 11);
+    if (digits.length <= 4) return digits;
+    if (digits.length <= 7) return `${digits.slice(0, 4)} ${digits.slice(4)}`;
+    if (digits.length <= 9)
+      return `${digits.slice(0, 4)} ${digits.slice(4, 7)} ${digits.slice(7)}`;
+    return `${digits.slice(0, 4)} ${digits.slice(4, 7)} ${digits.slice(
+      7,
+      9
+    )} ${digits.slice(9, 11)}`;
+  }
+
+  function handleChange(event) {
+    const { name, value } = event.target;
+    const formattedValue =
+      name === "phone" ? formatPhoneNumber(value) : value;
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: formattedValue,
+    }));
+
+    if (errors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: "" }));
     }
+  }
 
-    function handleEmailChange(event) {
-        setEmail(event.target.value);
+  function validateForm() {
+    const newErrors = {};
+    if (!formData.name.trim() || formData.name.trim().length < 3) {
+      newErrors.name = "Lütfen adınızı ve soyadınızı giriniz.";
     }
-
-    function handleSubjectChange(event) {
-        setSubject(event.target.value);
+    const rawPhone = formData.phone.replace(/\D/g, "");
+    if (rawPhone.length < 10) {
+      newErrors.phone = "Geçerli bir telefon numarası giriniz.";
     }
-
-    function handlePhoneChange(event) {
-        setPhone(event.target.value);
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email.trim())) {
+      newErrors.email = "Geçerli bir e-posta adresi giriniz.";
     }
-
-    function handleSubmit(event) {
-        event.preventDefault();
-        if (name === '' || email === '' || subject === '' || phone === '') { 
-            alert('Lütfen tüm alanları doldurunuz');
-            return;
-        } else {
-            alert('Gönderildi');
-        }
-
-        console.log(name, email, subject, phone);
-
-        const serviceId = "service_ao71e3h";
-        const templateId = "template_rhsafw4";
-        const publicKey = "5LXQXhUKEv187iC2W";
-
-        const templateParams = {
-            name: name,
-            email: email,
-            subject: subject,
-            phone: phone,
-        };  // Closing brace added here
-
-        emailjs.send(serviceId, templateId, templateParams, publicKey)
-            .then((response) => {
-                console.log('SUCCESS!', response.text);
-            }, (error) => {
-                console.log('FAILED...', error.text);
-            });
+    if (!formData.subject) {
+      newErrors.subject = "Lütfen bir konu seçiniz.";
     }
+    if (!kvkkAccepted) {
+      newErrors.kvkk = "Aydınlatma Metni onayı zorunludur.";
+    }
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  }
 
-    return (
-        <div className={styles.contactPageSection}>
-            <h1 className={styles.contactPageH1}>Lokasyon Matematik ile tanışmaya hazır mısınız?</h1>
-            <div className={styles.contactSectionPage}>
-                <div className={styles.contactPage}>
-                    <h2 className={styles.contactPageH2}>Hızlı İletişim Formu Doldurunuz</h2>
-                    <form className={styles.contactPageForm} onSubmit={handleSubmit}>
-                        <input className={styles.contactPageFormInput} value={name} onChange={handleNameChange} type="text" placeholder="Adınız ve Soyadınız" />
-                        <input className={styles.contactPageFormInput} value={phone} onChange={handlePhoneChange} type="tel" placeholder="Telefon Numaranız" />
-                        <input className={styles.contactPageFormInput} value={email} onChange={handleEmailChange} type="email" placeholder="E-posta Adresiniz" />
-                        <input className={styles.contactPageFormInput} value={subject} onChange={handleSubjectChange} type="text" placeholder="Danışmak İstediğiniz Konu" />
-                        <button className={styles.contactPageFormInputBtn} type="submit">Gönder</button>
-                    </form>
-                </div>
-                <div className={styles.contactPage}>
-                    <h2 className={styles.contactPageH2}>İletişim</h2>
-                    <ul className={styles.footerBoxList}>
-                        <a className={styles.ınformSectionLink} href="https://wa.me/5073195505" target="_blank" rel="noopener noreferrer">
-                            <Image src={whatsapp} width={36} height={36} alt="WhatsApp" />+90 507 319 5505
-                        </a>
-                        <a className={styles.ınformSectionLink} href="mailto:lokasyonmatematik@gmail.com" target="_blank" rel="noopener noreferrer">
-                            <Image src={gmail} width={36} height={36} alt="Gmail" />lokasyonmatematik@gmail.com
-                        </a>
-                        <a className={styles.ınformSectionLink} href="https://www.instagram.com/lokasyonmatematik?igsh=MW10bmFnN25xODVtdw%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer">
-                            <Image src={instagramicon} width={36} height={36} alt="WhatsApp" />lokasyonmatematik
-                        </a>
-                        <p className={styles.ınformSectionLink}> <Image src={location} width={36} height={36} alt="Gmail" />Ankara, Türkiye</p>
-                    </ul>
-                </div>
+  function handleCopyEmail(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    navigator.clipboard.writeText("lokasyonmatematik@gmail.com");
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    setStatus({ type: "", text: "" });
+
+    if (!validateForm()) return;
+
+    setIsSubmitting(true);
+
+    const serviceId = "service_ao71e3h";
+    const templateId = "template_rhsafw4";
+    const publicKey = "5LXQXhUKEv187iC2W";
+
+    const templateParams = {
+      name: formData.name.trim(),
+      email: formData.email.trim(),
+      subject: formData.subject,
+      phone: formData.phone,
+      message: formData.message.trim() || "Not belirtilmedi.",
+    };
+
+    emailjs
+      .send(serviceId, templateId, templateParams, publicKey)
+      .then(() => {
+        setStatus({
+          type: "success",
+          text: "Mesajınız başarıyla alındı! Eğitim danışmanımız en kısa sürede sizinle iletişime geçecektir.",
+        });
+        setFormData({
+          name: "",
+          phone: "",
+          email: "",
+          subject: "",
+          message: "",
+        });
+        setKvkkAccepted(false);
+        setErrors({});
+      })
+      .catch((error) => {
+        console.error("EmailJS Hatası:", error);
+        setStatus({
+          type: "error",
+          text: "Mesaj gönderilemedi. Dilerseniz sağdaki WhatsApp butonundan anında ulaşabilirsiniz.",
+        });
+      })
+      .finally(() => {
+        setIsSubmitting(false);
+      });
+  }
+
+  const whatsappDirectUrl =
+    "https://wa.me/905073195505?text=Merhaba%2C%20Lokasyon%20Matematik%20e%C4%9Fitim%20programlar%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.";
+
+  return (
+    <section className={styles.contactPageSection}>
+      <div className={styles.headerWrapper}>
+        <span className={styles.badge}>Bize Ulaşın</span>
+        <h1 className={styles.contactPageH1}>
+          Lokasyon Matematik ile tanışmaya hazır mısınız?
+        </h1>
+        <p className={styles.contactSubText}>
+          Öğrencimizin seviyesine uygun birebir özel ders ve sınav hazırlık
+          programlarımız hakkında detaylı bilgi almak için formu doldurabilirsiniz.
+        </p>
+      </div>
+
+      <div className={styles.contactSectionPage}>
+        {/* SOL KART: İLETİŞİM FORMU */}
+        <div className={styles.contactCard}>
+          <div className={styles.cardHeader}>
+            <h2 className={styles.contactPageH2}>Hızlı İletişim Formu</h2>
+            <p className={styles.cardSub}>
+              Formu doldurun, aynı gün içinde sizi arayalım.
+            </p>
+          </div>
+
+          {status.text && (
+            <div
+              className={`${styles.statusBox} ${
+                status.type === "success" ? styles.success : styles.error
+              }`}
+              role="alert"
+            >
+              {status.text}
             </div>
+          )}
+
+          <form
+            className={styles.contactPageForm}
+            onSubmit={handleSubmit}
+            noValidate
+          >
+            <div className={styles.fieldWrapper}>
+              <label className={styles.fieldLabel} htmlFor="name">
+                Adınız ve Soyadınız <span>*</span>
+              </label>
+              <input
+                id="name"
+                className={`${styles.contactPageFormInput} ${
+                  errors.name ? styles.inputError : ""
+                }`}
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
+                type="text"
+                placeholder="Örn: Ahmet Yılmaz"
+                disabled={isSubmitting}
+              />
+              {errors.name && (
+                <span className={styles.errorText}>{errors.name}</span>
+              )}
+            </div>
+
+            <div className={styles.rowInputs}>
+              <div className={styles.fieldWrapper}>
+                <label className={styles.fieldLabel} htmlFor="phone">
+                  Telefon Numaranız <span>*</span>
+                </label>
+                <input
+                  id="phone"
+                  className={`${styles.contactPageFormInput} ${
+                    errors.phone ? styles.inputError : ""
+                  }`}
+                  name="phone"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  type="tel"
+                  placeholder="05XX XXX XX XX"
+                  disabled={isSubmitting}
+                />
+                {errors.phone && (
+                  <span className={styles.errorText}>{errors.phone}</span>
+                )}
+              </div>
+
+              <div className={styles.fieldWrapper}>
+                <label className={styles.fieldLabel} htmlFor="email">
+                  E-posta Adresiniz <span>*</span>
+                </label>
+                <input
+                  id="email"
+                  className={`${styles.contactPageFormInput} ${
+                    errors.email ? styles.inputError : ""
+                  }`}
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  type="email"
+                  placeholder="ornek@email.com"
+                  disabled={isSubmitting}
+                />
+                {errors.email && (
+                  <span className={styles.errorText}>{errors.email}</span>
+                )}
+              </div>
+            </div>
+
+            <div className={styles.fieldWrapper}>
+              <label className={styles.fieldLabel} htmlFor="subject">
+                Danışmak İstediğiniz Konu <span>*</span>
+              </label>
+              <select
+                id="subject"
+                className={`${styles.contactPageFormInput} ${
+                  errors.subject ? styles.inputError : ""
+                }`}
+                name="subject"
+                value={formData.subject}
+                onChange={handleChange}
+                disabled={isSubmitting}
+              >
+                <option value="" disabled>
+                  Bir program veya konu seçiniz...
+                </option>
+                <option value="Birebir Özel Ders">Birebir Özel Ders</option>
+                <option value="LGS Matematik Hazırlık">
+                  LGS Matematik Hazırlık
+                </option>
+                <option value="YKS (TYT - AYT) Hazırlık">
+                  YKS (TYT - AYT) Hazırlık
+                </option>
+                <option value="Okula Takviye Programı">
+                  Okula Takviye Programı
+                </option>
+                <option value="Ücret ve Ders Programı Bilgisi">
+                  Ücret ve Ders Programı Bilgisi
+                </option>
+                <option value="Diğer">Diğer</option>
+              </select>
+              {errors.subject && (
+                <span className={styles.errorText}>{errors.subject}</span>
+              )}
+            </div>
+
+            <div className={styles.fieldWrapper}>
+              <label className={styles.fieldLabel} htmlFor="message">
+                Mesajınız <small>(Opsiyonel)</small>
+              </label>
+              <textarea
+                id="message"
+                className={`${styles.contactPageFormInput} ${styles.textarea}`}
+                name="message"
+                value={formData.message}
+                onChange={handleChange}
+                placeholder="Öğrencinin sınıf düzeyi veya müsait olduğunuz saatleri belirtebilirsiniz..."
+                rows={4}
+                disabled={isSubmitting}
+              />
+            </div>
+
+            <div className={styles.fieldWrapper}>
+              <label className={styles.kvkkLabel}>
+                <input
+                  type="checkbox"
+                  checked={kvkkAccepted}
+                  onChange={(e) => {
+                    setKvkkAccepted(e.target.checked);
+                    if (errors.kvkk)
+                      setErrors((prev) => ({ ...prev, kvkk: "" }));
+                  }}
+                  disabled={isSubmitting}
+                />
+                <span>
+                  <Link href="/aydinlatma-metni" target="_blank">
+                    Aydınlatma Metni
+                  </Link>
+                  ’ni okudum, kişisel verilerimin iletişim amacıyla işlenmesini
+                  kabul ediyorum.
+                </span>
+              </label>
+              {errors.kvkk && (
+                <span className={styles.errorText}>{errors.kvkk}</span>
+              )}
+            </div>
+
+            <button
+              className={styles.contactPageFormInputBtn}
+              type="submit"
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? "Gönderiliyor..." : "Mesajı Gönder"}
+            </button>
+          </form>
         </div>
-    );
+
+        {/* SAĞ KART: DOĞRUDAN İLETİŞİM & SOSYAL MEDYA */}
+        <div className={styles.contactCard}>
+          <div className={styles.cardHeader}>
+            <h2 className={styles.contactPageH2}>Doğrudan İletişim</h2>
+            <p className={styles.cardSub}>
+              Size en uygun kanal üzerinden bizimle hemen bağlantı kurun.
+            </p>
+          </div>
+
+          {/* 1. WHATSAPP HIZLI HATTI */}
+          <a
+            href={whatsappDirectUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.whatsappBanner}
+          >
+            <div className={styles.bannerIcon}>
+              <Image src={whatsapp} width={26} height={26} alt="WhatsApp" />
+            </div>
+            <div className={styles.bannerContent}>
+              <strong>WhatsApp’tan Hemen Yazın</strong>
+              <span>Genellikle 15 dakika içinde dönüş sağlanır</span>
+            </div>
+            <span className={styles.arrowBadge}>↗</span>
+          </a>
+
+          {/* 2. TELEFON & KONUM (2'Lİ MİNİ KARTLAR) */}
+          <div className={styles.miniGrid}>
+            <a href="tel:+905073195505" className={styles.miniCard}>
+              <div className={styles.miniTop}>
+                <div className={styles.iconBox}>
+                  <Image src={whatsapp} width={22} height={22} alt="Telefon" />
+                </div>
+                <span className={styles.miniTag}>Telefon</span>
+              </div>
+              <span className={styles.miniValue}>+90 507 319 5505</span>
+              <span className={styles.miniSub}>Pzt - Cmt • 09:00 - 20:00</span>
+            </a>
+
+            <div className={styles.miniCard}>
+              <div className={styles.miniTop}>
+                <div className={styles.iconBox}>
+                  <Image src={location} width={22} height={22} alt="Konum" />
+                </div>
+                <span className={styles.miniTag}>Konum</span>
+              </div>
+              <span className={styles.miniValue}>Ankara, Türkiye</span>
+              <span className={styles.miniSub}>Yüz Yüze & Online Eğitim</span>
+            </div>
+          </div>
+
+          {/* 3. E-POSTA KARTI */}
+          <div className={styles.emailCard}>
+            <a
+              href="mailto:lokasyonmatematik@gmail.com"
+              className={styles.emailLeft}
+            >
+              <div className={styles.iconBox}>
+                <Image src={gmail} width={22} height={22} alt="E-posta" />
+              </div>
+              <div className={styles.emailTexts}>
+                <span className={styles.miniTag}>E-posta Adresi</span>
+                <span className={styles.emailValue}>
+                  lokasyonmatematik@gmail.com
+                </span>
+              </div>
+            </a>
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className={`${styles.copyBtn} ${copied ? styles.copied : ""}`}
+            >
+              {copied ? "Kopyalandı ✓" : "Kopyala"}
+            </button>
+          </div>
+
+          {/* 4. INSTAGRAM ÖZEL VİTRİN KARTI */}
+          <a
+            href="https://www.instagram.com/lokasyonmatematik?igsh=MW10bmFnN25xODVtdw%3D%3D&utm_source=qr"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.instagramCard}
+          >
+            <div className={styles.igLeft}>
+              <div className={styles.igIconRing}>
+                <div className={styles.igIconInner}>
+                  <Image
+                    src={instagramicon}
+                    width={22}
+                    height={22}
+                    alt="Instagram"
+                  />
+                </div>
+              </div>
+              <div className={styles.igTexts}>
+                <div className={styles.igTitleRow}>
+                  <strong>@lokasyonmatematik</strong>
+                  <span className={styles.igPill}>Instagram</span>
+                </div>
+                <span>Soru çözümleri, sınav ipuçları ve duyurular</span>
+              </div>
+            </div>
+            <span className={styles.igAction}>Takip Et ↗</span>
+          </a>
+
+          {/* 5. HARİTA */}
+          <div className={styles.mapWrapper}>
+            <iframe
+              title="Lokasyon Matematik Ankara Konumu"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d195884.7199739243!2d32.76276475!3d39.90337655!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14d347d520732db1%3A0xbdc57b0c0842b8d!2sAnkara!5e0!3m2!1str!2str!4v1700000000000!5m2!1str!2str"
+              width="100%"
+              height="150"
+              style={{ border: 0 }}
+              allowFullScreen=""
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }

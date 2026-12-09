@@ -1,193 +1,716 @@
-@use "../../app/_variables.scss" as *;
-
-.contactPage {
-  max-width: 900px; // Daha geniş bir maksimum genişlik
-  margin: 0 auto;
-  padding: 2rem; // Padding'i artırdık
-  background-color: #ffffff; // Daha temiz bir arka plan rengi
-  border-radius: 12px; // Daha yuvarlak köşeler
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); // Hafif ama belirgin bir gölge
-
-  @media (max-width: 768px) {
-    padding: 1.5rem;
-    box-shadow: none; // Mobil cihazlarda gölgeyi kaldırdık
-  }
-}
-
-.contactPageH2 {
-  font-size: 2rem; // Başlık boyutunu biraz artırdık
-  color: $primary-color; // Başlık için marka rengini kullandık
-  text-align: center;
-  margin-bottom: 1rem; // Margin'i artırdık
-  font-family: $primary-font;
-  font-weight: bold; // Başlığı daha belirgin hale getirmek için kalın yazı tipi
-
-  @media (max-width: 768px) {
-    font-size: 1.6rem; // Daha küçük ekranlarda daha küçük başlık
-  }
-}
-
-.contactPageH3 {
-  font-size: 1.4rem; // Alt başlık boyutunu artırdık
-  color: $secondary-color; // Alt başlık için ikincil rengi kullandık
-  text-align: center;
-  margin-bottom: 1.5rem;
-  font-family: $primary-font;
-  font-weight: semi-bold; // Alt başlığı daha belirgin hale getirmek için yarı kalın yazı tipi
-
-  @media (max-width: 768px) {
-    font-size: 1.2rem;
-    margin-bottom: 1rem;
-  }
-}
-
-.contactPageP {
-  font-size: 1rem; // Paragraf yazı boyutunu artırdık
-  color: #555; // Daha okunabilir bir renk
-  line-height: 1.8; // Daha rahat okuma için satır aralığını artırdık
-  margin-bottom: 2rem; // Daha geniş boşluk
-  text-align: justify;
-  font-family: $primary-font;
-
-  @media (max-width: 768px) {
-    font-size: 0.9rem;
-    margin-bottom: 1.5rem;
-  }
-}
-
-.contactPageForm {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem; // Daha geniş bir boşluk
-  font-family: $primary-font;
-
-  @media (max-width: 768px) {
-    gap: 0.75rem;
-  }
-}
-
-.contactPageFormInput {
-  padding: 12px; // Daha geniş iç boşluk
-  font-size: 1rem; // Giriş alanı yazı boyutunu artırdık
-  border: 1px solid #ccc; // Daha açık bir kenar rengi
-  border-radius: 6px; // Daha yuvarlak köşeler
-  background-color: #f8f9fa; // Hafif bir arka plan rengi
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-  font-family: $primary-font;
-
-  &:focus {
-    border-color: $primary-color; // Markanın rengi
-    box-shadow: 0 0 5px rgba($primary-color, 0.3); // Hafif bir odaklanma gölgesi
-    outline: none;
-  }
-
-  @media (max-width: 768px) {
-    padding: 10px;
-    font-size: 0.9rem;
-  }
-}
-
-.contactPageFormInput.subjectInput {
-    height: 80px; /* Danışmak İstediğiniz Konu alanı için yükseklik */
-    resize: none; /* Kullanıcının boyut değiştirmesini engeller */
-
-    @media (max-width: 768px) {
-        height: 60px;
-    }
-}
-
-.contactPageFormInputBtn {
-    padding: 12px;
-    font-size: 0.9rem; /* Buton yazı boyutunu azaltalım */
-    color: #fff;
-    background-color: #007bff;
-    border: none;
-    border-radius: 5px;
-    font-family: $primary-font;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-
-    &:hover {
-        background-color: #0056b3;
-    }
-
-    @media (max-width: 768px) {
-        padding: 10px;
-        font-size: 0.8rem;
-    }
-}
+// Ultra-Premium Palet
+$navy-deep: #090d16;
+$navy-rich: #111827;
+$gold-accent: #b89352;
+$gold-light: #f8f4eb;
+$surface: #ffffff;
+$bg-input: #f8fafc;
+$border-subtle: #e2e8f0;
+$text-primary: #0f172a;
+$text-secondary: #64748b;
 
 .contactPageSection {
-    display: flex;
-    flex-direction: column;
-    max-width: 1200px;
-    margin: 50px auto;
-    gap: 10px; /* Alanlar arasına boşluk azaltıldı */
+  width: 100%;
+  padding: 6rem 1.5rem;
+  background-color: transparent;
+  font-family: inherit;
+  box-sizing: border-box;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: inherit;
+  }
+
+  .headerWrapper {
+    max-width: 780px;
+    margin: 0 auto 4.25rem auto;
     text-align: center;
 
-    @media (max-width: 768px) {
-        padding: 0 10px;
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.45rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background-color: rgba(255, 255, 255, 0.96);
+      color: $navy-deep;
+      border: 1px solid rgba($gold-accent, 0.45);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      margin-bottom: 1.25rem;
+
+      &::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background-color: $gold-accent;
+        box-shadow: 0 0 0 3px rgba($gold-accent, 0.25);
+      }
     }
-}
 
-.ınformSectionTwo {
-    display: flex;
-    margin-top: 10px; /* Margin-top azaltıldı */
-    gap: 10px; /* Alanlar arasına boşluk azaltıldı */
-    flex-wrap: wrap;
-    justify-content: center;
-    font-family: $primary-font;
-
-    @media (max-width: 768px) {
-        gap: 8px;
-        margin-top: 5px;
+    .contactPageH1 {
+      font-size: clamp(2rem, 3.6vw, 2.95rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.16;
+      margin: 0 0 1.15rem 0;
     }
-}
 
-.ınformSectionLink {
-    color: $secondary-color;
-    font-family: $primary-font;
-    font-size: 16px;
-    font-weight: 500;
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    margin-top: 5px; /* Margin-top azaltıldı */
-    gap: 5px;
-
-    @media (max-width: 768px) {
-        font-size: 14px;
+    .contactSubText {
+      font-size: 1.06rem;
+      opacity: 0.88;
+      max-width: 610px;
+      margin: 0 auto;
+      line-height: 1.75;
     }
-}
+  }
 
-.contactSectionPage {
-    display: flex;
-    gap: 20px;
+  .contactSectionPage {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.22fr 1fr;
+    gap: 2.5rem;
+    align-items: stretch;
 
-    @media (max-width: 768px) {
-        flex-direction: column;
-        gap: 15px;
+    @media (max-width: 980px) {
+      grid-template-columns: 1fr;
+      gap: 2rem;
     }
-}
+  }
 
-.contactPageH1 {
-    font-size: 2rem;
-    color: $secondary-color;
-    font-family: $primary-font;
-
-    @media (max-width: 768px) {
-        font-size: 1.6rem;
-    }
-}
-
-.footerBoxList{
+  .contactCard {
+    position: relative;
+    overflow: hidden;
+    background-color: $surface;
+    color: $text-primary;
+    padding: 2.85rem;
+    border-radius: 26px;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow:
+      0 28px 60px -15px rgba(9, 13, 22, 0.16),
+      0 8px 20px -6px rgba(9, 13, 22, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 1);
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    justify-content: center;
-    font-family: $primary-font;
 
-    @media (max-width: 768px) {
-        gap: 8px;
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(
+        90deg,
+        $navy-deep 0%,
+        $gold-accent 50%,
+        $navy-deep 100%
+      );
     }
+
+    @media (max-width: 600px) {
+      padding: 2rem 1.35rem;
+      border-radius: 20px;
+    }
+
+    .cardHeader {
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid #f1f5f9;
+      position: relative;
+
+      &::after {
+        content: "";
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        width: 48px;
+        height: 2px;
+        background-color: $gold-accent;
+      }
+
+      .contactPageH2 {
+        font-size: 1.5rem;
+        font-weight: 750;
+        color: $navy-deep;
+        margin: 0 0 0.35rem 0;
+        letter-spacing: -0.02em;
+      }
+
+      .cardSub {
+        font-size: 0.92rem;
+        color: $text-secondary;
+        margin: 0;
+        line-height: 1.5;
+      }
+    }
+  }
+
+  // Bildirim Kutusu
+  .statusBox {
+    padding: 1rem 1.25rem;
+    border-radius: 14px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    margin-bottom: 1.4rem;
+    line-height: 1.55;
+    animation: fadeSlideIn 0.3s ease;
+
+    &.success {
+      background-color: #f0fdf4;
+      color: #14532d;
+      border: 1px solid #bbf7d0;
+      border-left: 4px solid #16a34a;
+    }
+
+    &.error {
+      background-color: #fef2f2;
+      color: #7f1d1d;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+    }
+  }
+
+  // Sol Kart - Form
+  .contactPageForm {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    flex: 1;
+
+    .rowInputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+
+      @media (max-width: 600px) {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .fieldWrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+
+    .fieldLabel {
+      font-size: 0.82rem;
+      font-weight: 650;
+      color: #1e293b;
+      letter-spacing: 0.015em;
+
+      span {
+        color: $gold-accent;
+        font-weight: 700;
+      }
+
+      small {
+        font-weight: 400;
+        color: #94a3b8;
+      }
+    }
+
+    .contactPageFormInput {
+      width: 100%;
+      padding: 0.92rem 1.1rem;
+      border-radius: 14px;
+      border: 1.5px solid $border-subtle;
+      background-color: $bg-input;
+      color: $navy-deep;
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+
+      &::placeholder {
+        color: #94a3b8;
+      }
+
+      &:hover:not(:disabled) {
+        border-color: #cbd5e1;
+        background-color: #ffffff;
+      }
+
+      &:focus {
+        outline: none;
+        background-color: #ffffff;
+        border-color: $gold-accent;
+        box-shadow:
+          0 0 0 4px rgba($gold-accent, 0.14),
+          0 6px 16px -4px rgba(9, 13, 22, 0.06);
+        transform: translateY(-1px);
+      }
+
+      &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      &.inputError {
+        border-color: #ef4444;
+        background-color: #fef2f2;
+      }
+    }
+
+    select.contactPageFormInput {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23b89352' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1.1rem center;
+      padding-right: 2.85rem;
+    }
+
+    .textarea {
+      resize: vertical;
+      min-height: 112px;
+      line-height: 1.65;
+    }
+
+    .errorText {
+      font-size: 0.79rem;
+      color: #dc2626;
+      font-weight: 500;
+    }
+
+    .kvkkLabel {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      border-radius: 14px;
+      background-color: $bg-input;
+      border: 1px solid #f1f5f9;
+      font-size: 0.83rem;
+      color: #475569;
+      line-height: 1.55;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background-color: $gold-light;
+        border-color: rgba($gold-accent, 0.3);
+      }
+
+      input[type="checkbox"] {
+        margin-top: 0.18rem;
+        width: 17px;
+        height: 17px;
+        accent-color: $navy-deep;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      a {
+        color: $navy-deep;
+        font-weight: 700;
+        text-decoration: none;
+        border-bottom: 1.5px solid $gold-accent;
+
+        &:hover {
+          color: $gold-accent;
+        }
+      }
+    }
+
+    .contactPageFormInputBtn {
+      position: relative;
+      overflow: hidden;
+      margin-top: auto;
+      padding: 1.1rem 1.85rem;
+      border: 1px solid rgba($gold-accent, 0.35);
+      border-radius: 14px;
+      background: linear-gradient(135deg, $navy-deep 0%, #1e293b 100%);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 650;
+      letter-spacing: 0.025em;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 12px 26px -6px rgba(9, 13, 22, 0.42);
+
+      &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 60%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.16),
+          transparent
+        );
+        transform: skewX(-20deg);
+        transition: left 0.65s ease;
+      }
+
+      &:hover:not(:disabled) {
+        transform: translateY(-2px);
+        border-color: $gold-accent;
+        box-shadow: 0 16px 32px -6px rgba(9, 13, 22, 0.5);
+
+        &::after {
+          left: 140%;
+        }
+      }
+
+      &:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  // SAĞ KART ELEMANLARI
+  .iconBox {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background-color: #ffffff;
+    border: 1px solid $border-subtle;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.03);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.22s ease;
+  }
+
+  .miniTag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: $text-secondary;
+  }
+
+  // 1. WhatsApp Banner
+  .whatsappBanner {
+    display: flex;
+    align-items: center;
+    gap: 0.95rem;
+    padding: 1.05rem 1.25rem;
+    margin-bottom: 1rem;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #064e3b 0%, #047857 100%);
+    text-decoration: none;
+    color: #ffffff;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 10px 22px -6px rgba(4, 120, 87, 0.35);
+
+    .bannerIcon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background-color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .bannerContent {
+      display: flex;
+      flex-direction: column;
+      gap: 0.14rem;
+      flex: 1;
+
+      strong {
+        font-size: 0.98rem;
+        font-weight: 700;
+      }
+
+      span {
+        font-size: 0.79rem;
+        color: #d1fae5;
+      }
+    }
+
+    .arrowBadge {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      transition: transform 0.2s ease;
+    }
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -6px rgba(4, 120, 87, 0.45);
+
+      .arrowBadge {
+        transform: translate(2px, -2px);
+      }
+    }
+  }
+
+  // 2. Telefon & Konum 2'li Grid
+  .miniGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+    margin-bottom: 0.85rem;
+
+    @media (max-width: 480px) {
+      grid-template-columns: 1fr;
+    }
+
+    .miniCard {
+      display: flex;
+      flex-direction: column;
+      padding: 1rem 1.05rem;
+      border-radius: 16px;
+      background-color: $bg-input;
+      border: 1px solid #f1f5f9;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.22s ease;
+
+      &:hover {
+        background-color: #ffffff;
+        border-color: rgba($gold-accent, 0.45);
+        box-shadow: 0 8px 20px -6px rgba(9, 13, 22, 0.08);
+        transform: translateY(-2px);
+
+        .iconBox {
+          background-color: $gold-light;
+          border-color: rgba($gold-accent, 0.4);
+        }
+      }
+
+      .miniTop {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 0.75rem;
+      }
+
+      .miniValue {
+        font-size: 0.94rem;
+        font-weight: 750;
+        color: $navy-deep;
+        margin-bottom: 0.2rem;
+      }
+
+      .miniSub {
+        font-size: 0.76rem;
+        color: $text-secondary;
+      }
+    }
+  }
+
+  // 3. E-posta Kartı
+  .emailCard {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.9rem 1.05rem;
+    margin-bottom: 0.85rem;
+    border-radius: 16px;
+    background-color: $bg-input;
+    border: 1px solid #f1f5f9;
+    transition: all 0.22s ease;
+
+    &:hover {
+      background-color: #ffffff;
+      border-color: rgba($gold-accent, 0.45);
+      box-shadow: 0 8px 20px -6px rgba(9, 13, 22, 0.08);
+    }
+
+    .emailLeft {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-decoration: none;
+      color: inherit;
+      min-width: 0;
+
+      .emailTexts {
+        display: flex;
+        flex-direction: column;
+        gap: 0.1rem;
+        min-width: 0;
+      }
+
+      .emailValue {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: $navy-deep;
+        word-break: break-all;
+      }
+    }
+
+    .copyBtn {
+      padding: 0.45rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid $border-subtle;
+      background-color: #ffffff;
+      color: $navy-deep;
+      font-size: 0.76rem;
+      font-weight: 650;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+
+      &:hover,
+      &.copied {
+        background-color: $navy-deep;
+        color: #ffffff;
+        border-color: $navy-deep;
+      }
+    }
+  }
+
+  // 4. Instagram Özel Vitrin Kartı
+  .instagramCard {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    padding: 0.95rem 1.1rem;
+    margin-bottom: 1.1rem;
+    border-radius: 16px;
+    background: linear-gradient(
+      135deg,
+      rgba(253, 242, 248, 0.85) 0%,
+      rgba(255, 247, 237, 0.9) 100%
+    );
+    border: 1px solid rgba(225, 48, 108, 0.18);
+    text-decoration: none;
+    color: $navy-deep;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+
+    .igLeft {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      min-width: 0;
+    }
+
+    // Instagram gradient halkası
+    .igIconRing {
+      width: 44px;
+      height: 44px;
+      padding: 2px;
+      border-radius: 13px;
+      background: linear-gradient(
+        45deg,
+        #f09433 0%,
+        #e6683c 25%,
+        #dc2743 50%,
+        #cc2366 75%,
+        #bc1888 100%
+      );
+      flex-shrink: 0;
+
+      .igIconInner {
+        width: 100%;
+        height: 100%;
+        border-radius: 11px;
+        background-color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+
+    .igTexts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+      min-width: 0;
+
+      .igTitleRow {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        flex-wrap: wrap;
+
+        strong {
+          font-size: 0.93rem;
+          font-weight: 750;
+          color: $navy-deep;
+        }
+
+        .igPill {
+          font-size: 0.66rem;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+          padding: 0.15rem 0.45rem;
+          border-radius: 6px;
+          background: rgba(220, 39, 67, 0.1);
+          color: #be185d;
+        }
+      }
+
+      span {
+        font-size: 0.77rem;
+        color: $text-secondary;
+      }
+    }
+
+    .igAction {
+      padding: 0.45rem 0.8rem;
+      border-radius: 10px;
+      background-color: #ffffff;
+      border: 1px solid rgba(225, 48, 108, 0.22);
+      color: #be185d;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    &:hover {
+      transform: translateY(-2px);
+      border-color: rgba(225, 48, 108, 0.4);
+      box-shadow: 0 12px 24px -6px rgba(225, 48, 108, 0.16);
+
+      .igAction {
+        background: linear-gradient(45deg, #dc2743, #bc1888);
+        color: #ffffff;
+        border-color: transparent;
+      }
+    }
+  }
+
+  // 5. Harita
+  .mapWrapper {
+    margin-top: auto;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid $border-subtle;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+
+    iframe {
+      display: block;
+    }
+  }
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
