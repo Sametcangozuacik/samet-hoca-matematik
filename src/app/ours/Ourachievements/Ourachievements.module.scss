@@ -1,21 +1,25 @@
-// Variables
+@use "sass:color";
+
+// Variables (Mevcut renklerin korundu)
 $primary-color: #3583f0;
 $secondary-color: #1D2026;
 $tertiary-color: #f8f9fa;
-$shadow-small: 0 2px 5px rgba(0, 0, 0, 0.1);
-$shadow-large: 0 4px 8px rgba(0, 0, 0, 0.1);
+$white: #ffffff;
+$border-light: rgba(29, 32, 38, 0.1);
+$shadow-small: 0 2px 5px rgba(0, 0, 0, 0.08);
+$shadow-large: 0 4px 12px rgba(0, 0, 0, 0.08);
 
 // Section Styling
 .achievementsSection {
   background-color: $tertiary-color;
-  padding: 2rem;
+  padding: 2.25rem;
   border-radius: 12px;
   box-shadow: $shadow-large;
-  max-width: 800px;
+  max-width: 850px;
   margin: 2rem auto;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 2rem;
 }
 
 // Title
@@ -24,16 +28,240 @@ $shadow-large: 0 4px 8px rgba(0, 0, 0, 0.1);
   font-size: 2rem;
   text-align: center;
   font-weight: 700;
-  margin-bottom: 1.5rem;
+  margin: 0;
   border-bottom: 2px solid $primary-color;
-  padding-bottom: 0.5rem;
+  padding-bottom: 0.65rem;
 }
 
-// Year Block
+// 1. Stats Grid
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.85rem;
+}
+
+.statCard {
+  background-color: $white;
+  padding: 1rem 0.75rem;
+  border-radius: 10px;
+  box-shadow: $shadow-small;
+  border-top: 3px solid $primary-color;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.25rem;
+}
+
+.statValue {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: $primary-color;
+}
+
+.statLabel {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: $secondary-color;
+  opacity: 0.85;
+}
+
+// 2. Transformation Stories (Nereden Nereye)
+.storiesSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.subSectionTitle {
+  font-size: 1.25rem;
+  color: $secondary-color;
+  font-weight: 700;
+  margin: 0;
+  border-left: 4px solid $primary-color;
+  padding-left: 0.75rem;
+}
+
+.storiesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.storyCard {
+  background-color: $white;
+  padding: 1.15rem;
+  border-radius: 10px;
+  box-shadow: $shadow-small;
+  border: 1px solid $border-light;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: $shadow-large;
+  }
+}
+
+.storyTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.examBadge {
+  background-color: rgba($primary-color, 0.12);
+  color: $primary-color;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+}
+
+.durationText {
+  font-size: 0.72rem;
+  color: $secondary-color;
+  opacity: 0.7;
+  font-weight: 500;
+}
+
+.storyStudent {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: $secondary-color;
+  margin: 0;
+}
+
+.progressCompare {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: $tertiary-color;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  gap: 0.4rem;
+}
+
+.beforeBox,
+.afterBox {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+
+  small {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: $secondary-color;
+    opacity: 0.65;
+  }
+}
+
+.beforeBox span {
+  font-size: 0.82rem;
+  color: $secondary-color;
+  text-decoration: line-through;
+  opacity: 0.75;
+}
+
+.afterBox strong {
+  font-size: 0.88rem;
+  color: $primary-color;
+  font-weight: 800;
+}
+
+.arrow {
+  color: $primary-color;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.storyStrategy {
+  font-size: 0.84rem;
+  color: $secondary-color;
+  opacity: 0.88;
+  line-height: 1.45;
+  margin: 0;
+}
+
+// 3. Filter Container
+.filterContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  background-color: $white;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  box-shadow: $shadow-small;
+}
+
+.categoryFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.filterBtn {
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid $border-light;
+  background-color: $tertiary-color;
+  color: $secondary-color;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: $primary-color;
+    color: $primary-color;
+  }
+
+  &.activeFilter {
+    background-color: $primary-color;
+    border-color: $primary-color;
+    color: $white;
+  }
+}
+
+.yearFilterWrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.yearLabel {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: $secondary-color;
+}
+
+.yearSelect {
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid $border-light;
+  background-color: $tertiary-color;
+  color: $secondary-color;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:focus {
+    outline: none;
+    border-color: $primary-color;
+  }
+}
+
+// 4. Year Block (Mevcut yapın iyileştirildi)
 .yearBlock {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.65rem;
 }
 
 .yearTitle {
@@ -41,46 +269,165 @@ $shadow-large: 0 4px 8px rgba(0, 0, 0, 0.1);
   color: $secondary-color;
   border-left: 4px solid $primary-color;
   padding-left: 1rem;
-  font-weight: 600;
+  font-weight: 700;
+  margin: 0;
 }
 
 .description {
-  font-size: 1rem;
+  font-size: 0.98rem;
   color: $secondary-color;
-  line-height: 1.4;
+  opacity: 0.9;
+  line-height: 1.5;
+  margin: 0;
 }
 
 // Student List
 .studentList {
   list-style: none;
+  padding: 0;
+  margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.6rem;
 }
 
 .studentItem {
-  background-color: $tertiary-color;
-  padding: 0.75rem 1rem;
+  background-color: $white;
+  padding: 0.85rem 1rem;
   border-radius: 8px;
   box-shadow: $shadow-small;
-  font-size: 1rem;
-  transition: background-color 0.3s ease, transform 0.2s ease;
+  border: 1px solid transparent;
+  font-size: 0.96rem;
+  color: $secondary-color;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  transition: border-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
 
   &:hover {
-    background-color: lighten($tertiary-color, 10%);
+    border-color: rgba($primary-color, 0.4);
+    box-shadow: $shadow-large;
     transform: translateY(-2px);
   }
 }
 
+.studentText {
+  line-height: 1.45;
+}
+
 .studentName {
   color: $primary-color;
-  font-weight: bold;
+  font-weight: 700;
+}
+
+.categoryTag {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.22rem 0.6rem;
+  border-radius: 6px;
+  background-color: rgba($primary-color, 0.08);
+  color: $primary-color;
+}
+
+// Empty State
+.emptyFilter {
+  background-color: $white;
+  padding: 2rem;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: $shadow-small;
+
+  p {
+    color: $secondary-color;
+    margin: 0 0 1rem 0;
+  }
+
+  button {
+    padding: 0.6rem 1.2rem;
+    background-color: $primary-color;
+    color: $white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      background-color: color.adjust($primary-color, $lightness: -8%);
+    }
+  }
+}
+
+// 5. CTA Banner
+.ctaBanner {
+  background-color: $secondary-color;
+  color: $white;
+  padding: 1.5rem;
+  border-radius: 10px;
+  border-left: 5px solid $primary-color;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.ctaContent {
+  h3 {
+    margin: 0 0 0.4rem 0;
+    font-size: 1.2rem;
+    color: $white;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: rgba($white, 0.85);
+    line-height: 1.45;
+  }
+}
+
+.ctaButton {
+  flex-shrink: 0;
+  padding: 0.8rem 1.25rem;
+  background-color: $primary-color;
+  color: $white;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    background-color: color.adjust($primary-color, $lightness: -7%);
+    transform: translateY(-2px);
+  }
 }
 
 // Responsive Design
+@media (max-width: 768px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .storiesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .ctaBanner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .ctaButton {
+    width: 100%;
+    text-align: center;
+  }
+}
+
 @media (max-width: 600px) {
   .achievementsSection {
-    padding: 1.5rem;
+    padding: 1.25rem;
   }
 
   .sectionTitle {
@@ -93,5 +440,8 @@ $shadow-large: 0 4px 8px rgba(0, 0, 0, 0.1);
 
   .studentItem {
     font-size: 0.9rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
   }
 }
