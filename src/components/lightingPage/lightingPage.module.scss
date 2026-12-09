@@ -1,30 +1,136 @@
-@use "../../app/_variables.scss" as *;
-
 .lightingPage {
-     margin: 0 auto;
-     max-width: 1200px;
-     display: flex;
-     flex-direction: column;
-     gap: 20px;
+  width: 100%;
+  min-height: 70vh;
+  padding: 5rem 1.5rem;
+  background-color: transparent; // Dış arka plan sitenin kendi renginde kalır
+  font-family: inherit;
+  box-sizing: border-box;
 
-     h2{
-            font-size: 2rem;
-            color: $secondary-color;
-            margin-bottom: 20px;
-            text-align: center;
-            font-family: $primary-font;
-     }
+  *,
+  *::before,
+  *::after {
+    box-sizing: inherit;
+  }
 
-     p{
-            font-size: 1rem;
-            color: $secondary-color;
-            font-family: $primary-font;
-            text-align: justify;
-            padding: 10px;
-     }
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 3rem 3.5rem;
+    background-color: #ffffff; // İçerik divi beyaz
+    color: #1f2937; // Beyaz zemin üzerinde yüksek okunabilirlik için koyu gri-siyah
+    border-radius: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+
+    @media (max-width: 768px) {
+      padding: 2rem 1.35rem;
+      border-radius: 12px;
+    }
+  }
+
+  .header {
+    padding-bottom: 1.75rem;
+    margin-bottom: 2.25rem;
+    border-bottom: 1px solid #e5e7eb;
+
+    h1 {
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 700;
+      color: #111827;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin: 0 0 0.65rem 0;
+    }
+
+    .lastUpdated {
+      display: inline-block;
+      font-size: 0.85rem;
+      color: #6b7280;
+      margin: 0;
+      letter-spacing: 0.01em;
+    }
+  }
+
+  .section {
+    margin-bottom: 2.25rem;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #111827;
+      letter-spacing: -0.01em;
+      margin: 0 0 0.85rem 0;
+    }
+
+    p {
+      font-size: 0.98rem;
+      line-height: 1.75;
+      color: #4b5563;
+      margin: 0 0 0.9rem 0;
+
+      strong {
+        font-weight: 600;
+        color: #111827;
+      }
+    }
+
+    ul {
+      margin: 0.75rem 0 1rem 0;
+      padding-left: 0;
+      list-style: none;
+
+      li {
+        position: relative;
+        padding-left: 1.35rem;
+        font-size: 0.96rem;
+        line-height: 1.7;
+        color: #4b5563;
+        margin-bottom: 0.65rem;
+
+        &::before {
+          content: "";
+          position: absolute;
+          left: 0;
+          top: 0.68em;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background-color: #9ca3af;
+        }
+
+        strong {
+          font-weight: 600;
+          color: #111827;
+        }
+      }
+    }
+
+    .contactNote {
+      margin-top: 1.5rem;
+      padding: 1.15rem 1.4rem;
+      border-radius: 10px;
+      background-color: #f9fafb; // Beyaz kart içinde hafif ton farkıyla ayrılan kutu
+      border: 1px solid #e5e7eb;
+      border-left: 3px solid #111827;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: #374151;
+
+      a {
+        color: #111827;
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        transition: opacity 0.2s ease;
+
+        &:hover {
+          opacity: 0.7;
+        }
+      }
+    }
+  }
 }
-
-
-
-
-

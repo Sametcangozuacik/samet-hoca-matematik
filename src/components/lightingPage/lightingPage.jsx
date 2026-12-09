@@ -1,15 +1,73 @@
 import React from "react";
 import styles from "./lightingPage.module.scss";
 
-
-
 export default function LightingPage() {
-    return (
-        <div className={styles.lightingPage}>
-        <h2>AYDINLATMA METNİ</h2>
-        <p>1. Aydınlatma metni, kişisel verilerin işlenmesi hakkında kişileri bilgilendirmek amacıyla hazırlanmıştır. Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) ve ilgili mevzuat uyarınca, kişisel verilerin işlenmesi hakkında bilgi vermek amacıyla hazırlanmıştır.
-        Kişisel verileriniz, işleme amacının gerektirdiği süre boyunca ve yasal saklama süreleri çerçevesinde saklanacaktır. Saklama süresi sona erdiğinde, kişisel verileriniz güvenli bir şekilde imha edilecektir.
-        </p>
-        </div>
-    );
+  return (
+    <div className={styles.lightingPage}>
+      <div className={styles.container}>
+        <header className={styles.header}>
+          <h1>AYDINLATMA METNİ</h1>
+          <p className={styles.lastUpdated}>Son Güncelleme: 09.12.2026</p>
+        </header>
+
+        <section className={styles.section}>
+          <h2>1. Veri Sorumlusu</h2>
+          <p>
+            6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) uyarınca,
+            kişisel verileriniz veri sorumlusu olarak{" "}
+            <strong>[Site / Şirket Adı]</strong> tarafından aşağıda açıklanan
+            kapsamda işlenmektedir.
+          </p>
+        </section>
+
+        <section className={styles.section}>
+          <h2>2. Hangi Verileriniz İşleniyor?</h2>
+          <p>
+            Web sitemizi ziyaret etmeniz veya iletişim kanallarımız üzerinden
+            bize ulaşmanız durumunda yalnızca şu veriler işlenebilir:
+          </p>
+          <ul>
+            <li>
+              <strong>İşlem Güvenliği Bilgileri:</strong> Site güvenliğini
+              sağlamak amacıyla yasal olarak tutulan IP adresi, tarayıcı ve
+              ziyaret kayıtları (loglar) ile temel çerez verileri.
+            </li>
+            <li>
+              <strong>İletişim Bilgileri:</strong> İletişim formu veya e-posta
+              yoluyla bize ulaşmanız halinde paylaştığınız ad, soyad, e-posta
+              adresi ve mesaj içeriği.
+            </li>
+          </ul>
+        </section>
+
+        <section className={styles.section}>
+          <h2>3. İşleme Amacı ve Aktarım</h2>
+          <p>
+            Bu veriler; web sitesinin teknik olarak çalışması, bilgi güvenliğinin
+            sağlanması, tarafımıza ilettiğiniz soru veya taleplerin
+            yanıtlanması ve yasal yükümlülüklerin yerine getirilmesi amacıyla
+            işlenir. Verileriniz reklam veya pazarlama amacıyla üçüncü taraflara
+            satılmaz; yalnızca barındırma (hosting) hizmeti sağlayıcıları ve
+            yasal zorunluluk halinde yetkili kamu kurumlarıyla paylaşılabilir.
+          </p>
+        </section>
+
+        <section className={styles.section}>
+          <h2>4. Saklama Süresi ve Haklarınız</h2>
+          <p>
+            Kişisel verileriniz, işleme amacının gerektirdiği süre ve yasal
+            saklama süreleri boyunca muhafaza edilir; süre sonunda güvenli bir
+            şekilde silinir veya anonim hale getirilir.
+          </p>
+          <p className={styles.contactNote}>
+            KVKK’nın 11. maddesi kapsamındaki (verilerinizin işlenip
+            işlenmediğini öğrenme, düzeltilmesini veya silinmesini talep etme
+            gibi) tüm haklarınız için bizimle{" "}
+            <a href="mailto:info@siteniz.com">[info@siteniz.com]</a> adresi
+            üzerinden iletişime geçebilirsiniz.
+          </p>
+        </section>
+      </div>
+    </div>
+  );
 }
