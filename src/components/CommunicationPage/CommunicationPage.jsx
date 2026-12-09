@@ -304,7 +304,11 @@ export default function CommunicationPage() {
                   disabled={isSubmitting}
                 />
                 <span>
-                  <Link href="/aydinlatma-metni" target="_blank">
+                  <Link
+                    href="/lighting"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     Aydınlatma Metni
                   </Link>
                   ’ni okudum, kişisel verilerimin iletişim amacıyla işlenmesini

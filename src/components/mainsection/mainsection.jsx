@@ -2,78 +2,119 @@
 
 import React from "react";
 import Image from "next/image";
-import SplitText from "../splittext/splittext.jsx"; // ✅ Dosya adı ile birebir uyumlu
+import Link from "next/link";
+import SplitText from "../splittext/splittext.jsx";
 import section from "../../../public/Privatetuition/privatetuition.png";
 import styles from "./mainsection.module.scss";
 
 export default function MainSection() {
-  const handleAnimationComplete = () => {
-    console.log("All letters have animated!");
-  };
+  const whatsappUrl =
+    "https://wa.me/905073195505?text=Merhaba%2C%20%C3%BCcretsiz%20tan%C4%B1%C5%9Fma%20ve%20seviye%20analizi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.";
+
+  const programs = ["LGS Hazırlık", "TYT - AYT", "Okula Takviye", "Birebir Koçluk"];
 
   return (
     <section className={styles.mainSection}>
       <div className={styles.mainSectionBox}>
-        <div>
-          <SplitText
-            text="Matematikte Zirveye"
-            className={styles.mainSectionTitleOne}
-            delay={100}
-            duration={0.6}
-            ease="power3.out"
-            splitType="chars"
-            from={{ opacity: 0, y: 40 }}
-            to={{ opacity: 1, y: 0 }}
-            threshold={0.1}
-            rootMargin="-100px"
-            textAlign="left"
-            onLetterAnimationComplete={handleAnimationComplete}
-          />
+        <div className={styles.leftContent}>
+          <div className={styles.locationBadge}>
+            <span className={styles.liveDot} />
+            <span>Ankara Yüz Yüze & Türkiye Geneli Online</span>
+          </div>
 
-          <SplitText
-            text="Lokasyon Matematik"
-            className={styles.mainSectionTitleTwo}
-            delay={120}
-            duration={0.6}
-            ease="power3.out"
-            splitType="chars"
-            from={{ opacity: 0, y: 40 }}
-            to={{ opacity: 1, y: 0 }}
-            threshold={0.1}
-            rootMargin="-100px"
-            textAlign="left"
-            onLetterAnimationComplete={handleAnimationComplete}
-          />
+          <div className={styles.titleStack}>
+            <SplitText
+              text="Matematikte Zirveye"
+              className={styles.mainSectionTitleOne}
+              delay={80}
+              duration={0.6}
+              ease="power3.out"
+              splitType="chars"
+              from={{ opacity: 0, y: 35 }}
+              to={{ opacity: 1, y: 0 }}
+              threshold={0.1}
+              rootMargin="-80px"
+              textAlign="left"
+            />
 
-          <SplitText
-            text="ile Ulaşın!"
-            className={styles.mainSectionTitleThree}
-            delay={140}
-            duration={0.6}
-            ease="power3.out"
-            splitType="chars"
-            from={{ opacity: 0, y: 40 }}
-            to={{ opacity: 1, y: 0 }}
-            threshold={0.1}
-            rootMargin="-100px"
-            textAlign="left"
-            onLetterAnimationComplete={handleAnimationComplete}
-          />
+            <SplitText
+              text="Lokasyon Matematik"
+              className={styles.mainSectionTitleTwo}
+              delay={100}
+              duration={0.6}
+              ease="power3.out"
+              splitType="chars"
+              from={{ opacity: 0, y: 35 }}
+              to={{ opacity: 1, y: 0 }}
+              threshold={0.1}
+              rootMargin="-80px"
+              textAlign="left"
+            />
+
+            <SplitText
+              text="ile Ulaşın!"
+              className={styles.mainSectionTitleThree}
+              delay={120}
+              duration={0.6}
+              ease="power3.out"
+              splitType="chars"
+              from={{ opacity: 0, y: 35 }}
+              to={{ opacity: 1, y: 0 }}
+              threshold={0.1}
+              rootMargin="-80px"
+              textAlign="left"
+            />
+          </div>
 
           <p className={styles.mainP}>
-            Bize Ulaşın ve başarıya giden ilk adımı atın.
+            Ezbere dayalı yöntemler yerine; öğrencinin seviyesine özel hazırlanan
+            birebir ders programı ve düzenli soru analiziyle matematiği kalıcı
+            başarıya dönüştürüyoruz.
           </p>
 
-          <a
-            href="https://wa.me/905073195505"
-            className={styles.mainSectionButton}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Bize Ulaşın
-          </a>
+          <div className={styles.programTags}>
+            {programs.map((program) => (
+              <span key={program} className={styles.programTag}>
+                ✓ {program}
+              </span>
+            ))}
+          </div>
+
+          <div className={styles.buttonGroup}>
+            <a
+              href={whatsappUrl}
+              className={styles.mainSectionButton}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Ücretsiz Tanışma Dersi</span>
+              <span className={styles.arrow}>→</span>
+            </a>
+
+            <Link href="/communication" className={styles.secondaryButton}>
+              Bilgi Formu
+            </Link>
+          </div>
+
+          <div className={styles.trustBar}>
+            <div className={styles.trustItem}>
+              <strong>%100 Birebir</strong>
+              <span>Kişiye Özel Plan</span>
+            </div>
+            <span className={styles.trustDivider} />
+            <div className={styles.trustItem}>
+              <strong>Haftalık Takip</strong>
+              <span>Veli & Öğrenci Raporu</span>
+            </div>
+            <span className={styles.trustDivider} />
+            <div className={styles.trustItem}>
+              <strong>Yeni Nesil</strong>
+              <span>Soru Çözüm Analizi</span>
+            </div>
+          </div>
         </div>
-        <div>
+
+        <div className={styles.rightImageWrapper}>
           <Image
             src={section}
             alt="Ankara'nın Uzman Eğitmenlerinden Online veya Yüz Yüze Ders Fırsatları"
