@@ -10,609 +10,609 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
 // Ortak Başlık Stili Mixin'i
 @mixin title-pill($bg-color, $font-size, $is-primary: false) {
-  box-sizing: border-box;
-  font-size: $font-size;
-  font-weight: 800;
-  line-height: 1.14;
-  letter-spacing: -0.025em;
-  padding: 9px 20px;
-  border-radius: 16px;
-  text-align: center;
-  color: vars.$secondary-color;
-  background: $bg-color;
-  margin: 0;
-  max-width: 100%;
-  word-wrap: break-word;
-  transition: transform 0.35s $ease-smooth, box-shadow 0.35s $ease-smooth;
+box-sizing: border-box;
+font-size: $font-size;
+font-weight: 800;
+line-height: 1.14;
+letter-spacing: -0.025em;
+padding: 9px 20px;
+border-radius: 16px;
+text-align: center;
+color: vars.$secondary-color;
+background: $bg-color;
+margin: 0;
+max-width: 100%;
+word-wrap: break-word;
+transition: transform 0.35s $ease-smooth, box-shadow 0.35s $ease-smooth;
 
-  @if $is-primary {
-    border: 2px solid $accent-neon;
-    box-shadow: 0 10px 26px rgba(10, 255, 148, 0.28),
-                inset 0 1px 0 rgba(255, 255, 255, 0.6);
-  } @else {
-    border: 1.5px solid $border-subtle;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
-  }
+@if $is-primary {
+border: 2px solid $accent-neon;
+box-shadow: 0 10px 26px rgba(10, 255, 148, 0.28),
+inset 0 1px 0 rgba(255, 255, 255, 0.6);
+} @else {
+border: 1.5px solid $border-subtle;
+backdrop-filter: blur(10px);
+-webkit-backdrop-filter: blur(10px);
+box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+}
 
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.11);
-  }
+&:hover {
+transform: translateY(-2px);
+box-shadow: 0 14px 30px rgba(15, 23, 42, 0.11);
+}
 
-  @media (max-width: 960px) {
-    margin-left: auto;
-    margin-right: auto;
-  }
+@media (max-width: 960px) {
+margin-left: auto;
+margin-right: auto;
+}
 
-  @media (max-width: 480px) {
-    padding: 8px 15px;
-    border-radius: 13px;
-  }
+@media (max-width: 480px) {
+padding: 8px 15px;
+border-radius: 13px;
+}
 }
 
 // Giriş Animasyonları
 @keyframes slideUpFade {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+from {
+opacity: 0;
+transform: translateY(18px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
 }
 
 @keyframes imageReveal {
-  from {
-    opacity: 0;
-    transform: scale(0.95) translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
+from {
+opacity: 0;
+transform: scale(0.95) translateY(14px);
+}
+to {
+opacity: 1;
+transform: scale(1) translateY(0);
+}
 }
 
 @keyframes pulseGlow {
-  0%, 100% {
-    box-shadow: 0 0 0 3px rgba(10, 255, 148, 0.28);
-  }
-  50% {
-    box-shadow: 0 0 0 6px rgba(10, 255, 148, 0.1);
-  }
+0%, 100% {
+box-shadow: 0 0 0 3px rgba(10, 255, 148, 0.28);
+}
+50% {
+box-shadow: 0 0 0 6px rgba(10, 255, 148, 0.1);
+}
 }
 
 // Ana Konteyner
 .mainSection {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: calc(100vh - 85px);
-  padding: 28px 20px;
-  box-sizing: border-box;
-  overflow-x: hidden;
-  background-image:
-    radial-gradient(circle at 82% 28%, rgba(10, 255, 148, 0.12) 0%, transparent 42%),
-    radial-gradient(circle at 15% 75%, rgba(10, 255, 148, 0.07) 0%, transparent 45%);
+position: relative;
+display: flex;
+align-items: center;
+justify-content: center;
+width: 100%;
+min-height: calc(100vh - 85px);
+padding: 28px 20px;
+box-sizing: border-box;
+overflow-x: hidden;
+background-image:
+radial-gradient(circle at 82% 28%, rgba(10, 255, 148, 0.12) 0%, transparent 42%),
+radial-gradient(circle at 15% 75%, rgba(10, 255, 148, 0.07) 0%, transparent 45%);
 
-  @media (max-width: 960px) {
-    padding: 28px 16px 40px;
-    min-height: auto;
-    background-image:
-      radial-gradient(circle at 50% 18%, rgba(10, 255, 148, 0.13) 0%, transparent 52%);
-  }
+@media (max-width: 960px) {
+padding: 28px 16px 40px;
+min-height: auto;
+background-image:
+radial-gradient(circle at 50% 18%, rgba(10, 255, 148, 0.13) 0%, transparent 52%);
+}
 }
 
 // İçerik Kutusu
 .mainSectionBox {
-  display: grid;
-  grid-template-columns: 1.22fr 0.78fr;
-  align-items: center;
-  gap: clamp(28px, 4.5vw, 56px);
-  padding: 8px 16px;
-  width: 100%;
-  max-width: 1140px;
-  margin: 0 auto;
-  box-sizing: border-box;
+display: grid;
+grid-template-columns: 1.22fr 0.78fr;
+align-items: center;
+gap: clamp(28px, 4.5vw, 56px);
+padding: 8px 16px;
+width: 100%;
+max-width: 1140px;
+margin: 0 auto;
+box-sizing: border-box;
 
-  @media (max-width: 960px) {
-    grid-template-columns: 1fr;
-    gap: 28px;
-    padding: 0;
-  }
+@media (max-width: 960px) {
+grid-template-columns: 1fr;
+gap: 28px;
+padding: 0;
+}
 }
 
 // Sol Kolon
 .leftContent {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  width: 100%;
-  box-sizing: border-box;
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+width: 100%;
+box-sizing: border-box;
 
-  @media (max-width: 960px) {
-    align-items: center;
-    text-align: center;
-  }
+@media (max-width: 960px) {
+align-items: center;
+text-align: center;
+}
 }
 
 // Üst Konum Rozeti
 .locationBadge {
-  box-sizing: border-box;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background-color: $surface-glass;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1.5px solid $border-subtle;
-  color: vars.$secondary-color;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  margin-bottom: 1rem;
-  max-width: 100%;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-  animation: slideUpFade 0.6s $ease-smooth 0.02s both;
+box-sizing: border-box;
+display: inline-flex;
+align-items: center;
+gap: 8px;
+padding: 6px 14px;
+border-radius: 999px;
+background-color: $surface-glass;
+backdrop-filter: blur(8px);
+-webkit-backdrop-filter: blur(8px);
+border: 1.5px solid $border-subtle;
+color: vars.$secondary-color;
+font-size: 0.78rem;
+font-weight: 700;
+letter-spacing: 0.01em;
+margin-bottom: 1rem;
+max-width: 100%;
+box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+animation: slideUpFade 0.6s $ease-smooth 0.02s both;
 
-  .liveDot {
-    flex-shrink: 0;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background-color: $accent-neon;
-    animation: pulseGlow 2.4s infinite ease-in-out;
-  }
+.liveDot {
+flex-shrink: 0;
+width: 7px;
+height: 7px;
+border-radius: 50%;
+background-color: $accent-neon;
+animation: pulseGlow 2.4s infinite ease-in-out;
+}
 }
 
 // Başlık Yığını
 .titleStack {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  width: 100%;
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+width: 100%;
 
-  @media (max-width: 960px) {
-    align-items: center;
-  }
+@media (max-width: 960px) {
+align-items: center;
+}
 }
 
 .mainSectionTitleOne {
-  @include title-pill($accent-neon, clamp(1.5rem, 3.1vw, 2.5rem), true);
-  position: relative;
-  z-index: 3;
-  transform: rotate(-0.6deg);
-  animation: slideUpFade 0.6s $ease-smooth 0.08s both;
+@include title-pill($accent-neon, clamp(1.5rem, 3.1vw, 2.5rem), true);
+position: relative;
+z-index: 3;
+transform: rotate(-0.6deg);
+animation: slideUpFade 0.6s $ease-smooth 0.08s both;
 
-  &:hover {
-    transform: rotate(0deg) translateY(-2px);
-  }
+&:hover {
+transform: rotate(0deg) translateY(-2px);
+}
 }
 
 .mainSectionTitleTwo {
-  @include title-pill($surface-glass, clamp(1.25rem, 2.55vw, 1.95rem), false);
-  margin-top: -5px;
-  position: relative;
-  z-index: 2;
-  animation: slideUpFade 0.6s $ease-smooth 0.15s both;
+@include title-pill($surface-glass, clamp(1.25rem, 2.55vw, 1.95rem), false);
+margin-top: -5px;
+position: relative;
+z-index: 2;
+animation: slideUpFade 0.6s $ease-smooth 0.15s both;
 }
 
 .mainSectionTitleThree {
-  @include title-pill($surface-glass, clamp(1.25rem, 2.55vw, 1.95rem), false);
-  margin-top: -5px;
-  position: relative;
-  z-index: 1;
-  animation: slideUpFade 0.6s $ease-smooth 0.22s both;
+@include title-pill($surface-glass, clamp(1.25rem, 2.55vw, 1.95rem), false);
+margin-top: -5px;
+position: relative;
+z-index: 1;
+animation: slideUpFade 0.6s $ease-smooth 0.22s both;
 }
 
 // Paragraf
 .mainP {
-  font-size: clamp(0.92rem, 1.05vw, 1rem);
-  font-weight: 500;
-  line-height: 1.62;
-  color: vars.$secondary-color;
-  text-align: start;
-  max-width: 500px;
-  width: 100%;
-  margin: 1.15rem 0 1rem 0;
-  opacity: 0.88;
-  animation: slideUpFade 0.6s $ease-smooth 0.28s both;
+font-size: clamp(0.92rem, 1.05vw, 1rem);
+font-weight: 500;
+line-height: 1.62;
+color: vars.$secondary-color;
+text-align: start;
+max-width: 500px;
+width: 100%;
+margin: 1.15rem 0 1rem 0;
+opacity: 0.88;
+animation: slideUpFade 0.6s $ease-smooth 0.28s both;
 
-  @media (max-width: 960px) {
-    text-align: center;
-    max-width: 520px;
-    margin: 1.1rem auto;
-  }
+@media (max-width: 960px) {
+text-align: center;
+max-width: 520px;
+margin: 1.1rem auto;
+}
 }
 
 // Program & Sınav Etiketleri
 .programTags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 1.3rem;
-  animation: slideUpFade 0.6s $ease-smooth 0.34s both;
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+margin-bottom: 1.3rem;
+animation: slideUpFade 0.6s $ease-smooth 0.34s both;
 
-  @media (max-width: 960px) {
-    justify-content: center;
-  }
+@media (max-width: 960px) {
+justify-content: center;
+}
 
-  .programTag {
-    box-sizing: border-box;
-    padding: 5px 12px;
-    border-radius: 10px;
-    background-color: $surface-glass;
-    border: 1.5px solid $border-subtle;
-    color: vars.$secondary-color;
-    font-size: 0.78rem;
-    font-weight: 700;
-    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.03);
-    transition: transform 0.2s $ease-smooth,
-                border-color 0.2s $ease-smooth,
-                background-color 0.2s $ease-smooth;
+.programTag {
+box-sizing: border-box;
+padding: 5px 12px;
+border-radius: 10px;
+background-color: $surface-glass;
+border: 1.5px solid $border-subtle;
+color: vars.$secondary-color;
+font-size: 0.78rem;
+font-weight: 700;
+box-shadow: 0 3px 10px rgba(15, 23, 42, 0.03);
+transition: transform 0.2s $ease-smooth,
+border-color 0.2s $ease-smooth,
+background-color 0.2s $ease-smooth;
 
-    &:hover {
-      transform: translateY(-2px);
-      border-color: $accent-neon;
-      background-color: $surface-light;
-    }
-  }
+&:hover {
+transform: translateY(-2px);
+border-color: $accent-neon;
+background-color: $surface-light;
+}
+}
 }
 
 // Çift Buton Grubu
 .buttonGroup {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 1.4rem;
-  animation: slideUpFade 0.6s $ease-smooth 0.4s both;
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 12px;
+margin-bottom: 1.4rem;
+animation: slideUpFade 0.6s $ease-smooth 0.4s both;
 
-  @media (max-width: 960px) {
-    justify-content: center;
-  }
+@media (max-width: 960px) {
+justify-content: center;
+}
 
-  @media (max-width: 480px) {
-    flex-direction: column;
-    width: 100%;
-    max-width: 360px;
-  }
+@media (max-width: 480px) {
+flex-direction: column;
+width: 100%;
+max-width: 360px;
+}
 }
 
 // Ana Neon Buton
 .mainSectionButton {
-  box-sizing: border-box;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  padding: 12px 24px;
-  border: 2px solid $accent-neon;
-  border-radius: 14px;
-  font-size: 0.93rem;
-  font-weight: 800;
-  text-decoration: none;
-  color: vars.$secondary-color;
-  background-color: $accent-neon;
-  cursor: pointer;
-  box-shadow: 0 10px 24px rgba(10, 255, 148, 0.32),
-              inset 0 1px 0 rgba(255, 255, 255, 0.55);
-  transition: transform 0.25s $ease-smooth,
-              box-shadow 0.25s $ease-smooth,
-              filter 0.25s $ease-smooth;
+box-sizing: border-box;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 9px;
+padding: 12px 24px;
+border: 2px solid $accent-neon;
+border-radius: 14px;
+font-size: 0.93rem;
+font-weight: 800;
+text-decoration: none;
+color: vars.$secondary-color;
+background-color: $accent-neon;
+cursor: pointer;
+box-shadow: 0 10px 24px rgba(10, 255, 148, 0.32),
+inset 0 1px 0 rgba(255, 255, 255, 0.55);
+transition: transform 0.25s $ease-smooth,
+box-shadow 0.25s $ease-smooth,
+filter 0.25s $ease-smooth;
 
-  .arrow {
-    display: inline-block;
-    transition: transform 0.25s $ease-smooth;
-  }
+.arrow {
+display: inline-block;
+transition: transform 0.25s $ease-smooth;
+}
 
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 14px 30px rgba(10, 255, 148, 0.45),
-                inset 0 1px 0 rgba(255, 255, 255, 0.7);
+&:hover {
+transform: translateY(-2px);
+box-shadow: 0 14px 30px rgba(10, 255, 148, 0.45),
+inset 0 1px 0 rgba(255, 255, 255, 0.7);
 
-    .arrow {
-      transform: translateX(4px);
-    }
-  }
+.arrow {
+transform: translateX(4px);
+}
+}
 
-  &:active {
-    transform: translateY(0) scale(0.98);
-  }
+&:active {
+transform: translateY(0) scale(0.98);
+}
 
-  @media (max-width: 480px) {
-    width: 100%;
-  }
+@media (max-width: 480px) {
+width: 100%;
+}
 }
 
 // İkincil İletişim Formu Butonu
 .secondaryButton {
-  box-sizing: border-box;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px 22px;
-  border: 1.5px solid rgba(15, 23, 42, 0.18);
-  border-radius: 14px;
-  font-size: 0.93rem;
-  font-weight: 700;
-  text-decoration: none;
-  color: vars.$secondary-color;
-  background-color: $surface-glass;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-  transition: all 0.25s $ease-smooth;
+box-sizing: border-box;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+padding: 12px 22px;
+border: 1.5px solid rgba(15, 23, 42, 0.18);
+border-radius: 14px;
+font-size: 0.93rem;
+font-weight: 700;
+text-decoration: none;
+color: vars.$secondary-color;
+background-color: $surface-glass;
+backdrop-filter: blur(10px);
+-webkit-backdrop-filter: blur(10px);
+box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+transition: all 0.25s $ease-smooth;
 
-  &:hover {
-    background-color: $surface-light;
-    border-color: vars.$secondary-color;
-    transform: translateY(-2px);
-    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
-  }
+&:hover {
+background-color: $surface-light;
+border-color: vars.$secondary-color;
+transform: translateY(-2px);
+box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
+}
 
-  &:active {
-    transform: translateY(0) scale(0.98);
-  }
+&:active {
+transform: translateY(0) scale(0.98);
+}
 
-  @media (max-width: 480px) {
-    width: 100%;
-  }
+@media (max-width: 480px) {
+width: 100%;
+}
 }
 
 // Alt Güven Şeridi
 .trustBar {
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
-  padding: 12px 18px;
-  border-radius: 16px;
-  background-color: $surface-glass;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1.5px solid $border-subtle;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
-  animation: slideUpFade 0.6s $ease-smooth 0.46s both;
+box-sizing: border-box;
+display: flex;
+align-items: center;
+flex-wrap: wrap;
+gap: 16px;
+padding: 12px 18px;
+border-radius: 16px;
+background-color: $surface-glass;
+backdrop-filter: blur(10px);
+-webkit-backdrop-filter: blur(10px);
+border: 1.5px solid $border-subtle;
+box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+animation: slideUpFade 0.6s $ease-smooth 0.46s both;
 
-  @media (max-width: 960px) {
-    justify-content: center;
-  }
+@media (max-width: 960px) {
+justify-content: center;
+}
 
-  @media (max-width: 540px) {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    width: 100%;
-    max-width: 420px;
-    gap: 0;
-    padding: 12px 6px;
-    text-align: center;
-  }
+@media (max-width: 540px) {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+width: 100%;
+max-width: 420px;
+gap: 0;
+padding: 12px 6px;
+text-align: center;
+}
 
-  .trustItem {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
+.trustItem {
+display: flex;
+flex-direction: column;
+gap: 2px;
 
-    @media (max-width: 540px) {
-      padding: 0 6px;
+@media (max-width: 540px) {
+padding: 0 6px;
 
-      &:not(:last-child) {
-        border-right: 1px solid $border-subtle;
-      }
-    }
+&:not(:last-child) {
+border-right: 1px solid $border-subtle;
+}
+}
 
-    strong {
-      font-size: 0.9rem;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      color: vars.$secondary-color;
+strong {
+font-size: 0.9rem;
+font-weight: 800;
+letter-spacing: -0.01em;
+color: vars.$secondary-color;
 
-      @media (max-width: 400px) {
-        font-size: 0.82rem;
-      }
-    }
+@media (max-width: 400px) {
+font-size: 0.82rem;
+}
+}
 
-    span {
-      font-size: 0.73rem;
-      font-weight: 500;
-      color: vars.$secondary-color;
-      opacity: 0.7;
+span {
+font-size: 0.73rem;
+font-weight: 500;
+color: vars.$secondary-color;
+opacity: 0.7;
 
-      @media (max-width: 400px) {
-        font-size: 0.66rem;
-      }
-    }
-  }
+@media (max-width: 400px) {
+font-size: 0.66rem;
+}
+}
+}
 
-  .trustDivider {
-    width: 1.5px;
-    height: 26px;
-    background-color: $border-subtle;
+.trustDivider {
+width: 1.5px;
+height: 26px;
+background-color: $border-subtle;
 
-    @media (max-width: 540px) {
-      display: none;
-    }
-  }
+@media (max-width: 540px) {
+display: none;
+}
+}
 }
 
 // Sağ Görsel Alanı + Yüzen Rozet
 .rightImageWrapper {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  max-width: 320px;
-  margin: 0 auto;
-  z-index: 1;
+position: relative;
+display: flex;
+justify-content: center;
+align-items: center;
+width: 100%;
+max-width: 320px;
+margin: 0 auto;
+z-index: 1;
 
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 6px -6px -6px 6px;
-    border-radius: 26px;
-    background: linear-gradient(135deg, rgba(10, 255, 148, 0.35), rgba(10, 255, 148, 0.05));
-    border: 1.5px solid rgba(10, 255, 148, 0.5);
-    transform: rotate(2.5deg);
-    z-index: -1;
-    transition: transform 0.4s $ease-smooth;
-  }
+&::before {
+content: "";
+position: absolute;
+inset: 6px -6px -6px 6px;
+border-radius: 26px;
+background: linear-gradient(135deg, rgba(10, 255, 148, 0.35), rgba(10, 255, 148, 0.05));
+border: 1.5px solid rgba(10, 255, 148, 0.5);
+transform: rotate(2.5deg);
+z-index: -1;
+transition: transform 0.4s $ease-smooth;
+}
 
-  &:hover::before {
-    transform: rotate(4deg) scale(1.015);
-  }
+&:hover::before {
+transform: rotate(4deg) scale(1.015);
+}
 
-  @media (max-width: 960px) {
-    max-width: 230px;
-    order: -1;
+@media (max-width: 960px) {
+max-width: 230px;
+order: -1;
 
-    &::before {
-      inset: 4px -4px -4px 4px;
-      border-radius: 22px;
-    }
-  }
+&::before {
+inset: 4px -4px -4px 4px;
+border-radius: 22px;
+}
+}
 
-  @media (max-width: 480px) {
-    max-width: 185px;
-  }
+@media (max-width: 480px) {
+max-width: 185px;
+}
 }
 
 .mainSectionImage {
-  box-sizing: border-box;
-  width: 100%;
-  max-height: 400px;
-  height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: top center;
-  border-radius: 24px;
-  border: 4px solid $surface-light;
-  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.14),
-              0 4px 12px rgba(15, 23, 42, 0.06);
-  animation: imageReveal 0.8s $ease-smooth 0.18s both;
-  transition: transform 0.35s $ease-smooth, box-shadow 0.35s $ease-smooth;
+box-sizing: border-box;
+width: 100%;
+max-height: 400px;
+height: auto;
+aspect-ratio: 4 / 5;
+object-fit: cover;
+object-position: top center;
+border-radius: 24px;
+border: 4px solid $surface-light;
+box-shadow: 0 20px 44px rgba(15, 23, 42, 0.14),
+0 4px 12px rgba(15, 23, 42, 0.06);
+animation: imageReveal 0.8s $ease-smooth 0.18s both;
+transition: transform 0.35s $ease-smooth, box-shadow 0.35s $ease-smooth;
 
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 26px 52px rgba(15, 23, 42, 0.18);
-  }
+&:hover {
+transform: translateY(-4px);
+box-shadow: 0 26px 52px rgba(15, 23, 42, 0.18);
+}
 
-  @media (max-width: 960px) {
-    aspect-ratio: 1 / 1;
-    border-radius: 20px;
-    border-width: 3px;
-  }
+@media (max-width: 960px) {
+aspect-ratio: 1 / 1;
+border-radius: 20px;
+border-width: 3px;
+}
 }
 
 // Fotoğraf Üzerinde Yüzen Başarı Rozeti
 .floatingBadge {
-  box-sizing: border-box;
-  position: absolute;
-  bottom: -14px;
-  left: -18px;
-  z-index: 4;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  border-radius: 16px;
-  background-color: rgba(255, 254, 252, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1.5px solid rgba(15, 23, 42, 0.08);
-  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
-  animation: slideUpFade 0.7s $ease-smooth 0.52s both;
-  transition: transform 0.3s $ease-smooth;
+box-sizing: border-box;
+position: absolute;
+bottom: -14px;
+left: -18px;
+z-index: 4;
+display: flex;
+align-items: center;
+gap: 10px;
+padding: 10px 14px;
+border-radius: 16px;
+background-color: rgba(255, 254, 252, 0.92);
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
+border: 1.5px solid rgba(15, 23, 42, 0.08);
+box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+animation: slideUpFade 0.7s $ease-smooth 0.52s both;
+transition: transform 0.3s $ease-smooth;
 
-  &:hover {
-    transform: translateY(-3px);
-  }
+&:hover {
+transform: translateY(-3px);
+}
 
-  .badgeIcon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    background-color: $accent-neon;
-    color: vars.$secondary-color;
-    font-size: 1rem;
-    font-weight: 800;
-    flex-shrink: 0;
-    box-shadow: 0 4px 12px rgba(10, 255, 148, 0.35);
-  }
+.badgeIcon {
+display: flex;
+align-items: center;
+justify-content: center;
+width: 34px;
+height: 34px;
+border-radius: 10px;
+background-color: $accent-neon;
+color: vars.$secondary-color;
+font-size: 1rem;
+font-weight: 800;
+flex-shrink: 0;
+box-shadow: 0 4px 12px rgba(10, 255, 148, 0.35);
+}
 
-  .badgeText {
-    display: flex;
-    flex-direction: column;
-    text-align: left;
-    line-height: 1.2;
+.badgeText {
+display: flex;
+flex-direction: column;
+text-align: left;
+line-height: 1.2;
 
-    strong {
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: vars.$secondary-color;
-    }
+strong {
+font-size: 0.84rem;
+font-weight: 800;
+color: vars.$secondary-color;
+}
 
-    span {
-      font-size: 0.71rem;
-      font-weight: 600;
-      color: vars.$secondary-color;
-      opacity: 0.72;
-    }
-  }
+span {
+font-size: 0.71rem;
+font-weight: 600;
+color: vars.$secondary-color;
+opacity: 0.72;
+}
+}
 
-  @media (max-width: 960px) {
-    bottom: -12px;
-    left: 50%;
-    transform: translateX(-50%);
-    padding: 7px 12px;
-    border-radius: 13px;
-    white-space: nowrap;
+@media (max-width: 960px) {
+bottom: -12px;
+left: 50%;
+transform: translateX(-50%);
+padding: 7px 12px;
+border-radius: 13px;
+white-space: nowrap;
 
-    &:hover {
-      transform: translateX(-50%) translateY(-2px);
-    }
+&:hover {
+transform: translateX(-50%) translateY(-2px);
+}
 
-    .badgeIcon {
-      width: 28px;
-      height: 28px;
-      font-size: 0.85rem;
-    }
+.badgeIcon {
+width: 28px;
+height: 28px;
+font-size: 0.85rem;
+}
 
-    .badgeText strong {
-      font-size: 0.78rem;
-    }
+.badgeText strong {
+font-size: 0.78rem;
+}
 
-    .badgeText span {
-      font-size: 0.65rem;
-    }
-  }
+.badgeText span {
+font-size: 0.65rem;
+}
+}
 }
 
 // Erişilebilirlik
 @media (prefers-reduced-motion: reduce) {
-  .locationBadge,
-  .liveDot,
-  .mainSectionTitleOne,
-  .mainSectionTitleTwo,
-  .mainSectionTitleThree,
-  .mainP,
-  .programTags,
-  .buttonGroup,
-  .trustBar,
-  .mainSectionImage,
-  .floatingBadge {
-    animation: none !important;
-    transition: none !important;
-  }
+.locationBadge,
+.liveDot,
+.mainSectionTitleOne,
+.mainSectionTitleTwo,
+.mainSectionTitleThree,
+.mainP,
+.programTags,
+.buttonGroup,
+.trustBar,
+.mainSectionImage,
+.floatingBadge {
+animation: none !important;
+transition: none !important;
+}
 }
