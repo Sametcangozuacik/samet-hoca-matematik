@@ -59,7 +59,6 @@ export default function Home() {
           <MainTable />
           <FixedIcons />
           <WithUs />
-          <JoinUs />
         </main>
       )}
     </>

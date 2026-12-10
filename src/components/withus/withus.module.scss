@@ -1,273 +1,275 @@
-@use "sass:color";
-@use "../../app/_variables.scss" as *;
-
-.withus {
-  box-sizing: border-box;
+.joinSection {
   position: relative;
+  overflow: hidden;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  padding: 5rem 1.5rem;
+  background: linear-gradient(145deg, #f8f4ee 0%, #efe7dc 100%);
+  width: 100%;
+  border-top: 1px solid rgba(26, 26, 26, 0.06);
+  border-bottom: 1px solid rgba(26, 26, 26, 0.06);
+}
+
+.gridOverlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(26, 26, 26, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(26, 26, 26, 0.03) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse at center, black 45%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 45%, transparent 80%);
+  pointer-events: none;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.tabHeader {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 3rem;
+}
+
+.tabSwitcher {
+  display: inline-flex;
+  padding: 0.35rem;
+  border-radius: 14px;
+  background-color: rgba(24, 24, 27, 0.06);
+  border: 1px solid rgba(24, 24, 27, 0.06);
+  gap: 0.35rem;
+
+  @media (max-width: 480px) {
+    flex-direction: column;
+    width: 100%;
+  }
+}
+
+.tabButton {
+  font-family: inherit;
+  border: none;
+  background: transparent;
+  padding: 0.7rem 1.4rem;
+  border-radius: 10px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #52525b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    color: #18181b;
+  }
+}
+
+.activeTab {
+  background-color: #ffffff;
+  color: #18181b;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+}
+
+.wrapper {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 3.5rem;
+  align-items: center;
+  text-align: left;
+
+  @media (max-width: 920px) {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    text-align: center;
+  }
+}
+
+.leftColumn {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 5.5rem 2rem;
-  max-width: 1400px;
-  margin: 2.5rem auto;
-  border-radius: 30px;
-  overflow: hidden;
+  align-items: flex-start;
 
-  background: linear-gradient(145deg, #ffffff 0%, #f4f1ea 100%);
-  border: 1px solid rgba($secondary-color, 0.14);
-  box-shadow: 
-    0 24px 60px rgba(0, 0, 0, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
-
-  /* 1. EFEKT: Yavaşça Kayan Matematik Izgarası */
-  &::before {
-    content: "";
-    position: absolute;
-    inset: -64px;
-    background-image: 
-      linear-gradient(rgba($secondary-color, 0.045) 1.5px, transparent 1.5px),
-      linear-gradient(90deg, rgba($secondary-color, 0.045) 1.5px, transparent 1.5px);
-    background-size: 36px 36px;
-    mask-image: radial-gradient(ellipse at center, black 35%, transparent 78%);
-    -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 78%);
-    animation: gridMove 18s linear infinite;
-    pointer-events: none;
+  @media (max-width: 920px) {
+    align-items: center;
   }
 
-  /* 2. EFEKT: Nefes Alan Renkli Işık Küreleri */
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: 
-      radial-gradient(circle at 85% 15%, rgba($primary-color, 0.22), transparent 42%),
-      radial-gradient(circle at 15% 85%, rgba($secondary-color, 0.12), transparent 45%);
-    animation: pulseGlow 7s ease-in-out infinite alternate;
-    pointer-events: none;
-  }
-
-  > * {
-    position: relative;
-    z-index: 2;
-  }
-
-  h1 {
-    font-family: $primary-font;
-    font-size: clamp(1.75rem, 3.6vw, 2.85rem);
+  h2 {
+    font-size: clamp(2rem, 3.4vw, 2.75rem);
     font-weight: 800;
-    color: $secondary-color;
-    letter-spacing: -0.02em;
-    line-height: 1.25;
-    margin: 0 0 1.4rem;
-    max-width: 860px;
-    animation: fadeIn 0.8s ease 0.15s both;
-
-    &::after {
-      content: "";
-      display: block;
-      width: 72px;
-      height: 4.5px;
-      margin: 1rem auto 0;
-      border-radius: 6px;
-      background: linear-gradient(90deg, $primary-color, color.adjust($primary-color, $lightness: -12%));
-      transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    &:hover::after {
-      width: 130px;
-    }
+    color: #18181b;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    margin: 0 0 1.15rem 0;
   }
 
   p {
-    font-family: $primary-font;
-    font-size: clamp(1rem, 1.8vw, 1.25rem);
-    color: rgba($secondary-color, 0.8);
-    line-height: 1.75;
-    max-width: 740px;
-    margin: 0 0 2.5rem;
-    animation: fadeIn 0.8s ease 0.3s both;
-  }
-
-  @media (max-width: 768px) {
-    padding: 3.5rem 1.25rem;
-    margin: 1.5rem 1rem;
-    border-radius: 24px;
-  }
-
-  @media (max-width: 480px) {
-    padding: 2.75rem 1rem;
-    margin: 1rem 0.75rem;
-    border-radius: 20px;
+    font-size: 1.06rem;
+    line-height: 1.7;
+    color: #52525b;
+    margin: 0 0 1.65rem 0;
+    max-width: 530px;
   }
 }
 
-/* 3. EFEKT: Havada Süzülen Logo */
-.withusLogo {
-  max-width: 240px;
-  width: 100%;
-  height: auto;
-  margin-bottom: 1.85rem;
-  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.1));
-  animation: 
-    fadeIn 0.8s ease both,
-    floatLogo 4.5s ease-in-out 0.8s infinite;
-  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.4s ease;
+.highlight {
+  color: #b45309;
+  display: inline-block;
+}
 
-  &:hover {
-    animation-play-state: paused;
-    transform: scale(1.07) rotate(-1.5deg);
-    filter: drop-shadow(0 18px 32px rgba($primary-color, 0.35));
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  background-color: #ffffff;
+  border: 1px solid rgba(24, 24, 27, 0.08);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  color: #27272a;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+}
+
+.pulseDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 2rem;
+
+  @media (max-width: 920px) {
+    justify-content: center;
   }
 
-  @media (min-width: 768px) {
-    max-width: 340px;
+  span {
+    padding: 0.4rem 0.85rem;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(24, 24, 27, 0.08);
+    color: #3f3f46;
+    font-size: 0.84rem;
+    font-weight: 600;
   }
 }
 
-/* 4. EFEKT: Responsive & Çakışmasız Buton */
+.actionGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+
+  @media (max-width: 920px) {
+    align-items: center;
+  }
+}
+
 .mainSectionBoxButton {
-  box-sizing: border-box;
-  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.65rem;
-  min-height: 52px;
-  padding: 0.95rem 2.4rem;
-  font-family: $primary-font;
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1.3;
-  text-align: center;
-  letter-spacing: 0.3px;
+  padding: 1rem 2rem;
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
   color: #ffffff;
-  background: linear-gradient(
-    135deg,
-    $secondary-color 0%,
-    color.adjust($secondary-color, $lightness: 12%) 100%
-  );
-  border: 2px solid transparent;
-  border-radius: 16px;
+  font-size: 1.02rem;
+  font-weight: 600;
   text-decoration: none;
-  overflow: hidden;
-  cursor: pointer;
-  animation: 
-    fadeIn 0.8s ease 0.45s both,
-    btnPulse 3s infinite 1.5s;
-  transition:
-    background 0.3s ease,
-    color 0.3s ease,
-    border-color 0.3s ease,
-    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 0.3s ease;
-
-  /* Işık Hüzmesi Katmanı */
-  &::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -120%;
-    width: 70%;
-    height: 100%;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(255, 255, 255, 0.35),
-      transparent
-    );
-    transform: skewX(-25deg);
-    transition: left 0.65s ease;
-    pointer-events: none;
-  }
+  border-radius: 12px;
+  box-shadow: 0 10px 24px -6px rgba(22, 163, 74, 0.45);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
 
   &:hover {
-    animation-play-state: paused;
-    background: $primary-color;
-    color: $secondary-color;
-    border-color: $secondary-color;
-    transform: translateY(-4px) scale(1.02);
-    box-shadow: 0 14px 30px rgba($primary-color, 0.4);
-
-    &::before {
-      left: 150%;
-    }
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px -6px rgba(22, 163, 74, 0.55);
+    filter: brightness(1.04);
   }
 
   &:active {
-    transform: translateY(-1px) scale(0.99);
-    box-shadow: 0 6px 15px rgba($secondary-color, 0.25);
-  }
-
-  /* Tablet & Büyük Mobil */
-  @media (max-width: 768px) {
-    min-height: 48px;
-    padding: 0.85rem 2rem;
-    font-size: 0.98rem;
-    width: auto;
-    max-width: 100%;
-  }
-
-  /* Küçük Mobil (480px ve altı) */
-  @media (max-width: 480px) {
-    display: flex;
-    width: 100%;
-    max-width: 280px;
-    margin: 0 auto;
-    padding: 0.85rem 1.25rem;
-    font-size: 0.92rem;
-    border-radius: 14px;
+    transform: translateY(0);
   }
 }
 
-/* === KEYFRAME ANİMASYONLARI === */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
+.responseNote {
+  font-size: 0.83rem;
+  color: #71717a;
+}
+
+.rightColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.15rem;
+  padding: 1.45rem 1.6rem;
+  border-radius: 18px;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(24, 24, 27, 0.07);
+  box-shadow: 0 8px 24px -8px rgba(24, 24, 27, 0.06);
+  text-align: left;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    background-color: #ffffff;
+    border-color: rgba(180, 83, 9, 0.25);
+    box-shadow: 0 14px 30px -10px rgba(24, 24, 27, 0.1);
   }
 }
 
-@keyframes floatLogo {
-  0%, 100% {
-    transform: translateY(0px);
+.cardNumber {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1rem;
+
+  &.blue {
+    background-color: #eff6ff;
+    color: #2563eb;
   }
-  50% {
-    transform: translateY(-9px);
+
+  &.amber {
+    background-color: #fef3c7;
+    color: #d97706;
+  }
+
+  &.emerald {
+    background-color: #ecfdf5;
+    color: #059669;
   }
 }
 
-@keyframes gridMove {
-  0% {
-    transform: translate(0, 0);
+.cardBody {
+  h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #18181b;
+    margin: 0 0 0.35rem 0;
   }
-  100% {
-    transform: translate(36px, 36px);
-  }
-}
 
-@keyframes pulseGlow {
-  0% {
-    opacity: 0.7;
-    transform: scale(1);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1.08);
-  }
-}
-
-@keyframes btnPulse {
-  0% {
-    box-shadow: 0 10px 25px rgba($secondary-color, 0.25), 0 0 0 0 rgba($primary-color, 0.45);
-  }
-  70% {
-    box-shadow: 0 10px 25px rgba($secondary-color, 0.25), 0 0 0 10px rgba($primary-color, 0);
-  }
-  100% {
-    box-shadow: 0 10px 25px rgba($secondary-color, 0.25), 0 0 0 0 rgba($primary-color, 0);
+  p {
+    font-size: 0.94rem;
+    line-height: 1.55;
+    color: #52525b;
+    margin: 0;
   }
 }
