@@ -23,7 +23,7 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "https://lokasyonmatematik.com/footer/og-image.png",
+        url: "https://lokasyonmatematik.com/footer/sametmathsicon.png",
         width: 1200,
         height: 630,
         alt: "Lokasyon Matematik Logo",
@@ -35,7 +35,7 @@ export const metadata = {
     title: "Lokasyon Matematik | Ankara Özel Matematik Dersi",
     description:
       "Başarıya giden yolda seninleyiz. Lokasyon Matematik ile hedefe ulaş!",
-    images: ["https://lokasyonmatematik.com/footer/og-image.png"],
+    images: ["https://lokasyonmatematik.com/footer/sametmathsicon.png"],
   },
   icons: {
     icon: "/Titleicon.ico",
@@ -65,7 +65,7 @@ export default function RootLayout({ children }) {
               "@type": "EducationalOrganization",
               name: "Lokasyon Matematik",
               url: "https://lokasyonmatematik.com",
-              logo: "https://lokasyonmatematik.com/footer/og-image.png",
+              logo: "https://lokasyonmatematik.com/footer/sametmathsicon.png",
               description:
                 "Ankara’da birebir matematik özel dersiyle başarıya ulaşın. TYT, AYT, LGS ve KPSS için deneyimli öğretmenlerle özel ders fırsatı.",
               address: {
