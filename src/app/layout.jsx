@@ -7,6 +7,7 @@ import styles from "./globals.module.scss";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
+  metadataBase: new URL("https://lokasyonmatematik.com"),
   title: "Lokasyon Matematik | Ankara Matematik Özel Ders",
   description:
     "Ankara’da birebir matematik özel dersiyle başarıya ulaşın. TYT, AYT, LGS ve KPSS için deneyimli öğretmenlerle özel ders fırsatı.",
@@ -17,10 +18,12 @@ export const metadata = {
     description:
       "Başarıya giden yolda seninleyiz. Lokasyon Matematik ile hedefe ulaş!",
     url: "https://lokasyonmatematik.com",
+    siteName: "Lokasyon Matematik",
+    locale: "tr_TR",
     type: "website",
     images: [
       {
-        url: "https://lokasyonmatematik.com/header/sametmathsicon.png",
+        url: "https://lokasyonmatematik.com/footer/og-image.png",
         width: 1200,
         height: 630,
         alt: "Lokasyon Matematik Logo",
@@ -32,7 +35,7 @@ export const metadata = {
     title: "Lokasyon Matematik | Ankara Özel Matematik Dersi",
     description:
       "Başarıya giden yolda seninleyiz. Lokasyon Matematik ile hedefe ulaş!",
-    images: ["https://lokasyonmatematik.com/header/sametmathsicon.png"],
+    images: ["https://lokasyonmatematik.com/footer/og-image.png"],
   },
   icons: {
     icon: "/Titleicon.ico",
@@ -62,7 +65,7 @@ export default function RootLayout({ children }) {
               "@type": "EducationalOrganization",
               name: "Lokasyon Matematik",
               url: "https://lokasyonmatematik.com",
-              logo: "https://lokasyonmatematik.com/header/sametmathsicon.png",
+              logo: "https://lokasyonmatematik.com/footer/og-image.png",
               description:
                 "Ankara’da birebir matematik özel dersiyle başarıya ulaşın. TYT, AYT, LGS ve KPSS için deneyimli öğretmenlerle özel ders fırsatı.",
               address: {
