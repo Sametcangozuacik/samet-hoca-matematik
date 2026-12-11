@@ -15,7 +15,7 @@ export default function LightingPage() {
           <p>
             6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) uyarınca,
             kişisel verileriniz veri sorumlusu olarak{" "}
-            <strong>[Site / Şirket Adı]</strong> tarafından aşağıda açıklanan
+            <strong>[Lokasyon Matematik]</strong> tarafından aşağıda açıklanan
             kapsamda işlenmektedir.
           </p>
         </section>
@@ -63,7 +63,7 @@ export default function LightingPage() {
             KVKK’nın 11. maddesi kapsamındaki (verilerinizin işlenip
             işlenmediğini öğrenme, düzeltilmesini veya silinmesini talep etme
             gibi) tüm haklarınız için bizimle{" "}
-            <a href="mailto:info@siteniz.com">[info@siteniz.com]</a> adresi
+            <a href="mailto:info@siteniz.com">[lokasyonmatematik@gmail.com]</a> adresi
             üzerinden iletişime geçebilirsiniz.
           </p>
         </section>
