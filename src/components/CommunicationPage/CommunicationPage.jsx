@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import emailjs from "@emailjs/browser";
 import Image from "next/image";
 import Link from "next/link";
+// Not: Klasör adındaki Türkçe 'ı' karakterini 'inform' olarak değiştirirseniz burayı da güncelleyin.
 import whatsapp from "../../../public/ınform/wplogicon.svg";
 import gmail from "../../../public/ınform/gmaillogoicon.svg";
 import location from "../../../public/CommunicationPage/location.icon.svg";
@@ -25,7 +26,12 @@ export default function CommunicationPage() {
   const [copied, setCopied] = useState(false);
 
   function formatPhoneNumber(value) {
-    const digits = value.replace(/\D/g, "").slice(0, 11);
+    let digits = value.replace(/\D/g, "");
+    if (digits.length > 0 && digits[0] !== "0") {
+      digits = "0" + digits;
+    }
+    digits = digits.slice(0, 11);
+
     if (digits.length <= 4) return digits;
     if (digits.length <= 7) return `${digits.slice(0, 4)} ${digits.slice(4)}`;
     if (digits.length <= 9)
@@ -57,8 +63,8 @@ export default function CommunicationPage() {
       newErrors.name = "Lütfen adınızı ve soyadınızı giriniz.";
     }
     const rawPhone = formData.phone.replace(/\D/g, "");
-    if (rawPhone.length < 10) {
-      newErrors.phone = "Geçerli bir telefon numarası giriniz.";
+    if (rawPhone.length < 11) {
+      newErrors.phone = "Geçerli bir telefon numarası giriniz (05XX...).";
     }
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(formData.email.trim())) {
@@ -82,8 +88,10 @@ export default function CommunicationPage() {
     setTimeout(() => setCopied(false), 2000);
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
+    if (isSubmitting) return;
+
     setStatus({ type: "", text: "" });
 
     if (!validateForm()) return;
@@ -96,39 +104,44 @@ export default function CommunicationPage() {
 
     const templateParams = {
       name: formData.name.trim(),
+      from_name: formData.name.trim(),
       email: formData.email.trim(),
+      reply_to: formData.email.trim(),
       subject: formData.subject,
       phone: formData.phone,
       message: formData.message.trim() || "Not belirtilmedi.",
     };
 
-    emailjs
-      .send(serviceId, templateId, templateParams, publicKey)
-      .then(() => {
-        setStatus({
-          type: "success",
-          text: "Mesajınız başarıyla alındı! Eğitim danışmanımız en kısa sürede sizinle iletişime geçecektir.",
-        });
-        setFormData({
-          name: "",
-          phone: "",
-          email: "",
-          subject: "",
-          message: "",
-        });
-        setKvkkAccepted(false);
-        setErrors({});
-      })
-      .catch((error) => {
-        console.error("EmailJS Hatası:", error);
-        setStatus({
-          type: "error",
-          text: "Mesaj gönderilemedi. Dilerseniz sağdaki WhatsApp butonundan anında ulaşabilirsiniz.",
-        });
-      })
-      .finally(() => {
-        setIsSubmitting(false);
+    try {
+      await emailjs.send(serviceId, templateId, templateParams, {
+        publicKey: publicKey,
       });
+
+      setStatus({
+        type: "success",
+        text: "Mesajınız başarıyla alındı! Eğitim danışmanımız en kısa sürede sizinle iletişime geçecektir.",
+      });
+      setFormData({
+        name: "",
+        phone: "",
+        email: "",
+        subject: "",
+        message: "",
+      });
+      setKvkkAccepted(false);
+      setErrors({});
+    } catch (error) {
+      console.error("EmailJS Hatası:", error);
+      const errorDetail = error?.text || error?.message || "";
+      setStatus({
+        type: "error",
+        text: `Mesaj gönderilemedi${
+          errorDetail ? ` (${errorDetail})` : ""
+        }. Dilerseniz sağdaki WhatsApp butonundan anında ulaşabilirsiniz.`,
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   const whatsappDirectUrl =
@@ -443,7 +456,7 @@ export default function CommunicationPage() {
               width="100%"
               height="150"
               style={{ border: 0 }}
-              allowFullScreen=""
+              allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />

@@ -1,6 +1,5 @@
 "use client";
 
-import Head from "next/head";
 import { useEffect, useState } from "react";
 import styles from "./page.module.scss";
 
@@ -12,54 +11,55 @@ import WithUs from "@/components/withus/withus";
 
 export default function Home() {
   const [isLoading, setIsLoading] = useState(true);
+  const [shouldRenderLoader, setShouldRenderLoader] = useState(true);
 
   useEffect(() => {
-    const timeout = setTimeout(() => {
-      setIsLoading(false);
-    }, 1200); // Daha kısa süre, hızlı geçiş hissi
+    const hasVisited = sessionStorage.getItem("hasVisitedLokasyon");
+    const duration = hasVisited ? 400 : 1000;
 
-    return () => clearTimeout(timeout);
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+      sessionStorage.setItem("hasVisitedLokasyon", "true");
+    }, duration);
+
+    const removeTimer = setTimeout(() => {
+      setShouldRenderLoader(false);
+    }, duration + 650);
+
+    return () => {
+      clearTimeout(timer);
+      clearTimeout(removeTimer);
+    };
   }, []);
 
   return (
     <>
-      <Head>
-        <title>Lokasyon Matematik | Ankara Özel Ders</title>
-        <meta
-          name="description"
-          content="Ankara’da birebir matematik özel dersiyle başarıya ulaşın. Hemen ücretsiz deneme dersi alın!"
-        />
-        <meta
-          name="keywords"
-          content="matematik özel ders, Ankara özel ders, LGS, AYT, TYT, KPSS, birebir ders"
-        />
-        <meta name="robots" content="index, follow" />
-        <meta property="og:title" content="Lokasyon Matematik" />
-        <meta
-          property="og:description"
-          content="Başarıya giden yolda seninleyiz. Lokasyon Matematik ile hedefe ulaş!"
-        />
-        <meta property="og:image" content="/header/sametmathsicon.svg" />
-        <meta property="og:type" content="website" />
-        <meta name="twitter:card" content="summary_large_image" />
-      </Head>
+      {shouldRenderLoader && (
+        <div
+          className={`${styles.loaderWrapper} ${!isLoading ? styles.slideUp : ""}`}
+          aria-hidden={!isLoading}
+        >
+          <div className={styles.loaderContent}>
+            <div className={styles.emblem}>
+              <div className={styles.arc}></div>
+              <span className={styles.monogram}>LM</span>
+            </div>
 
-      <div className={`${styles.loaderWrapper} ${!isLoading ? styles.hidden : ""}`}>
-        <div className={styles.loaderContent}>
-          <div className={styles.ring}></div>
-          <span className={styles.logoText}>Lokasyon Matematik</span>
+            <div className={styles.textGroup}>
+              <span className={styles.logoText}>Lokasyon Matematik</span>
+              <span className={styles.subText}>Ankara Özel Ders</span>
+            </div>
+          </div>
         </div>
-      </div>
-
-      {!isLoading && (
-        <main className={styles.main}>
-          <MainSection />
-          <Membership />
-          <MainTable />
-          <FixedIcons />
-          <WithUs />
-        </main>
       )}
+
+      <div className={`${styles.main} ${!isLoading ? styles.mainVisible : ""}`}>
+        <MainSection />
+        <Membership />
+        <MainTable />
+        <FixedIcons />
+        <WithUs />
+      </div>
     </>
   );
 }
