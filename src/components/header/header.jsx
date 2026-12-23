@@ -16,7 +16,7 @@ import styles from './header.module.scss';
 
 const NAV_ITEMS = [
     { href: '/', label: 'Anasayfa', icon: home, alt: 'Anasayfa' },
-    { href: 'https://sametetkinlik.site/', label: 'Lokasyon Oyun', icon: game, alt: 'Oyun', external: true },
+    { href: 'https://lokasyonoyun.netlify.app/', label: 'Lokasyon Oyun', icon: game, alt: 'Oyun', external: true },
     { href: '/ours', label: 'Biz Kimiz ?', icon: about, alt: 'Biz Kimiz' },
     { href: '/communication', label: 'İletişim', icon: phone, alt: 'İletişim' },
 ];
