@@ -34,7 +34,7 @@ const CORE_VALUES = [
     {
         title: "Akademik Derinlik & 8 Yıllık Saha Tecrübesi",
         description:
-            "Gazi Üniversitesi Matematik ve Bilgisayar Mühendisliği çift anadal lisans formasyonu, Matematik yüksek lisans uzmanlığı ve 8 yıllık birebir özel ders ile dershane birikimini birleştiriyoruz."
+            "Gazi Üniversitesi Matematik lisans eğitimi, Matematik yüksek lisans uzmanlığı ve 8 yıllık birebir özel ders ile dershane birikimini birleştiriyoruz."
     },
     {
         title: "Ezber Karşıtı, Analitik Bakış Açısı",
@@ -77,12 +77,12 @@ export default function AboutUs({ whatsappPhone = "905073195505" }) {
         <article className={styles.aboutUs} aria-labelledby="about-main-title">
             {/* 1. Üst Başlık ve Kurumsal Hikaye */}
             <header className={styles.heroHeader}>
-                <span className={styles.eyebrowBadge}>Lokasyon Matematik · Kurumsal Profil</span>
+                <span className={styles.eyebrowBadge}>Lokasyon Matematik · Hakkımızda</span>
                 <h1 id="about-main-title" className={styles.mainTitle}>
                     Matematiği Korkulan Bir Ders Olmaktan Çıkarıp, Güçlü Bir Başarı Alanına Dönüştürüyoruz
                 </h1>
                 <p className={styles.leadParagraph}>
-                    Lokasyon Matematik; 8 yılı aşkın birebir özel ders ve dershane deneyimini, Matematik ve Bilgisayar Mühendisliği disiplinlerinin analitik düşünce yapısıyla birleştiren modern bir eğitim platformudur. Temel amacımız; öğrencilere ezberden uzak, sağlam bir matematik temeli kazandırarak akademik hedeflerine özgüvenle ulaşmalarını sağlamaktır.
+                    Lokasyon Matematik; 8 yılı aşkın birebir özel ders ve dershane deneyimini, matematiğin analitik düşünce yapısıyla birleştiren bir birebir özel ders hizmetidir. Temel amacımız; öğrencilere ezberden uzak, sağlam bir matematik temeli kazandırarak akademik hedeflerine özgüvenle ulaşmalarını sağlamaktır.
                 </p>
             </header>
 
@@ -94,7 +94,7 @@ export default function AboutUs({ whatsappPhone = "905073195505" }) {
                         Matematik pek çok öğrenci için karmaşık ve zorlayıcı görünebilir; ancak doğru yöntem, sabırlı bir rehberlik ve kişiye özel bir planlamayla her öğrencinin bu dersi anlayabileceğine inanıyoruz. Öğrencilerimizin yalnızca sınavlarda yüksek netlere ulaşmasını değil, matematiğin mantığını kavrayarak kalıcı bir özgüven kazanmasını hedefliyoruz.
                     </p>
                     <p>
-                        Ankara’da yüz yüze, Türkiye’nin ve yurt dışının her noktasından öğrencilerimizle ise Google Meet ve Zoom üzerinden grafik tablet destekli etkileşimli online sınıflarımızda buluşuyoruz. Derslerimizde öğrencimiz pasif bir dinleyici değil; dijital tahta üzerinde aktif çözüm üreten, soru soran ve sürecin merkezinde yer alan bir katılımcıdır.
+                        Ankara’da yüz yüze, Türkiye’nin ve yurt dışının her noktasından öğrencilerimizle ise Google Meet ve Zoom üzerinden grafik tablet destekli etkileşimli online derslerde buluşuyoruz. Derslerimizde öğrencimiz pasif bir dinleyici değil; dijital tahta üzerinde aktif çözüm üreten, soru soran ve sürecin merkezinde yer alan bir katılımcıdır.
                     </p>
                 </div>
 

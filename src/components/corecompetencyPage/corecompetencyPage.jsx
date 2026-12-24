@@ -4,7 +4,7 @@ import styles from "./corecompetencyPage.module.scss";
 
 export default function CoreCompetencyPage() {
     return (
-            <main>
+            <section>
                 <h2 className={styles.title}>TYT Matematik Konuları</h2>
                 <div className={styles.container}>
                     <p>Temel Kavramlar</p>
@@ -22,7 +22,7 @@ export default function CoreCompetencyPage() {
                     <p>Problemler</p>
                     <p>Kümeler – Kartezyen Çarpım</p>
                     <p>Mantık</p>
-                    <p>Fonskiyonlar</p>
+                    <p>Fonksiyonlar</p>
                     <p>Polinomlar</p>
                     <p>2.Dereceden Denklemler</p>
                     <p>Permütasyon ve Kombinasyon</p>
@@ -46,7 +46,7 @@ export default function CoreCompetencyPage() {
                     <p>Katı Cisimler</p>
                     <p>Çemberin Analitiği</p>
                 </div>
-            </main>
+            </section>
         );
     }
     

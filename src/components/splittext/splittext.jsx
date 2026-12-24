@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 
 export default function SplitText({
+  as: Tag = "div",
   text = "", // default boş string
   className = "",
   delay = 100,
@@ -19,28 +20,33 @@ export default function SplitText({
 }) {
   const containerRef = useRef(null);
 
+  // from/to her render'da yeni nesne olarak gelir; effect'e bağımlılık yapılırsa
+  // animasyon üst bileşen her güncellendiğinde baştan başlar.
+  const optionsRef = useRef(null);
+  useEffect(() => {
+    optionsRef.current = { delay, duration, ease, from, to, onLetterAnimationComplete };
+  });
+
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 
-    const elements = Array.from(container.querySelectorAll("span"));
+    const elements = Array.from(container.querySelectorAll("[data-split]"));
     if (!elements.length) return;
 
+    let tween;
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            gsap.fromTo(elements, from, {
-              ...to,
-              duration,
-              ease,
-              stagger: delay / 1000, // ms -> sn
-              onComplete: () => {
-                if (onLetterAnimationComplete) onLetterAnimationComplete();
-              },
-            });
-            observer.unobserve(container);
-          }
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+
+        const options = optionsRef.current;
+        tween = gsap.fromTo(elements, options.from, {
+          ...options.to,
+          duration: options.duration,
+          ease: options.ease,
+          stagger: options.delay / 1000, // ms -> sn
+          onComplete: () => optionsRef.current.onLetterAnimationComplete?.(),
         });
       },
       { threshold, rootMargin }
@@ -48,31 +54,35 @@ export default function SplitText({
 
     observer.observe(container);
 
-    return () => observer.disconnect();
-  }, [delay, duration, ease, from, to, threshold, rootMargin, onLetterAnimationComplete]);
+    return () => {
+      observer.disconnect();
+      tween?.kill();
+    };
+  }, [text, splitType, threshold, rootMargin]);
 
-  // metni harf veya kelime bazlı böl
-  const splitText = () => {
-    if (!text) return null;
-
-    if (splitType === "words") {
-      return text.split(" ").map((word, index) => (
-        <span key={index} className="inline-block mr-1">
-          {word}
+  // metni harf veya kelime bazlı böl (kelimeler satır sonunda bölünmez)
+  const splitText = () =>
+    text.split(" ").map((word, wordIndex) => (
+      <React.Fragment key={wordIndex}>
+        {wordIndex > 0 && " "}
+        <span
+          style={{ display: "inline-block", whiteSpace: "nowrap" }}
+          data-split={splitType === "words" ? "" : undefined}
+        >
+          {splitType === "words"
+            ? word
+            : Array.from(word).map((char, charIndex) => (
+                <span key={charIndex} data-split="" style={{ display: "inline-block" }}>
+                  {char}
+                </span>
+              ))}
         </span>
-      ));
-    }
-
-    return text.split("").map((char, index) => (
-      <span key={index} className="inline-block">
-        {char === " " ? "\u00A0" : char}
-      </span>
+      </React.Fragment>
     ));
-  };
 
   return (
-    <div ref={containerRef} className={className} style={{ textAlign }}>
+    <Tag ref={containerRef} className={className} style={{ textAlign }}>
       {splitText()}
-    </div>
+    </Tag>
   );
 }

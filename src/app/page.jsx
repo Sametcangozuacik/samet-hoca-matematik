@@ -57,9 +57,11 @@ export default function Home() {
         <MainSection />
         <Membership />
         <MainTable />
-        <FixedIcons />
         <WithUs />
       </div>
+
+      {/* transform uygulanan .main içinde position: fixed çalışmadığı için dışarıda */}
+      <FixedIcons />
     </>
   );
 }

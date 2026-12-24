@@ -4,8 +4,8 @@ import styles from "./alesexamPage.module.scss";
 
 export default function AlesExamPage() {
     return (
-        <main>
-            <h2 className={styles.title}>ALES Matematik Konuları</h2>
+        <section>
+            <h2 className={styles.title}>KPSS &amp; ALES Matematik Konuları</h2>
             <div className={styles.container}>
                 <p>Temel Kavramlar</p>
                 <p>Sayı Basamakları</p>
@@ -22,11 +22,11 @@ export default function AlesExamPage() {
                 <p>Problemler</p>
                 <p>Kümeler – Kartezyen Çarpım</p>
                 <p>Mantık</p>
-                <p>Fonskiyonlar</p>
+                <p>Fonksiyonlar</p>
                 <p>Permütasyon ve Kombinasyon</p>
                 <p>Olasılık</p>
             </div>
-        </main>
+        </section>
     );
 
 }

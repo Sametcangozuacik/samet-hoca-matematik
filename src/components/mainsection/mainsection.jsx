@@ -4,14 +4,14 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import SplitText from "../splittext/splittext.jsx";
-import section from "../../../public/Privatetuition/privatetuition.png";
+import section from "../../../public/Privatetuition/privatetuition.webp";
 import styles from "./mainsection.module.scss";
 
 export default function MainSection() {
   const whatsappUrl =
     "https://wa.me/905073195505?text=Merhaba%2C%20%C3%BCcretsiz%20tan%C4%B1%C5%9Fma%20ve%20seviye%20analizi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.";
 
-  const programs = ["LGS Hazırlık", "TYT - AYT", "Okula Takviye", "Birebir Koçluk"];
+  const programs = ["LGS Hazırlık", "TYT - AYT", "Okula Takviye", "Birebir Ders"];
 
   return (
     <section className={styles.mainSection}>
@@ -22,8 +22,9 @@ export default function MainSection() {
             <span>Ankara Yüz Yüze & Türkiye Geneli Online</span>
           </div>
 
-          <div className={styles.titleStack}>
+          <h1 className={styles.titleStack}>
             <SplitText
+              as="span"
               text="Matematikte Zirveye"
               className={styles.mainSectionTitleOne}
               delay={80}
@@ -38,6 +39,7 @@ export default function MainSection() {
             />
 
             <SplitText
+              as="span"
               text="Lokasyon Matematik"
               className={styles.mainSectionTitleTwo}
               delay={100}
@@ -52,6 +54,7 @@ export default function MainSection() {
             />
 
             <SplitText
+              as="span"
               text="ile Ulaşın!"
               className={styles.mainSectionTitleThree}
               delay={120}
@@ -64,9 +67,10 @@ export default function MainSection() {
               rootMargin="-80px"
               textAlign="left"
             />
-          </div>
+          </h1>
 
           <p className={styles.mainP}>
+            Ankara’da yüz yüze, Türkiye genelinde online matematik özel ders.
             Ezbere dayalı yöntemler yerine; öğrencinin seviyesine özel hazırlanan
             birebir ders programı ve düzenli soru analiziyle matematiği kalıcı
             başarıya dönüştürüyoruz.

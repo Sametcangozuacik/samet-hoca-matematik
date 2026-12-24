@@ -9,6 +9,7 @@ import logo from '../../../public/header/sametmathsicon.svg';
 import logo1 from '../../../public/header/sametmathsicon1.svg';
 import home from '../../../public/header/homeicon.svg';
 import game from '../../../public/header/gamesicon.png';
+import book from '../../../public/header/bookicon.svg';
 import about from '../../../public/header/abouticon.svg';
 import phone from '../../../public/header/phoneicon.svg';
 import customer from '../../../public/header/customericon.svg';
@@ -17,6 +18,7 @@ import styles from './header.module.scss';
 const NAV_ITEMS = [
     { href: '/', label: 'Anasayfa', icon: home, alt: 'Anasayfa' },
     { href: 'https://lokasyonoyun.netlify.app/', label: 'Lokasyon Oyun', icon: game, alt: 'Oyun', external: true },
+    { href: '/testler', label: 'Testler', icon: book, alt: 'Testler' },
     { href: '/ours', label: 'Biz Kimiz ?', icon: about, alt: 'Biz Kimiz' },
     { href: '/communication', label: 'İletişim', icon: phone, alt: 'İletişim' },
 ];
@@ -74,6 +76,7 @@ export default function Header() {
     }, []);
 
     return (
+        <>
         <header
             className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}
             ref={headerRef}
@@ -88,14 +91,6 @@ export default function Header() {
                     priority
                 />
             </Link>
-
-            {isMobile && (
-                <div className={styles.phoneLink}>
-                    <a href="tel:+905073195505" aria-label="Bizi Arayın">
-                        <Image src={customer} width={22} height={22} alt="Telefon" />
-                    </a>
-                </div>
-            )}
 
             <button
                 type="button"
@@ -138,5 +133,16 @@ export default function Header() {
                 })}
             </ul>
         </header>
+
+        {/* backdrop-filter içeren header'ın içinde position: fixed çalışmaz.
+            Anasayfada FixedIcons zaten arama butonu gösterir. */}
+        {isMobile && pathname !== '/' && (
+            <div className={styles.phoneLink}>
+                <a href="tel:+905073195505" aria-label="Bizi Arayın">
+                    <Image src={customer} width={22} height={22} alt="" />
+                </a>
+            </div>
+        )}
+        </>
     );
 }

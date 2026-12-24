@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useMemo, useCallback, useEffect, useRef } from "react";
+import Link from "next/link";
 import styles from "./frequentlyasked.module.scss";
 
 const FAQ_CATEGORIES = [
@@ -13,8 +14,8 @@ const FAQ_CATEGORIES = [
 
 const POPULAR_TAGS = [
     "Ücretsiz Deneme",
-    "Paket Ücretleri",
-    "YKS / LGS",
+    "Paket",
+    "LGS",
     "İptal",
     "Kardeş İndirimi"
 ];
@@ -124,7 +125,7 @@ const FAQ_ITEMS = [
         id: "sinav-hazirlik",
         category: "general",
         question: "Sınavlara (YKS, LGS, YDS, IB vb.) yönelik özel programlarınız var mı?",
-        answer: "Evet; LGS, TYT-AYT, YDS/YÖKDİL ve uluslararası sınavlara hazırlanan öğrenciler için konu anlatımı, deneme analizi, soru çözüm teknikleri ve eğitim koçluğunu kapsayan özel hazırlık programlarımız bulunmaktadır."
+        answer: "Evet; LGS, TYT-AYT, YDS/YÖKDİL ve uluslararası sınavlara hazırlanan öğrenciler için konu anlatımı, deneme analizi ve soru çözüm tekniklerini kapsayan birebir ders programlarımız bulunmaktadır."
     },
     {
         id: "ders-materyalleri",
@@ -141,18 +142,28 @@ const FAQ_ITEMS = [
 ];
 
 function HighlightText({ text, highlight }) {
-    if (!highlight || !highlight.trim()) {
+    const query = (highlight || "").trim().toLocaleLowerCase("tr-TR");
+    if (!query) {
         return <>{text}</>;
     }
 
-    const escapedHighlight = highlight.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const regex = new RegExp(`(${escapedHighlight})`, "gi");
-    const parts = text.split(regex);
+    // Regex "i" bayrağı İ/i ve I/ı eşleşmesini bilmediği için Türkçe küçük harfle aranır
+    const lowerText = text.toLocaleLowerCase("tr-TR");
+    const parts = [];
+    let cursor = 0;
+    let matchIndex = lowerText.indexOf(query);
+    while (matchIndex !== -1) {
+        parts.push(text.slice(cursor, matchIndex));
+        cursor = matchIndex + query.length;
+        parts.push(text.slice(matchIndex, cursor));
+        matchIndex = lowerText.indexOf(query, cursor);
+    }
+    parts.push(text.slice(cursor));
 
     return (
         <>
             {parts.map((part, i) =>
-                part.toLocaleLowerCase("tr-TR") === highlight.toLocaleLowerCase("tr-TR") ? (
+                i % 2 === 1 ? (
                     <mark key={i} className={styles.highlight}>
                         {part}
                     </mark>
@@ -164,18 +175,26 @@ function HighlightText({ text, highlight }) {
     );
 }
 
+const NO_IDS = [];
+
 export default function FrequentlyAsked({
-    items = FAQ_ITEMS,
+    items: allItems = FAQ_ITEMS,
+    excludeIds = NO_IDS,
+    headingTag: Heading = "h2",
     categories = FAQ_CATEGORIES,
     popularTags = POPULAR_TAGS,
     defaultOpenId = "ders-isleyisi",
     initialVisibleCount = 8,
     allowMultiple = false,
     enableSeoSchema = true,
-    contactHref = "/iletisim",
+    contactHref = "/communication",
     whatsappPhone = "905073195505",
     whatsappMessage = "Merhaba, ücretsiz deneme dersi hakkında bilgi almak ve randevu oluşturmak istiyorum."
 }) {
+    const items = useMemo(
+        () => allItems.filter((item) => !excludeIds.includes(item.id)),
+        [allItems, excludeIds]
+    );
     const [openIds, setOpenIds] = useState(() => (defaultOpenId ? [defaultOpenId] : []));
     const [selectedCategory, setSelectedCategory] = useState("all");
     const [searchQuery, setSearchQuery] = useState("");
@@ -240,9 +259,14 @@ export default function FrequentlyAsked({
         [allowMultiple]
     );
 
-    const handleCopyLink = (id) => {
+    const handleCopyLink = async (id) => {
         const url = `${window.location.origin}${window.location.pathname}#${id}`;
-        navigator.clipboard?.writeText(url);
+        try {
+            await navigator.clipboard.writeText(url);
+        } catch {
+            window.prompt("Bağlantıyı kopyalayın:", url);
+            return;
+        }
         setCopiedId(id);
         setTimeout(() => setCopiedId(null), 2000);
     };
@@ -330,10 +354,10 @@ export default function FrequentlyAsked({
 
             <div className={styles.layoutWrapper}>
                 <aside className={styles.infoColumn}>
-                    <span className={styles.badge}>Destek & Bilgi Merkezi</span>
-                    <h2 id="faq-main-heading" className={styles.frequentlyAskedTitle}>
+                    <span className={styles.badge}>Merak Edilenler</span>
+                    <Heading id="faq-main-heading" className={styles.frequentlyAskedTitle}>
                         Sıkça Sorulan Sorular
-                    </h2>
+                    </Heading>
                     <p className={styles.subtitle}>
                         Eğitim sürecimiz, online ders altyapımız ve programlarımız hakkında en çok merak edilen soruları sizin için yanıtladık.
                     </p>
@@ -341,16 +365,16 @@ export default function FrequentlyAsked({
                     <div className={styles.helpCard}>
                         <div className={styles.helpCardHeader}>
                             <span className={styles.statusDot} aria-hidden="true" />
-                            <span>Eğitim Danışmanlarımız Aktif</span>
+                            <span>Sorularınızı Yanıtlıyoruz</span>
                         </div>
                         <h3>Aradığınız cevabı bulamadınız mı?</h3>
                         <p>
                             Öğrencimizin seviyesine uygun özel ders planlaması ve ücretsiz deneme dersi için bizimle doğrudan iletişime geçebilirsiniz.
                         </p>
                         <div className={styles.helpActions}>
-                            <a href={contactHref} className={styles.primaryBtn}>
+                            <Link href={contactHref} className={styles.primaryBtn}>
                                 Bize Ulaşın
-                            </a>
+                            </Link>
                             <a
                                 href={defaultWhatsappUrl}
                                 target="_blank"

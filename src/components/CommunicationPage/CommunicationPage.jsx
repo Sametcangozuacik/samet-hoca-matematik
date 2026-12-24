@@ -7,7 +7,9 @@ import Link from "next/link";
 import whatsapp from "../../../public/ınform/wplogicon.svg";
 import gmail from "../../../public/ınform/gmaillogoicon.svg";
 import location from "../../../public/CommunicationPage/location.icon.svg";
+import phoneicon from "../../../public/footer/phoneicon.svg";
 import instagramicon from "../../../public/footer/instagramicon.svg";
+import { trackLead } from "@/components/adsTracking/adsTracking";
 import styles from "./CommunicationPage.module.scss";
 
 export default function CommunicationPage() {
@@ -26,7 +28,8 @@ export default function CommunicationPage() {
   const [copied, setCopied] = useState(false);
 
   function formatPhoneNumber(value) {
-    let digits = value.replace(/\D/g, "");
+    // +90 / 0090 / 90 ülke kodunu temizle (yapıştırma ve otomatik doldurma)
+    let digits = value.replace(/\D/g, "").replace(/^0*90/, "");
     if (digits.length > 0 && digits[0] !== "0") {
       digits = "0" + digits;
     }
@@ -63,7 +66,7 @@ export default function CommunicationPage() {
       newErrors.name = "Lütfen adınızı ve soyadınızı giriniz.";
     }
     const rawPhone = formData.phone.replace(/\D/g, "");
-    if (rawPhone.length < 11) {
+    if (!/^0[2-5]\d{9}$/.test(rawPhone)) {
       newErrors.phone = "Geçerli bir telefon numarası giriniz (05XX...).";
     }
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -80,10 +83,15 @@ export default function CommunicationPage() {
     return Object.keys(newErrors).length === 0;
   }
 
-  function handleCopyEmail(e) {
+  async function handleCopyEmail(e) {
     e.preventDefault();
     e.stopPropagation();
-    navigator.clipboard.writeText("lokasyonmatematik@gmail.com");
+    try {
+      await navigator.clipboard.writeText("lokasyonmatematik@gmail.com");
+    } catch {
+      window.prompt("E-posta adresini kopyalayın:", "lokasyonmatematik@gmail.com");
+      return;
+    }
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }
@@ -116,10 +124,11 @@ export default function CommunicationPage() {
       await emailjs.send(serviceId, templateId, templateParams, {
         publicKey: publicKey,
       });
+      trackLead("form");
 
       setStatus({
         type: "success",
-        text: "Mesajınız başarıyla alındı! Eğitim danışmanımız en kısa sürede sizinle iletişime geçecektir.",
+        text: "Mesajınız başarıyla alındı! En kısa sürede sizinle iletişime geçeceğiz.",
       });
       setFormData({
         name: "",
@@ -374,7 +383,7 @@ export default function CommunicationPage() {
             <a href="tel:+905073195505" className={styles.miniCard}>
               <div className={styles.miniTop}>
                 <div className={styles.iconBox}>
-                  <Image src={whatsapp} width={22} height={22} alt="Telefon" />
+                  <Image src={phoneicon} width={22} height={22} alt="Telefon" />
                 </div>
                 <span className={styles.miniTag}>Telefon</span>
               </div>

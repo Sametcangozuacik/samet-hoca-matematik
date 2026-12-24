@@ -7,7 +7,7 @@ export default function LightingPage() {
       <div className={styles.container}>
         <header className={styles.header}>
           <h1>AYDINLATMA METNİ</h1>
-          <p className={styles.lastUpdated}>Son Güncelleme: 09.12.2026</p>
+          <p className={styles.lastUpdated}>Son Güncelleme: 25.12.2026</p>
         </header>
 
         <section className={styles.section}>
@@ -15,7 +15,7 @@ export default function LightingPage() {
           <p>
             6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) uyarınca,
             kişisel verileriniz veri sorumlusu olarak{" "}
-            <strong>[Lokasyon Matematik]</strong> tarafından aşağıda açıklanan
+            <strong>Lokasyon Matematik</strong> tarafından aşağıda açıklanan
             kapsamda işlenmektedir.
           </p>
         </section>
@@ -34,8 +34,8 @@ export default function LightingPage() {
             </li>
             <li>
               <strong>İletişim Bilgileri:</strong> İletişim formu veya e-posta
-              yoluyla bize ulaşmanız halinde paylaştığınız ad, soyad, e-posta
-              adresi ve mesaj içeriği.
+              yoluyla bize ulaşmanız halinde paylaştığınız ad, soyad, telefon
+              numarası, e-posta adresi, seçtiğiniz konu ve mesaj içeriği.
             </li>
           </ul>
         </section>
@@ -47,10 +47,30 @@ export default function LightingPage() {
             sağlanması, tarafımıza ilettiğiniz soru veya taleplerin
             yanıtlanması ve yasal yükümlülüklerin yerine getirilmesi amacıyla
             işlenir. Verileriniz reklam veya pazarlama amacıyla üçüncü taraflara
-            satılmaz; yalnızca barındırma (hosting) hizmeti sağlayıcıları ve
-            yasal zorunluluk halinde yetkili kamu kurumlarıyla paylaşılabilir.
+            satılmaz; yalnızca barındırma (hosting) ve e-posta iletim hizmeti
+            sağlayıcıları ile yasal zorunluluk halinde yetkili kamu kurumlarıyla
+            paylaşılabilir.
+          </p>
+          <p>
+            İletişim formuna yazdığınız bilgiler, bize e-posta olarak
+            ulaştırılması için <strong>EmailJS</strong> (EmailJS Pte. Ltd.)
+            hizmeti üzerinden iletilir ve Gmail hesabımıza ulaşır. Bu
+            hizmetlerin sunucuları yurt dışında bulunabilir.
           </p>
         </section>
+
+        {process.env.NEXT_PUBLIC_GOOGLE_TAG_ID && (
+          <section className={styles.section}>
+            <h2>Reklam ve Ölçüm Çerezleri</h2>
+            <p>
+              Onay vermeniz halinde, reklamlarımızın ve site ziyaretlerinin
+              ölçülmesi için Google çerezleri kullanılır; çerez bilgileri, IP
+              adresi ve sitedeki tıklamalarınız Google’a aktarılır. Onay
+              vermezseniz bu çerezler yüklenmez. Tercihinizi tarayıcınızdaki
+              site verilerini silerek sıfırlayabilirsiniz.
+            </p>
+          </section>
+        )}
 
         <section className={styles.section}>
           <h2>4. Saklama Süresi ve Haklarınız</h2>
@@ -63,7 +83,7 @@ export default function LightingPage() {
             KVKK’nın 11. maddesi kapsamındaki (verilerinizin işlenip
             işlenmediğini öğrenme, düzeltilmesini veya silinmesini talep etme
             gibi) tüm haklarınız için bizimle{" "}
-            <a href="mailto:info@siteniz.com">[lokasyonmatematik@gmail.com]</a> adresi
+            <a href="mailto:lokasyonmatematik@gmail.com">lokasyonmatematik@gmail.com</a> adresi
             üzerinden iletişime geçebilirsiniz.
           </p>
         </section>

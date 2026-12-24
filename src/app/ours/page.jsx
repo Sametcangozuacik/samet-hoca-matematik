@@ -60,7 +60,7 @@ export default function Ours() {
     };
 
     return (
-        <main className={styles.oursPageSection}>
+        <div className={styles.oursPageSection}>
             <div className={styles.oursContainer}>
                 <nav className={styles.oursContent} aria-label="Kurumsal Bölümler">
                     <ul className={styles.oursContentLinkBox} role="tablist">
@@ -101,6 +101,6 @@ export default function Ours() {
                     {activeComponent === "achievements" && <OurAchievements />}
                 </div>
             </div>
-        </main>
+        </div>
     );
 }

@@ -8,7 +8,7 @@ import styles from './FixedIcons.module.scss';
 const FixedIcons = () => {
   return (
     <div className={styles.fixedIcons}>
-      <a href="tel:+905073195505" target="_blank" rel="noopener noreferrer">
+      <a href="tel:+905073195505">
         <Image 
           src={Phone}
           alt="Arama" 

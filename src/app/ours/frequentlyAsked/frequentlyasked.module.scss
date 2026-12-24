@@ -382,6 +382,10 @@ $white: #ffffff;
             .accordionCollapse {
                 grid-template-rows: 1fr;
             }
+
+            .accordionInner {
+                visibility: visible;
+            }
         }
     }
 
@@ -474,6 +478,9 @@ $white: #ffffff;
 
     .accordionInner {
         overflow: hidden;
+        // Kapalı cevaplardaki bağlantılara klavye ile odaklanılmasın
+        visibility: hidden;
+        transition: visibility 0.32s ease;
     }
 
     &BoxDescription {

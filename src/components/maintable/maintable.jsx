@@ -42,7 +42,7 @@ const ABILITIES = [
     name: "YKS Matematik",
     level: "TYT – AYT",
     description:
-      "Süre yönetimi, deneme analizi ve hedef odaklı birebir koçluk ile sınav netlerini zirveye taşıyoruz.",
+      "Süre yönetimi, deneme analizi ve hedef odaklı birebir ders ile sınav netlerini zirveye taşıyoruz.",
     tags: ["TYT - AYT", "Deneme Analizi"],
     href: "/universite-hazirlik",
     image: "/maintable/maintablosix.svg",
@@ -62,7 +62,7 @@ const ABILITIES = [
     description:
       "Calculus, Lineer Cebir ve Diferansiyel Denklemler gibi temel üniversite derslerinde vize-final desteği.",
     tags: ["Calculus I-II", "Lineer Cebir"],
-    href: "/universite-hazirlik",
+    href: "/universite-hazirlik#universite-dersleri",
     image: "/maintable/maintablofive.svg",
   },
 ];

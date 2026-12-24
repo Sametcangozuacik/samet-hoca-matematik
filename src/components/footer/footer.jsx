@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import styles from "./footer.module.scss";
 import Image from "next/image";
 import Link from "next/link";
@@ -40,6 +40,8 @@ const EDUCATION_LINKS = [
 
 const ABOUT_LINKS = [
   { href: "/ours", label: "Biz Kimiz?", icon: question },
+  { href: "/testler", label: "Ücretsiz Testler", icon: bookopen },
+  { href: "/sss", label: "Sıkça Sorulan Sorular", icon: question },
   { href: "/lighting", label: "Aydınlatma Metni", icon: lamp },
   { href: "/kvkk", label: "KVKK Politikaları", icon: policy },
 ];
@@ -68,8 +70,16 @@ const FEATURE_TAGS = [
   "Yeni Nesil Sorular",
 ];
 
+const BUILD_YEAR = 2026;
+
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
+  // Derleme yılı ile ziyaret yılı farklıysa hydration hatası oluşmaması için
+  // yıl, sayfa yüklendikten sonra güncellenir.
+  const [currentYear, setCurrentYear] = useState(BUILD_YEAR);
+
+  useEffect(() => {
+    setCurrentYear(new Date().getFullYear());
+  }, []);
 
   const handleScrollTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -253,7 +263,7 @@ export default function Footer() {
             {/* Çalışma Saatleri Kartı */}
             <div className={styles.hoursCard}>
               <span className={styles.hoursLabel}>Ders & İletişim Saatleri</span>
-              <span className={styles.hoursValue}>Her Gün: 09:00 – 21:00</span>
+              <span className={styles.hoursValue}>Pzt – Cmt: 09:00 – 20:00</span>
             </div>
           </div>
         </div>

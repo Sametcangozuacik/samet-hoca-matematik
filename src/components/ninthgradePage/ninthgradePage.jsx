@@ -2,26 +2,25 @@
 import styles from './ninthgradepage.module.scss';
 
 
-export default function ninthgradePage() {
+export default function NinthGradePage() {
     return (
-        <main>
+        <section>
         <h2 className={styles.title}>9. Sınıf Matematik Konuları</h2>
         <div className={styles.container}>
-            <p>Mantık</p>
-            <p>Kümelerde Temel Kavramlar</p>
-            <p>Kümelerde İşlemler</p>
-            <p>Sayı Kümeleri</p>
-            <p>Bölünebilme Kuralları</p>
-            <p>Birinci Dereceden Denklemler ve Eşitsizlikler</p>
-            <p>Denklemler ve Eşitsizliklerle İlgili Uygulamalar</p>
-            <p>Üçgenlerde Temel Kavramlar</p>
+            <p>Gerçek Sayılar ve Sayı Kümeleri</p>
+            <p>Üslü ve Köklü İfadeler</p>
+            <p>Aralıklar ve Özdeşlikler</p>
+            <p>Doğrusal Fonksiyonlar</p>
+            <p>Mutlak Değer Fonksiyonu</p>
+            <p>Doğrusal Denklemler ve Eşitsizlikler</p>
+            <p>Üçgende Açı ve Kenar İlişkileri</p>
+            <p>Geometrik Dönüşümler</p>
             <p>Üçgenlerde Eşlik ve Benzerlik</p>
-            <p>Üçgenlerin Yardımcı Elemanları</p>
-            <p>Dik Üçgen ve Trigonometri</p>
-            <p>Üçgenin Alanı</p>
-            <p>Merkezî Eğilim ve Yayılım Ölçüleri</p>
-            <p>Verilerin Grafikle Gösterilmesi</p>
+            <p>Tales, Öklid ve Pisagor Teoremleri</p>
+            <p>Algoritma ve Mantık Bağlaçları</p>
+            <p>Tek Nicel Değişkenli Veri Analizi</p>
+            <p>Deneysel ve Teorik Olasılık</p>
         </div>
-    </main>
+    </section>
     )
 }

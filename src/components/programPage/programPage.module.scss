@@ -1,0 +1,132 @@
+@use "../../app/_variables.scss" as *;
+
+$accent-neon: rgb(10, 255, 148);
+
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 4rem) 1.25rem;
+  box-sizing: border-box;
+
+  section {
+    scroll-margin-top: 110px;
+  }
+}
+
+.header {
+  max-width: 760px;
+  margin: 0 auto 2.5rem;
+  text-align: center;
+  font-family: $primary-font;
+  color: $secondary-color;
+
+  h1 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    line-height: 1.2;
+    margin: 0.9rem 0 0.75rem;
+  }
+
+  p {
+    font-size: 1.08rem;
+    line-height: 1.65;
+    margin: 0;
+  }
+}
+
+.level {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background-color: rgba($accent-neon, 0.24);
+  border: 1px solid rgba($accent-neon, 0.55);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.primary,
+.secondary {
+  padding: 0.8rem 1.6rem;
+  border-radius: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  color: $secondary-color;
+  border: 1.5px solid $accent-neon;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.primary {
+  background-color: $accent-neon;
+}
+
+.secondary {
+  background-color: #fff;
+  border-color: rgba($secondary-color, 0.2);
+}
+
+.faq,
+.related {
+  max-width: 850px;
+  margin: 3rem auto 0;
+  font-family: $primary-font;
+  color: $secondary-color;
+
+  h2 {
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    text-align: center;
+    margin: 0 0 1.25rem;
+  }
+}
+
+.faqItem {
+  background-color: #fff;
+  border: 1px solid rgba($secondary-color, 0.14);
+  border-radius: 14px;
+  padding: 1.1rem 1.35rem;
+  margin-bottom: 0.8rem;
+
+  h3 {
+    font-size: 1.08rem;
+    margin: 0 0 0.4rem;
+  }
+
+  p {
+    line-height: 1.65;
+    margin: 0;
+  }
+}
+
+.related ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.related a {
+  display: inline-block;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  background-color: #fff;
+  border: 1px solid rgba($secondary-color, 0.2);
+  color: $secondary-color;
+  text-decoration: none;
+
+  &:hover {
+    border-color: $accent-neon;
+  }
+}

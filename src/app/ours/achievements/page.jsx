@@ -1,12 +1,6 @@
-import React from "react";
-import OursPage from "../../../components/ours/ours";
+import { redirect } from "next/navigation";
 
-
-
+// Başarılar artık /ours sayfasındaki sekmede gösteriliyor
 export default function Achievements() {
-    return (
-        <main>
-            <OursPage />
-        </main>
-    )
+    redirect("/ours?tab=achievements");
 }

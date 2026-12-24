@@ -1,3 +1,8 @@
 .root {
     background-color: #f8f1e9;
+
+    // Tarayıcının varsayılan 8px kenar boşluğunu kaldır
+    body {
+        margin: 0;
+    }
 }

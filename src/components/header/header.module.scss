@@ -110,6 +110,10 @@
 
   @media (max-width: 860px) {
     width: 165px;
+    // Mobil logo dosyası kare; üst ve alt boşluğu kırpılır
+    aspect-ratio: 165 / 60;
+    object-fit: cover;
+    object-position: 50% 43%;
   }
 
   @media (max-width: 480px) {

@@ -6,7 +6,7 @@
     "dev": "open -a Safari http://localhost:3000 && next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
@@ -14,13 +14,16 @@
     "gsap": "^3.13.0",
     "lucide-react": "^0.509.0",
     "moment": "^2.30.1",
-    "next": "14.2.5",
-    "react": "^18",
-    "react-dom": "^18",
+    "next": "16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "sass": "^1.79.4"
   },
   "devDependencies": {
-    "eslint": "^8",
-    "eslint-config-next": "14.2.5"
+    "eslint": "^9.39.5",
+    "eslint-config-next": "16.5.3"
+  },
+  "engines": {
+    "node": ">=20.9.0"
   }
 }
