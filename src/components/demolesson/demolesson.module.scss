@@ -196,3 +196,33 @@
     margin: 0 0 1rem;
   }
 }
+
+@media (max-width: 600px) {
+  // Kart içinde kart görünümü telefonda yer kaybettiriyor
+  .demoLesson {
+    width: 100%;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  .demoLesson__list {
+    gap: 10px;
+  }
+
+  .demoLesson__item {
+    padding: 1.05rem 1.1rem;
+    text-align: left;
+
+    p {
+      margin-bottom: 0.7rem;
+    }
+  }
+
+  .demoLesson__button {
+    max-width: none;
+    margin: 0;
+  }
+}

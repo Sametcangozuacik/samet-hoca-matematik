@@ -215,23 +215,39 @@
     }
 }
 
-/* Mobil cihazlara uygun yapı */
+/* Telefon ve tablet: sekmeler alt alta değil, tek satırda yan yana */
 @media (max-width: 768px) {
+    .oursContent {
+        padding: 10px;
+    }
+
     .oursContentLinkBox {
-        flex-direction: column;
-        width: 100%;
-        gap: 8px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
 
         li {
-            width: 100%;
-            max-width: 320px;
+            display: flex;
         }
     }
 
     .oursContentLink {
         width: 100%;
-        padding: 12px 16px;
+        min-height: 52px;
+        padding: 8px 6px 12px;
+        font-size: clamp(0.8rem, 3.4vw, 1rem);
+        line-height: 1.2;
         text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .oursPageSection {
+        padding: 14px 10px 28px;
+    }
+
+    .componentContainer {
+        padding: 14px 12px;
     }
 }
 

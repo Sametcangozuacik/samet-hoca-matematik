@@ -368,66 +368,23 @@
   }
 }
 
-.phoneLink {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  width: 50px;
-  height: 50px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(
-    135deg,
-    color.adjust($primary-color, $lightness: 4%),
-    color.adjust($primary-color, $lightness: -10%)
-  );
-  border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, 0.3);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-  z-index: 1000;
-  animation: subtlePulse 2.8s infinite;
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
-
-  a {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
+// Parmakla rahat basılabilen menü düğmesi
+@media (max-width: 860px) {
+  .hamburger {
+    min-width: 44px;
+    min-height: 44px;
+    left: 0.5rem;
   }
+}
 
-  img {
-    width: 23px;
-    height: 23px;
-    object-fit: contain;
-    transition: transform 0.25s ease;
-  }
+@media (max-width: 860px) {
+  .link {
+    box-sizing: border-box;
+    background-color: #fffaf4;
 
-  &:hover {
-    transform: scale(1.08) translateY(-2px);
-    box-shadow: 0 12px 24px rgba($primary-color, 0.4);
-    animation: none;
-
-    img {
-      transform: rotate(12deg) scale(1.05);
-    }
-  }
-
-  &:active {
-    transform: scale(0.93);
-  }
-
-  @media (max-width: 480px) {
-    bottom: 16px;
-    right: 16px;
-    width: 46px;
-    height: 46px;
-
-    img {
-      width: 21px;
-      height: 21px;
+    .headerlink {
+      box-sizing: border-box;
+      width: 100%;
     }
   }
 }

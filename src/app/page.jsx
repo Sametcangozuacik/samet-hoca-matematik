@@ -5,7 +5,6 @@ import styles from "./page.module.scss";
 
 import MainSection from "@/components/mainsection/mainsection";
 import MainTable from "@/components/maintable/maintable";
-import FixedIcons from "@/components/FixedIcons/FixedIcons";
 import Membership from "@/components/membership/membership";
 import WithUs from "@/components/withus/withus";
 
@@ -59,9 +58,6 @@ export default function Home() {
         <MainTable />
         <WithUs />
       </div>
-
-      {/* transform uygulanan .main içinde position: fixed çalışmadığı için dışarıda */}
-      <FixedIcons />
     </>
   );
 }

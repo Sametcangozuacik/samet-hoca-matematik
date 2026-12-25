@@ -12,7 +12,6 @@ import game from '../../../public/header/gamesicon.png';
 import book from '../../../public/header/bookicon.svg';
 import about from '../../../public/header/abouticon.svg';
 import phone from '../../../public/header/phoneicon.svg';
-import customer from '../../../public/header/customericon.svg';
 import styles from './header.module.scss';
 
 const NAV_ITEMS = [
@@ -76,7 +75,6 @@ export default function Header() {
     }, []);
 
     return (
-        <>
         <header
             className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}
             ref={headerRef}
@@ -133,16 +131,5 @@ export default function Header() {
                 })}
             </ul>
         </header>
-
-        {/* backdrop-filter içeren header'ın içinde position: fixed çalışmaz.
-            Anasayfada FixedIcons zaten arama butonu gösterir. */}
-        {isMobile && pathname !== '/' && (
-            <div className={styles.phoneLink}>
-                <a href="tel:+905073195505" aria-label="Bizi Arayın">
-                    <Image src={customer} width={22} height={22} alt="" />
-                </a>
-            </div>
-        )}
-        </>
     );
 }

@@ -139,3 +139,75 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
         transition: none !important;
     }
 }
+
+.item {
+    display: block;
+    line-height: 0;
+    text-decoration: none;
+}
+
+.label {
+    display: none;
+}
+
+@media (min-width: 861px) {
+    .mobileOnly {
+        display: none;
+    }
+}
+
+// Telefon ve tablet: içeriğin üstüne binmeyen alt çubuk
+@media (max-width: 860px) {
+    .fixedIcons {
+        left: 0;
+        right: 0;
+        bottom: 0;
+        flex-direction: row;
+        justify-content: center;
+        gap: 8px;
+        padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+        background-color: rgba(255, 254, 252, 0.96);
+        border-top: 1px solid rgba(15, 23, 42, 0.1);
+        box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    .item {
+        flex: 1;
+        max-width: 200px;
+        min-height: 46px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        border-radius: 13px;
+        color: #333;
+        line-height: 1;
+
+        &:nth-child(2) {
+            background-color: rgba($accent-neon, 0.2);
+            box-shadow: inset 0 0 0 1.5px $accent-neon;
+        }
+
+        &:active {
+            opacity: 0.75;
+        }
+    }
+
+    .item .icon {
+        width: 22px;
+        height: 22px;
+        padding: 0;
+        border: 0;
+        background: none;
+        box-shadow: none;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        animation: none;
+    }
+
+    .label {
+        display: inline;
+        font-size: 0.88rem;
+        font-weight: 600;
+    }
+}

@@ -453,3 +453,49 @@ $font-size-sm: 0.875rem;
   max-width: 300px;
   border-radius: 20px;
 }
+
+@media (max-width: 600px) {
+  .sectionHeader {
+    margin-bottom: 2.25rem;
+  }
+
+  .trustBar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .trustItem {
+    padding: 0.55rem 0.6rem;
+    text-align: left;
+    line-height: 1.3;
+  }
+
+  .stepsWrapper {
+    gap: 3rem;
+  }
+
+  .memberShipSectionContent {
+    gap: 1.35rem;
+  }
+
+  .imageCard {
+    padding: 3.1rem 1rem 1.1rem;
+  }
+
+  .stepImage {
+    max-width: 235px;
+  }
+
+  .stepPhoto {
+    max-width: 190px;
+  }
+
+  .stepBadge {
+    margin-bottom: 0.7rem;
+  }
+
+  .stepTitle {
+    margin-bottom: 0.8rem;
+  }
+}

@@ -151,9 +151,13 @@ const ACHIEVEMENTS_DATA = [
     }
 ];
 
+const INITIAL_YEARS = 2;
+
 export default function OurAchievements({ whatsappPhone = "905073195505" }) {
     const [selectedCategory, setSelectedCategory] = useState("all");
     const [selectedYear, setSelectedYear] = useState("all");
+
+    const [showAllYears, setShowAllYears] = useState(false);
 
     const availableYears = useMemo(
         () => ["all", ...ACHIEVEMENTS_DATA.map((item) => item.year)],
@@ -173,6 +177,11 @@ export default function OurAchievements({ whatsappPhone = "905073195505" }) {
             }))
             .filter((block) => block.students.length > 0);
     }, [selectedCategory, selectedYear]);
+
+    // Filtre yokken önce son iki yıl gösterilir, sayfa çok uzamaz
+    const isFiltering = selectedCategory !== "all" || selectedYear !== "all";
+    const visibleBlocks =
+        isFiltering || showAllYears ? filteredBlocks : filteredBlocks.slice(0, INITIAL_YEARS);
 
     const whatsappUrl = useMemo(() => {
         const cleanPhone = whatsappPhone.replace(/\D/g, "");
@@ -266,7 +275,7 @@ export default function OurAchievements({ whatsappPhone = "905073195505" }) {
             </div>
 
             {filteredBlocks.length > 0 ? (
-                filteredBlocks.map((block) => (
+                visibleBlocks.map((block) => (
                     <div key={block.year} className={styles.yearBlock}>
                         <h2 className={styles.yearTitle}>{block.year}</h2>
                         <p className={styles.description}>{block.description}</p>
@@ -304,6 +313,16 @@ export default function OurAchievements({ whatsappPhone = "905073195505" }) {
                         Tüm Başarıları Göster
                     </button>
                 </div>
+            )}
+
+            {visibleBlocks.length < filteredBlocks.length && (
+                <button
+                    type="button"
+                    className={styles.showMoreBtn}
+                    onClick={() => setShowAllYears(true)}
+                >
+                    Önceki Yılları Göster ({filteredBlocks.length - visibleBlocks.length} yıl)
+                </button>
             )}
 
             <div className={styles.ctaBanner}>

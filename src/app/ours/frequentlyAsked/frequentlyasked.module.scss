@@ -667,3 +667,55 @@ $white: #ffffff;
         }
     }
 }
+
+@media (max-width: 640px) {
+    .frequentlyAsked.frequentlyAsked {
+        padding: 14px 2px;
+
+        .tagChip {
+            min-height: 38px;
+            padding: 6px 12px;
+        }
+
+        // Kategoriler tek satırda yana kaydırılır
+        .toolbar {
+            display: block;
+            min-width: 0;
+        }
+
+        .rightColumn {
+            min-width: 0;
+        }
+
+        .categoryTabs {
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            padding: 2px 2px 6px;
+            scrollbar-width: none;
+
+            &::-webkit-scrollbar {
+                display: none;
+            }
+        }
+
+        .tabBtn {
+            flex-shrink: 0;
+            min-height: 42px;
+        }
+
+        .secondaryBtn {
+            text-align: center;
+            justify-content: center;
+        }
+
+        .copyLinkBtn {
+            min-height: 38px;
+        }
+    }
+}
+
+@media (max-width: 860px) {
+    .frequentlyAsked.frequentlyAsked .searchInput {
+        font-size: 16px;
+    }
+}

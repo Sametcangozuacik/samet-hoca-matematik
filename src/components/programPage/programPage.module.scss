@@ -130,3 +130,22 @@ $accent-neon: rgb(10, 255, 148);
     border-color: $accent-neon;
   }
 }
+
+@media (max-width: 540px) {
+  .page {
+    padding: 1.75rem 1rem 2.5rem;
+  }
+
+  .header {
+    margin-bottom: 2rem;
+
+    p {
+      font-size: 1rem;
+    }
+  }
+
+  .actions a {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+}

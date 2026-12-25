@@ -1,6 +1,7 @@
 import { Inter } from "next/font/google";
 import Header from "@/components/header/header";
 import Footer from "@/components/footer/footer";
+import FixedIcons from "@/components/FixedIcons/FixedIcons";
 import AdsTracking from "@/components/adsTracking/adsTracking";
 import { SITE_URL, pageMetadata } from "@/data/site";
 import styles from "./globals.module.scss";
@@ -95,6 +96,7 @@ export default function RootLayout({ children }) {
         <Header />
         <main>{children}</main>
         <Footer />
+        <FixedIcons />
         <AdsTracking />
       </body>
     </html>

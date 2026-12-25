@@ -554,3 +554,53 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     transform: translateY(-2px);
   }
 }
+
+// Alt iletişim çubuğu son satırları kapatmasın
+@media (max-width: 860px) {
+  .footerWrapper {
+    padding-bottom: 64px;
+  }
+}
+
+// Telefonda iki sütun: sayfa kısalır, linkler sola hizalı okunur
+@media (max-width: 540px) {
+  .footerGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 26px 14px;
+  }
+
+  .linkCol {
+    align-items: flex-start;
+    text-align: left;
+
+    &:last-child {
+      grid-column: 1 / -1;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+  }
+
+  .linkList {
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .navLink {
+    min-height: 42px;
+    font-size: 0.87rem;
+  }
+
+  .hoursCard {
+    max-width: none;
+  }
+
+  .ctaBadge {
+    font-size: 0.75rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .bottomLinks a {
+    padding: 10px 6px;
+  }
+}
