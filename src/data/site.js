@@ -31,3 +31,19 @@ export function pageMetadata({ title, description, path }) {
     },
   };
 }
+
+// Google'a sayfanın site içindeki yerini bildirir
+export function breadcrumbSchema(...items) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [{ name: SITE_NAME, path: "" }, ...items].map(
+      ({ name, path }, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name,
+        item: `${SITE_URL}${path}`,
+      })
+    ),
+  };
+}

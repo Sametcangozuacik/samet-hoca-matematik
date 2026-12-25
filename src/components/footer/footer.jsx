@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import styles from "./footer.module.scss";
 import Image from "next/image";
 import Link from "next/link";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { jakarta } from "@/app/fonts";
 
 // Görseller
 import logo from "../../../public/header/sametmathsicon.svg";
@@ -23,12 +23,6 @@ import policy from "../../../public/footer/policyicon.svg";
 import question from "../../../public/footer/questionicon.svg";
 import instagramicon from "../../../public/footer/instagramicon.svg";
 import location from "../../../public/CommunicationPage/location.icon.svg";
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
 
 const EDUCATION_LINKS = [
   { href: "/ilkokul", label: "İlkokul Matematiği", icon: book },

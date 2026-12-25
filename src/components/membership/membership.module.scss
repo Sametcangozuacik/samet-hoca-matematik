@@ -1,8 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap');
-
 // Değişkenler
-$primary-font: "Kanit", sans-serif;
-$body-font: "Poppins", sans-serif;
+$primary-font: var(--font-kanit), sans-serif;
+$body-font: var(--font-poppins), sans-serif;
 $primary-color: #3583f0;
 $secondary-color: #545454;
 $tertiary-color: #f8f9fa;

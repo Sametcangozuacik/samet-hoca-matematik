@@ -1,14 +1,8 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { jakarta } from "@/app/fonts";
 import styles from "./maintabel.module.scss";
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
 
 const ABILITIES = [
   {
@@ -88,7 +82,7 @@ export default function MainTable() {
 
         {/* Kartlar Grid Alanı */}
         <div className={styles.abilitiesContainer}>
-          {ABILITIES.map(({ name, level, description, tags, href, image }, index) => (
+          {ABILITIES.map(({ name, level, description, tags, href, image }) => (
             <Link key={name} href={href} className={styles.abilityCard}>
               {/* Kart Üst Satır: İkon + Seviye Rozeti */}
               <div className={styles.cardTop}>
@@ -99,7 +93,6 @@ export default function MainTable() {
                     width={36}
                     height={36}
                     className={styles.abilityImage}
-                    priority={index < 3}
                   />
                 </div>
                 <span className={styles.levelBadge}>{level}</span>

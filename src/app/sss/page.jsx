@@ -1,6 +1,7 @@
 import React from "react";
 import FrequentlyAsked from "../ours/frequentlyAsked/frequentlyasked";
-import { pageMetadata } from "@/data/site";
+import JsonLd from "@/components/jsonLd/jsonLd";
+import { breadcrumbSchema, pageMetadata } from "@/data/site";
 import styles from "../ours/ourspage.module.scss";
 
 export const metadata = pageMetadata({
@@ -16,6 +17,7 @@ const EXCLUDED = ["egitmen-degisikligi", "egitmen-secimi"];
 export default function Faq() {
   return (
     <div className={styles.oursPageSection}>
+      <JsonLd data={breadcrumbSchema({ name: "Sıkça Sorulan Sorular", path: "/sss" })} />
       <div className={styles.oursContainer}>
         <div className={styles.componentContainer}>
           <FrequentlyAsked headingTag="h1" excludeIds={EXCLUDED} initialVisibleCount={50} />

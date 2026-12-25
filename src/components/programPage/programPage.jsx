@@ -5,7 +5,7 @@ import { PROGRAMS, COMMON_FAQ } from "@/data/programs";
 import { SITE_URL, SITE_NAME } from "@/data/site";
 import styles from "./programPage.module.scss";
 
-export default function ProgramPage({ slug, title, level, description, metaDescription, faq, children }) {
+export default function ProgramPage({ slug, title, level, description, metaDescription, aboutTitle, about, faq, children }) {
   const whatsappUrl = `https://wa.me/905073195505?text=${encodeURIComponent(
     `Merhaba, ${title} programı hakkında bilgi almak istiyorum.`
   )}`;
@@ -60,6 +60,19 @@ export default function ProgramPage({ slug, title, level, description, metaDescr
           </Link>
         </div>
       </header>
+
+      <section className={styles.about}>
+        <h2>{aboutTitle}</h2>
+        {about.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+        {slug === "ortaokul" && (
+          <p>
+            Konu tekrarı için:{" "}
+            <Link href="/konu-anlatimi/ebob-ekok">EBOB – EKOK nasıl bulunur?</Link>
+          </p>
+        )}
+      </section>
       {children}
 
       <DemoLesson program={slug} />

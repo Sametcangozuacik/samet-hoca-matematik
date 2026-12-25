@@ -8,6 +8,11 @@ export const PROGRAMS = {
     metaTitle: "İlkokul Matematik Özel Ders Ankara | Lokasyon Matematik",
     metaDescription:
       "Ankara’da ve online ilkokul matematik özel ders. Temel işlem becerisi, problem çözme ve okula takviye. 20 dakikalık ücretsiz tanışma dersi.",
+    aboutTitle: "İlkokulda Matematik Dersleri Nasıl İlerliyor?",
+    about: [
+      "İlkokulda amaç çok soru çözmek değil, sayıları ve dört işlemi gerçekten anlamaktır. İlk görüşmede öğrencinin hangi konuda zorlandığını belirliyor, derslere oradan başlıyoruz.",
+      "Dersler Ankara’da yüz yüze ya da online yapılır. Ödevler kontrol edilir, gelişim veliyle düzenli olarak paylaşılır.",
+    ],
     faq: [
       {
         question: "Dersler ne kadar sürüyor?",
@@ -29,6 +34,11 @@ export const PROGRAMS = {
     metaTitle: "LGS ve Ortaokul Matematik Özel Ders Ankara | Lokasyon Matematik",
     metaDescription:
       "Ankara’da ve online LGS matematik özel ders. 5, 6, 7 ve 8. sınıf okula takviye, yeni nesil soru çözümü ve deneme analizi. Ücretsiz tanışma dersi.",
+    aboutTitle: "LGS ve Ortaokul Matematiğinde Nasıl Çalışıyoruz?",
+    about: [
+      "LGS matematik soruları işlem bilgisinin yanında okuduğunu anlamayı ve yorum yapmayı ister. Bu yüzden önce konunun mantığını oturtuyor, sonra yeni nesil sorularla pekiştiriyoruz.",
+      "5, 6 ve 7. sınıflarda okul konularını takip ediyor ve eksikleri kapatıyoruz. 8. sınıfta haftalık plana deneme analizi de ekleniyor.",
+    ],
     faq: [
       {
         question: "LGS için haftada kaç saat matematik dersi gerekir?",
@@ -50,6 +60,11 @@ export const PROGRAMS = {
     metaTitle: "Lise Matematik Özel Ders Ankara | Lokasyon Matematik",
     metaDescription:
       "Ankara’da ve online lise matematik özel ders. 9, 10, 11 ve 12. sınıf yazılıya hazırlık, eksik konu telafisi ve düzenli takip. Ücretsiz tanışma dersi.",
+    aboutTitle: "Lise Matematiğinde Nasıl Destek Oluyoruz?",
+    about: [
+      "Lisede konular birbirinin üzerine kurulur; 9. sınıfta kalan bir eksik, sonraki yıllarda fonksiyon ve trigonometride karşınıza çıkar. Önce bu eksikleri buluyor, okulun işlediği konuyla birlikte tamamlıyoruz.",
+      "Yazılı dönemlerinde konu özeti ve soru çözümüne ağırlık veriyoruz. 11 ve 12. sınıfta program, YKS hazırlığıyla birlikte yürütülebilir.",
+    ],
     faq: [
       {
         question: "Okul yazılılarına hazırlık yapıyor musunuz?",
@@ -71,6 +86,11 @@ export const PROGRAMS = {
     metaTitle: "TYT AYT Matematik Özel Ders Ankara | Lokasyon Matematik",
     metaDescription:
       "Ankara’da ve online TYT-AYT matematik özel ders. Kişiye özel YKS programı, geometri, deneme analizi ve soru çözüm teknikleri. Ücretsiz tanışma dersi.",
+    aboutTitle: "TYT ve AYT Matematiğe Nasıl Hazırlanıyoruz?",
+    about: [
+      "TYT’de temel kavramlar, problemler ve hız; AYT’de fonksiyon, trigonometri, logaritma, türev ve integral gibi konular öne çıkar. Çalışma planını mevcut netlerinize ve hedefinize göre ikisi arasında paylaştırıyoruz.",
+      "Deneme sonuçlarını konu konu inceliyor, sık yanlış yaptığınız konulara geri dönüyoruz. Geometri de programın içindedir.",
+    ],
     faq: [
       {
         question: "YKS için haftada kaç saat matematik dersi almalıyım?",
@@ -92,6 +112,11 @@ export const PROGRAMS = {
     metaTitle: "KPSS, ALES ve DGS Matematik Özel Ders Ankara | Lokasyon Matematik",
     metaDescription:
       "Ankara’da ve online KPSS, ALES ve DGS matematik özel ders. Temelden başlayan program, pratik çözüm teknikleri ve çıkmış soru analizi.",
+    aboutTitle: "KPSS, ALES ve DGS Matematiğine Nasıl Başlıyoruz?",
+    about: [
+      "Matematiğe uzun süre ara verdiyseniz temel kavramlardan başlıyoruz. Konular oturdukça problemlere ve süre tutarak soru çözmeye geçiyoruz.",
+      "Çalışanlar için online ders zaman kazandırır. Talep ederseniz dersler kaydedilir, tekrar ederken yeniden izleyebilirsiniz.",
+    ],
     faq: [
       {
         question: "DGS için de ders veriyor musunuz?",

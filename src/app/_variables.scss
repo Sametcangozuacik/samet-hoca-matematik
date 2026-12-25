@@ -1,7 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800&display=swap');
-
 //Font Family
-$primary-font:"Kanit", sans-serif;
+$primary-font:var(--font-kanit), sans-serif;
 
 //Colors
 $primary-color: #3583f0;

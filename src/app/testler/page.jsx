@@ -2,7 +2,8 @@ import React from "react";
 import Link from "next/link";
 import DemoLesson from "@/components/demolesson/demolesson";
 import { TESTS } from "@/data/tests";
-import { SITE_URL, pageMetadata } from "@/data/site";
+import JsonLd from "@/components/jsonLd/jsonLd";
+import { SITE_URL, breadcrumbSchema, pageMetadata } from "@/data/site";
 import styles from "@/components/programPage/programPage.module.scss";
 
 export const metadata = pageMetadata({
@@ -37,6 +38,7 @@ export default function Tests() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
+      <JsonLd data={breadcrumbSchema({ name: "Ücretsiz Testler", path: "/testler" })} />
       <header className={styles.header}>
         <span className={styles.level}>5. Sınıftan TYT’ye</span>
         <h1>Ücretsiz Matematik Testleri</h1>
@@ -61,6 +63,15 @@ export default function Tests() {
         </div>
       </header>
       <DemoLesson />
+
+      <nav className={styles.related} aria-label="Konu anlatımları">
+        <h2>Konu Anlatımı</h2>
+        <ul>
+          <li>
+            <Link href="/konu-anlatimi/ebob-ekok">EBOB – EKOK Nasıl Bulunur?</Link>
+          </li>
+        </ul>
+      </nav>
     </div>
   );
 }

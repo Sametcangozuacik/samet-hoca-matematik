@@ -1,12 +1,10 @@
-import { Inter } from "next/font/google";
+import { inter, jakarta, kanit, poppins } from "./fonts";
 import Header from "@/components/header/header";
 import Footer from "@/components/footer/footer";
 import FixedIcons from "@/components/FixedIcons/FixedIcons";
 import AdsTracking from "@/components/adsTracking/adsTracking";
 import { SITE_URL, pageMetadata } from "@/data/site";
 import styles from "./globals.module.scss";
-
-const inter = Inter({ subsets: ["latin", "latin-ext"] });
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -40,7 +38,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="tr" className={styles.root}>
+    <html lang="tr" className={`${styles.root} ${jakarta.variable} ${kanit.variable} ${poppins.variable}`}>
       <body className={inter.className}>
         <script
           type="application/ld+json"
@@ -60,6 +58,7 @@ export default function RootLayout({ children }) {
                 jobTitle: "Matematik özel ders eğitmeni",
                 alumniOf: "Gazi Üniversitesi",
               },
+              priceRange: "1.000 TL – 2.000 TL",
               telephone: "+905073195505",
               email: "lokasyonmatematik@gmail.com",
               image: "https://lokasyonmatematik.com/og-image.png",

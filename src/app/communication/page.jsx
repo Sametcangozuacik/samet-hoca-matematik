@@ -1,6 +1,7 @@
 import React from "react";
 import CommunicationPage from "../../components/CommunicationPage/CommunicationPage";
-import { pageMetadata } from "@/data/site";
+import JsonLd from "@/components/jsonLd/jsonLd";
+import { breadcrumbSchema, pageMetadata } from "@/data/site";
 
 
 export const metadata = pageMetadata({
@@ -12,6 +13,9 @@ export const metadata = pageMetadata({
 
 export default function Communication() {
     return (
-        <CommunicationPage />
+        <>
+            <JsonLd data={breadcrumbSchema({ name: "İletişim", path: "/communication" })} />
+            <CommunicationPage />
+        </>
     )
 }
