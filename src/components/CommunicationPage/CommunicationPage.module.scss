@@ -1,19 +1,20 @@
-// Ultra-Premium Palet
-$navy-deep: #090d16;
-$navy-rich: #111827;
-$gold-accent: #b89352;
-$gold-light: #f8f4eb;
+@use "../../app/_variables.scss" as vars;
+
+$ink: vars.$ink-color;
+$accent: vars.$link-color;
+$neon: vars.$neon-color;
 $surface: #ffffff;
-$bg-input: #f8fafc;
-$border-subtle: #e2e8f0;
-$text-primary: #0f172a;
-$text-secondary: #64748b;
+$bg-input: #fdfaf6;
+$border-subtle: rgba(84, 84, 84, 0.2);
+$text-primary: vars.$ink-color;
+$text-secondary: vars.$secondary-color;
 
 .contactPageSection {
   width: 100%;
-  padding: 6rem 1.5rem;
+  padding: clamp(2.5rem, 6vw, 4.5rem) 1.25rem 1rem;
+  color: $ink;
   background-color: transparent;
-  font-family: var(--font-jakarta), sans-serif;
+  font-family: var(--font-kanit), sans-serif;
   box-sizing: border-box;
 
   *,
@@ -25,7 +26,7 @@ $text-secondary: #64748b;
 
   .headerWrapper {
     max-width: 780px;
-    margin: 0 auto 4.25rem auto;
+    margin: 0 auto 2.5rem auto;
     text-align: center;
 
     .badge {
@@ -39,8 +40,8 @@ $text-secondary: #64748b;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       background-color: rgba(255, 255, 255, 0.96);
-      color: $navy-deep;
-      border: 1px solid rgba($gold-accent, 0.45);
+      color: $ink;
+      border: 1px solid rgba($accent, 0.45);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
       margin-bottom: 1.25rem;
 
@@ -49,8 +50,8 @@ $text-secondary: #64748b;
         width: 6px;
         height: 6px;
         border-radius: 50%;
-        background-color: $gold-accent;
-        box-shadow: 0 0 0 3px rgba($gold-accent, 0.25);
+        background-color: $accent;
+        box-shadow: 0 0 0 3px rgba($accent, 0.25);
       }
     }
 
@@ -107,12 +108,7 @@ $text-secondary: #64748b;
       left: 0;
       right: 0;
       height: 4px;
-      background: linear-gradient(
-        90deg,
-        $navy-deep 0%,
-        $gold-accent 50%,
-        $navy-deep 100%
-      );
+      background-color: $neon;
     }
 
     @media (max-width: 600px) {
@@ -133,13 +129,13 @@ $text-secondary: #64748b;
         left: 0;
         width: 48px;
         height: 2px;
-        background-color: $gold-accent;
+        background-color: $accent;
       }
 
       .contactPageH2 {
         font-size: 1.5rem;
         font-weight: 750;
-        color: $navy-deep;
+        color: $ink;
         margin: 0 0 0.35rem 0;
         letter-spacing: -0.02em;
       }
@@ -208,7 +204,7 @@ $text-secondary: #64748b;
       letter-spacing: 0.015em;
 
       span {
-        color: $gold-accent;
+        color: $accent;
         font-weight: 700;
       }
 
@@ -224,7 +220,7 @@ $text-secondary: #64748b;
       border-radius: 14px;
       border: 1.5px solid $border-subtle;
       background-color: $bg-input;
-      color: $navy-deep;
+      color: $ink;
       font-size: 0.95rem;
       font-family: inherit;
       transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -241,9 +237,9 @@ $text-secondary: #64748b;
       &:focus {
         outline: none;
         background-color: #ffffff;
-        border-color: $gold-accent;
+        border-color: $accent;
         box-shadow:
-          0 0 0 4px rgba($gold-accent, 0.14),
+          0 0 0 4px rgba($accent, 0.14),
           0 6px 16px -4px rgba(9, 13, 22, 0.06);
         transform: translateY(-1px);
       }
@@ -262,7 +258,7 @@ $text-secondary: #64748b;
     select.contactPageFormInput {
       cursor: pointer;
       appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23b89352' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231d6ae5' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 1.1rem center;
       padding-right: 2.85rem;
@@ -295,27 +291,27 @@ $text-secondary: #64748b;
       transition: all 0.2s ease;
 
       &:hover {
-        background-color: $gold-light;
-        border-color: rgba($gold-accent, 0.3);
+        background-color: rgba($neon, 0.1);
+        border-color: rgba($accent, 0.3);
       }
 
       input[type="checkbox"] {
         margin-top: 0.18rem;
         width: 17px;
         height: 17px;
-        accent-color: $navy-deep;
+        accent-color: $ink;
         cursor: pointer;
         flex-shrink: 0;
       }
 
       a {
-        color: $navy-deep;
+        color: $ink;
         font-weight: 700;
         text-decoration: none;
-        border-bottom: 1.5px solid $gold-accent;
+        border-bottom: 1.5px solid $accent;
 
         &:hover {
-          color: $gold-accent;
+          color: $accent;
         }
       }
     }
@@ -325,16 +321,16 @@ $text-secondary: #64748b;
       overflow: hidden;
       margin-top: auto;
       padding: 1.1rem 1.85rem;
-      border: 1px solid rgba($gold-accent, 0.35);
+      border: 1px solid $neon;
       border-radius: 14px;
-      background: linear-gradient(135deg, $navy-deep 0%, #1e293b 100%);
-      color: #ffffff;
+      background-color: $neon;
+      color: $ink;
       font-size: 1rem;
       font-weight: 650;
       letter-spacing: 0.025em;
       cursor: pointer;
       transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 0 12px 26px -6px rgba(9, 13, 22, 0.42);
+      box-shadow: 0 8px 20px rgba($neon, 0.3);
 
       &::after {
         content: "";
@@ -355,8 +351,7 @@ $text-secondary: #64748b;
 
       &:hover:not(:disabled) {
         transform: translateY(-2px);
-        border-color: $gold-accent;
-        box-shadow: 0 16px 32px -6px rgba(9, 13, 22, 0.5);
+        box-shadow: 0 12px 26px rgba($neon, 0.42);
 
         &::after {
           left: 140%;
@@ -401,11 +396,11 @@ $text-secondary: #64748b;
     padding: 1.05rem 1.25rem;
     margin-bottom: 1rem;
     border-radius: 16px;
-    background: linear-gradient(135deg, #064e3b 0%, #047857 100%);
+    background-color: rgba($neon, 0.2);
+    border: 1px solid rgba($neon, 0.6);
     text-decoration: none;
-    color: #ffffff;
+    color: $ink;
     transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    box-shadow: 0 10px 22px -6px rgba(4, 120, 87, 0.35);
 
     .bannerIcon {
       width: 42px;
@@ -431,7 +426,7 @@ $text-secondary: #64748b;
 
       span {
         font-size: 0.79rem;
-        color: #d1fae5;
+        color: $text-secondary;
       }
     }
 
@@ -439,7 +434,7 @@ $text-secondary: #64748b;
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.16);
+      background: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -450,7 +445,7 @@ $text-secondary: #64748b;
 
     &:hover {
       transform: translateY(-2px);
-      box-shadow: 0 14px 28px -6px rgba(4, 120, 87, 0.45);
+      box-shadow: 0 14px 28px -6px rgba(15, 23, 42, 0.18);
 
       .arrowBadge {
         transform: translate(2px, -2px);
@@ -482,13 +477,13 @@ $text-secondary: #64748b;
 
       &:hover {
         background-color: #ffffff;
-        border-color: rgba($gold-accent, 0.45);
+        border-color: rgba($accent, 0.45);
         box-shadow: 0 8px 20px -6px rgba(9, 13, 22, 0.08);
         transform: translateY(-2px);
 
         .iconBox {
-          background-color: $gold-light;
-          border-color: rgba($gold-accent, 0.4);
+          background-color: rgba($neon, 0.1);
+          border-color: rgba($accent, 0.4);
         }
       }
 
@@ -502,7 +497,7 @@ $text-secondary: #64748b;
       .miniValue {
         font-size: 0.94rem;
         font-weight: 750;
-        color: $navy-deep;
+        color: $ink;
         margin-bottom: 0.2rem;
       }
 
@@ -528,7 +523,7 @@ $text-secondary: #64748b;
 
     &:hover {
       background-color: #ffffff;
-      border-color: rgba($gold-accent, 0.45);
+      border-color: rgba($accent, 0.45);
       box-shadow: 0 8px 20px -6px rgba(9, 13, 22, 0.08);
     }
 
@@ -550,7 +545,7 @@ $text-secondary: #64748b;
       .emailValue {
         font-size: 0.9rem;
         font-weight: 700;
-        color: $navy-deep;
+        color: $ink;
         word-break: break-all;
       }
     }
@@ -560,7 +555,7 @@ $text-secondary: #64748b;
       border-radius: 10px;
       border: 1px solid $border-subtle;
       background-color: #ffffff;
-      color: $navy-deep;
+      color: $ink;
       font-size: 0.76rem;
       font-weight: 650;
       cursor: pointer;
@@ -569,9 +564,9 @@ $text-secondary: #64748b;
 
       &:hover,
       &.copied {
-        background-color: $navy-deep;
+        background-color: $ink;
         color: #ffffff;
-        border-color: $navy-deep;
+        border-color: $ink;
       }
     }
   }
@@ -592,7 +587,7 @@ $text-secondary: #64748b;
     );
     border: 1px solid rgba(225, 48, 108, 0.18);
     text-decoration: none;
-    color: $navy-deep;
+    color: $ink;
     transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 
     .igLeft {
@@ -644,7 +639,7 @@ $text-secondary: #64748b;
         strong {
           font-size: 0.93rem;
           font-weight: 750;
-          color: $navy-deep;
+          color: $ink;
         }
 
         .igPill {

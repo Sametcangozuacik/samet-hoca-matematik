@@ -1,7 +1,6 @@
 @use "../../app/_variables.scss" as vars;
 
 // Renk ve Efekt Değişkenleri
-$font-jakarta: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 $accent-neon: rgb(10, 255, 148);
 $accent-neon-soft: rgba(10, 255, 148, 0.16);
 $surface-light: rgb(255, 254, 252);
@@ -12,7 +11,7 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 // Ortak Başlık Stili Mixin'i
 @mixin title-pill($bg-color, $font-size, $is-primary: false) {
   box-sizing: border-box;
-  font-family: $font-jakarta;
+  font-family: vars.$primary-font;
   font-size: $font-size;
   font-weight: 700;
   line-height: 1.22;
@@ -98,7 +97,7 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   padding: 28px 20px;
   box-sizing: border-box;
   overflow-x: hidden;
-  font-family: $font-jakarta;
+  font-family: vars.$primary-font;
   background-image: radial-gradient(
       circle at 82% 28%,
       rgba(10, 255, 148, 0.12) 0%,
@@ -313,7 +312,7 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   padding: 12px 24px;
   border: 2px solid $accent-neon;
   border-radius: 13px;
-  font-family: $font-jakarta;
+  font-family: vars.$primary-font;
   font-size: 0.9rem;
   font-weight: 700;
   letter-spacing: 0.005em;
@@ -359,7 +358,7 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   padding: 12px 22px;
   border: 1.5px solid rgba(15, 23, 42, 0.16);
   border-radius: 13px;
-  font-family: $font-jakarta;
+  font-family: vars.$primary-font;
   font-size: 0.9rem;
   font-weight: 600;
   letter-spacing: 0.005em;
@@ -407,14 +406,9 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     justify-content: center;
   }
 
+  // The steps right below say the same, so phones skip it
   @media (max-width: 540px) {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    width: 100%;
-    max-width: 420px;
-    gap: 0;
-    padding: 12px 6px;
-    text-align: center;
+    display: none;
   }
 
   .trustItem {
@@ -498,7 +492,7 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   @media (max-width: 960px) {
     max-width: 270px;
     order: -1;
-    margin-bottom: 10px;
+    margin-bottom: 18px;
 
     &::before {
       inset: 5px -5px -5px 5px;
@@ -509,6 +503,19 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   @media (max-width: 480px) {
     max-width: 235px;
   }
+}
+
+.photoCaption {
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 18px;
+  border-radius: 999px;
+  background-color: $accent-neon;
+  color: vars.$ink-color;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .mainSectionImage {

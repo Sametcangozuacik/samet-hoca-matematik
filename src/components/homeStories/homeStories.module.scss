@@ -1,0 +1,92 @@
+@use "../../app/_variables.scss" as *;
+
+.stories {
+  padding: clamp(2.75rem, 6vw, 4.5rem) 1.25rem;
+  background-color: #fffefc;
+  font-family: $primary-font;
+  color: $ink-color;
+  text-align: center;
+
+  h2 {
+    margin: 0 0 1.75rem;
+    font-size: clamp(1.6rem, 3.6vw, 2.4rem);
+    line-height: 1.2;
+  }
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+}
+
+.card {
+  padding: 1.4rem;
+  border-radius: 18px;
+  background-color: $background-color;
+  text-align: left;
+
+  h3 {
+    margin: 0.35rem 0 0.8rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  @media (max-width: 860px) {
+    padding: 0.95rem 1.1rem;
+
+    h3 {
+      margin: 0.15rem 0 0.35rem;
+    }
+  }
+}
+
+.exam {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #0a6b41;
+}
+
+.change {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.6rem;
+  color: $secondary-color;
+
+  strong {
+    font-size: 1.3rem;
+    color: $link-color;
+  }
+}
+
+.duration {
+  padding-top: 0.45rem;
+  font-size: 0.9rem;
+  color: $secondary-color;
+}
+
+.allLink {
+  display: inline-block;
+  margin-top: 1.25rem;
+  padding: 0.5rem;
+  color: $link-color;
+  font-weight: 500;
+}

@@ -1,0 +1,57 @@
+@use "../../app/_variables.scss" as *;
+
+.homeTests {
+  box-sizing: border-box;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(2.75rem, 6vw, 4.5rem) 1rem;
+  font-family: $primary-font;
+  color: $ink-color;
+  text-align: center;
+}
+
+.header {
+  margin-bottom: 1.75rem;
+
+  h2 {
+    margin: 0 0 0.6rem;
+    font-size: clamp(1.6rem, 3.6vw, 2.4rem);
+    line-height: 1.2;
+  }
+
+  p {
+    margin: 0;
+    line-height: 1.6;
+    color: $secondary-color;
+  }
+}
+
+.homeTests li {
+  text-align: left;
+}
+
+.allLink {
+  display: inline-block;
+  margin-top: 1.75rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 14px;
+  background-color: $neon-color;
+  color: $ink-color;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.articles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem 1.1rem;
+  margin-top: 1.25rem;
+  color: $secondary-color;
+
+  a {
+    padding: 0.35rem 0;
+    color: $link-color;
+  }
+}

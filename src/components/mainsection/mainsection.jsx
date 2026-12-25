@@ -95,8 +95,8 @@ export default function MainSection() {
               <span className={styles.arrow}>→</span>
             </a>
 
-            <Link href="/communication" className={styles.secondaryButton}>
-              Bilgi Formu
+            <Link href="/#book-trial" className={styles.secondaryButton}>
+              Gün ve Saat Seç
             </Link>
           </div>
 
@@ -118,14 +118,15 @@ export default function MainSection() {
           </div>
         </div>
 
-        <div className={styles.rightImageWrapper}>
+        <figure className={styles.rightImageWrapper}>
           <Image
             src={section}
-            alt="Ankara'nın Uzman Eğitmenlerinden Online veya Yüz Yüze Ders Fırsatları"
+            alt="Samet Hoca, birebir matematik özel ders"
             className={styles.mainSectionImage}
             priority
           />
-        </div>
+          <figcaption className={styles.photoCaption}>Samet Hoca</figcaption>
+        </figure>
       </div>
     </section>
   );

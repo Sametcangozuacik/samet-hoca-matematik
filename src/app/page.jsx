@@ -6,7 +6,9 @@ import styles from "./page.module.scss";
 import MainSection from "@/components/mainsection/mainsection";
 import MainTable from "@/components/maintable/maintable";
 import Membership from "@/components/membership/membership";
-import WithUs from "@/components/withus/withus";
+import HomeTests from "@/components/homeTests/homeTests";
+import HomeStories from "@/components/homeStories/homeStories";
+import TrialBooking from "@/components/trialBooking/trialBooking";
 
 export default function Home() {
   const [isLoading, setIsLoading] = useState(true);
@@ -56,7 +58,9 @@ export default function Home() {
         <MainSection />
         <Membership />
         <MainTable />
-        <WithUs />
+        <HomeTests />
+        <HomeStories />
+        <TrialBooking />
       </div>
     </>
   );

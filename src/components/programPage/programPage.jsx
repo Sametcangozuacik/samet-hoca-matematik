@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import DemoLesson from "@/components/demolesson/demolesson";
+import { ARTICLES } from "@/data/articles";
 import { PROGRAMS, COMMON_FAQ } from "@/data/programs";
 import { SITE_URL, SITE_NAME } from "@/data/site";
 import styles from "./programPage.module.scss";
@@ -10,6 +11,7 @@ export default function ProgramPage({ slug, title, level, description, metaDescr
     `Merhaba, ${title} programı hakkında bilgi almak istiyorum.`
   )}`;
 
+  const articles = ARTICLES.filter((article) => article.program === slug);
   const url = `${SITE_URL}/${slug}`;
   const schema = {
     "@context": "https://schema.org",
@@ -55,8 +57,8 @@ export default function ProgramPage({ slug, title, level, description, metaDescr
           >
             WhatsApp ile Bilgi Al
           </a>
-          <Link href="/communication" className={styles.secondary}>
-            Bilgi Formu
+          <Link href="/#book-trial" className={styles.secondary}>
+            Tanışma Dersi Planla
           </Link>
         </div>
       </header>
@@ -66,16 +68,25 @@ export default function ProgramPage({ slug, title, level, description, metaDescr
         {about.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
-        {slug === "ortaokul" && (
+        {articles.length > 0 && (
           <p>
             Konu tekrarı için:{" "}
-            <Link href="/konu-anlatimi/ebob-ekok">EBOB – EKOK nasıl bulunur?</Link>
+            {articles.map(({ path, name }, index) => (
+              <React.Fragment key={path}>
+                {index > 0 && ", "}
+                <Link href={path}>{name}</Link>
+              </React.Fragment>
+            ))}
           </p>
         )}
       </section>
-      {children}
 
       <DemoLesson program={slug} />
+
+      <section className={styles.topics}>
+        <h2>Konular</h2>
+        {children}
+      </section>
 
       <section className={styles.faq}>
         <h2>Sık Sorulan Sorular</h2>

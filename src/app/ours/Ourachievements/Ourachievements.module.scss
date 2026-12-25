@@ -1,9 +1,10 @@
 @use "sass:color";
+@use "../../_variables.scss" as vars;
 
 // Variables (Mevcut renklerin korundu)
-$primary-color: #3583f0;
-$secondary-color: #1D2026;
-$tertiary-color: #f8f9fa;
+$primary-color: vars.$link-color;
+$secondary-color: vars.$ink-color;
+$tertiary-color: #fdfaf6;
 $white: #ffffff;
 $border-light: rgba(29, 32, 38, 0.1);
 $shadow-small: 0 2px 5px rgba(0, 0, 0, 0.08);
@@ -24,7 +25,7 @@ $shadow-large: 0 4px 12px rgba(0, 0, 0, 0.08);
 
 // Title
 .sectionTitle {
-  color: $primary-color;
+  color: $secondary-color;
   font-size: 2rem;
   text-align: center;
   font-weight: 700;
@@ -361,11 +362,11 @@ $shadow-large: 0 4px 12px rgba(0, 0, 0, 0.08);
 
 // 5. CTA Banner
 .ctaBanner {
-  background-color: $secondary-color;
-  color: $white;
+  background-color: rgba(vars.$neon-color, 0.14);
+  color: $secondary-color;
   padding: 1.5rem;
   border-radius: 10px;
-  border-left: 5px solid $primary-color;
+  border: 1px solid rgba(vars.$neon-color, 0.55);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -376,13 +377,13 @@ $shadow-large: 0 4px 12px rgba(0, 0, 0, 0.08);
   h3 {
     margin: 0 0 0.4rem 0;
     font-size: 1.2rem;
-    color: $white;
+    color: $secondary-color;
   }
 
   p {
     margin: 0;
     font-size: 0.9rem;
-    color: rgba($white, 0.85);
+    color: vars.$secondary-color;
     line-height: 1.45;
   }
 }
@@ -390,8 +391,8 @@ $shadow-large: 0 4px 12px rgba(0, 0, 0, 0.08);
 .ctaButton {
   flex-shrink: 0;
   padding: 0.8rem 1.25rem;
-  background-color: $primary-color;
-  color: $white;
+  background-color: vars.$neon-color;
+  color: $secondary-color;
   font-size: 0.9rem;
   font-weight: 700;
   text-decoration: none;
@@ -399,7 +400,7 @@ $shadow-large: 0 4px 12px rgba(0, 0, 0, 0.08);
   transition: background-color 0.2s ease, transform 0.2s ease;
 
   &:hover {
-    background-color: color.adjust($primary-color, $lightness: -7%);
+    background-color: color.adjust(vars.$neon-color, $lightness: -5%);
     transform: translateY(-2px);
   }
 }

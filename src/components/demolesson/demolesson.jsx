@@ -3,7 +3,7 @@ import Image from "next/image";
 import { TESTS } from "@/data/tests";
 import styles from "./demolesson.module.scss";
 
-function TestCards({ tests, heading: Heading }) {
+export function TestCards({ tests, heading: Heading }) {
   return (
     <ul className={styles.demoLesson__list}>
       {tests.map(({ file, title, level, name, questions, feature, cover }) => (

@@ -1,7 +1,6 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { jakarta } from "@/app/fonts";
 import styles from "./maintabel.module.scss";
 
 const ABILITIES = [
@@ -56,7 +55,7 @@ const ABILITIES = [
     description:
       "Calculus, Lineer Cebir ve Diferansiyel Denklemler gibi temel üniversite derslerinde vize-final desteği.",
     tags: ["Calculus I-II", "Lineer Cebir"],
-    href: "/universite-hazirlik#universite-dersleri",
+    href: "/universite-hazirlik#university-courses",
     image: "/maintable/maintablofive.svg",
   },
 ];
@@ -64,7 +63,7 @@ const ABILITIES = [
 export default function MainTable() {
   return (
     <section
-      className={`${styles.abilities} ${jakarta.className}`}
+      className={styles.abilities}
       aria-labelledby="abilities-title"
     >
       <div className={styles.sectionInner}>

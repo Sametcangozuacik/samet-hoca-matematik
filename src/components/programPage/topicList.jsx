@@ -1,15 +1,18 @@
 import React from "react";
-import styles from "../corecompetencyPage/corecompetencyPage.module.scss";
+import styles from "./topicList.module.scss";
 
-export default function TopicList({ id, title, topics }) {
+export default function TopicList({ id, title, topics, open = false }) {
   return (
-    <section id={id}>
-      <h2 className={styles.title}>{title}</h2>
-      <div className={styles.container}>
+    <details id={id} className={styles.topicList} open={open}>
+      <summary>
+        <h3>{title}</h3>
+        <span>{topics.length} konu</span>
+      </summary>
+      <ul>
         {topics.map((topic) => (
-          <p key={topic}>{topic}</p>
+          <li key={topic}>{topic}</li>
         ))}
-      </div>
-    </section>
+      </ul>
+    </details>
   );
 }

@@ -76,6 +76,7 @@ $accent-neon: rgb(10, 255, 148);
 }
 
 .faq,
+.topics,
 .related {
   max-width: 850px;
   margin: 3rem auto 0;
@@ -195,7 +196,12 @@ $accent-neon: rgb(10, 255, 148);
     margin: 0 0 1rem;
   }
 
+  // Wide tables scroll inside themselves on small phones
   table {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    overflow-x: auto;
     border-collapse: collapse;
     margin: 0 0 1rem;
     background-color: #fff;
@@ -206,6 +212,10 @@ $accent-neon: rgb(10, 255, 148);
     padding: 0.5rem 1.1rem;
     border: 1px solid rgba($secondary-color, 0.2);
     text-align: center;
+
+    @media (max-width: 480px) {
+      padding: 0.45rem 0.5rem;
+    }
   }
 }
 

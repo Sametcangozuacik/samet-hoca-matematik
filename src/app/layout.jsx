@@ -1,4 +1,4 @@
-import { inter, jakarta, kanit, poppins } from "./fonts";
+import { kanit } from "./fonts";
 import Header from "@/components/header/header";
 import Footer from "@/components/footer/footer";
 import FixedIcons from "@/components/FixedIcons/FixedIcons";
@@ -38,8 +38,8 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="tr" className={`${styles.root} ${jakarta.variable} ${kanit.variable} ${poppins.variable}`}>
-      <body className={inter.className}>
+    <html lang="tr" className={`${styles.root} ${kanit.variable}`}>
+      <body className={kanit.className}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

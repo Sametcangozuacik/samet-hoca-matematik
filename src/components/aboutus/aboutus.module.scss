@@ -1,10 +1,10 @@
-@use "sass:color";
+@use "../../app/_variables.scss" as vars;
 
-$primary: #0070f3;
-$text-dark: #1e293b;
-$text-muted: #475569;
-$bg-soft: #f8fafc;
-$border-color: #e2e8f0;
+$primary: vars.$link-color;
+$text-dark: vars.$ink-color;
+$text-muted: vars.$secondary-color;
+$bg-soft: #fdfaf6;
+$border-color: rgba(84, 84, 84, 0.14);
 $white: #ffffff;
 
 .aboutUs {
@@ -31,8 +31,9 @@ $white: #ffffff;
     display: inline-block;
     padding: 6px 16px;
     border-radius: 999px;
-    background-color: rgba($primary, 0.1);
-    color: $primary;
+    background-color: rgba(vars.$neon-color, 0.24);
+    border: 1px solid rgba(vars.$neon-color, 0.55);
+    color: $text-dark;
     font-size: 0.85rem;
     font-weight: 700;
     letter-spacing: 0.3px;
@@ -166,7 +167,7 @@ $white: #ffffff;
     &:hover {
         transform: translateY(-3px);
         border-color: rgba($primary, 0.45);
-        box-shadow: 0 10px 24px rgba(0, 112, 243, 0.08);
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
     }
 
     h3 {
@@ -291,8 +292,9 @@ $white: #ffffff;
 
 // 6. CTA Banner
 .ctaBanner {
-    background: linear-gradient(135deg, #0070f3 0%, #005bb5 100%);
-    color: $white;
+    background-color: rgba(vars.$neon-color, 0.14);
+    border: 1px solid rgba(vars.$neon-color, 0.55);
+    color: $text-dark;
     padding: 1.75rem 2rem;
     border-radius: 12px;
     display: flex;
@@ -306,13 +308,13 @@ $white: #ffffff;
         margin: 0 0 0.4rem 0;
         font-size: 1.25rem;
         font-weight: 700;
-        color: $white;
+        color: $text-dark;
     }
 
     p {
         margin: 0;
         font-size: 0.95rem;
-        color: rgba($white, 0.9);
+        color: $text-muted;
         line-height: 1.5;
     }
 }
@@ -320,8 +322,8 @@ $white: #ffffff;
 .ctaButton {
     flex-shrink: 0;
     padding: 0.85rem 1.4rem;
-    background-color: $white;
-    color: $primary;
+    background-color: vars.$neon-color;
+    color: $text-dark;
     font-size: 0.95rem;
     font-weight: 700;
     text-decoration: none;

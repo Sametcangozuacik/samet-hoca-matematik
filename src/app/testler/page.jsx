@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import DemoLesson from "@/components/demolesson/demolesson";
+import { ARTICLES } from "@/data/articles";
 import { TESTS } from "@/data/tests";
 import JsonLd from "@/components/jsonLd/jsonLd";
 import { SITE_URL, breadcrumbSchema, pageMetadata } from "@/data/site";
@@ -69,9 +70,11 @@ export default function Tests() {
       <nav className={styles.related} aria-label="Konu anlatımları">
         <h2>Konu Anlatımı</h2>
         <ul>
-          <li>
-            <Link href="/konu-anlatimi/ebob-ekok">EBOB – EKOK Nasıl Bulunur?</Link>
-          </li>
+          {ARTICLES.map(({ path, name }) => (
+            <li key={path}>
+              <Link href={path}>{name}</Link>
+            </li>
+          ))}
         </ul>
       </nav>
     </div>

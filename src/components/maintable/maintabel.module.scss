@@ -454,3 +454,46 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     box-sizing: border-box;
   }
 }
+
+// Phones: two short cards per row, so all programs fit on one screen
+@media (max-width: 600px) {
+  .abilitiesContainer {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .abilityCard {
+    padding: 14px;
+  }
+
+  .cardTop {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .iconWrapper {
+    width: 42px;
+    height: 42px;
+  }
+
+  .levelBadge {
+    padding: 3px 9px;
+  }
+
+  .abilityName {
+    flex-grow: 1;
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+
+  .abilityDesc,
+  .cardTags {
+    display: none;
+  }
+
+  .cardFooter {
+    padding-top: 10px;
+  }
+}

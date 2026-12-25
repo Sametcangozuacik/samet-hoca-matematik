@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import styles from "./footer.module.scss";
 import Image from "next/image";
 import Link from "next/link";
-import { jakarta } from "@/app/fonts";
+import { usePathname } from "next/navigation";
 
 // Görseller
 import logo from "../../../public/header/sametmathsicon.svg";
@@ -66,7 +66,12 @@ const FEATURE_TAGS = [
 
 const BUILD_YEAR = 2026;
 
+// These pages already end with the booking form, so the footer call to action is left out
+const PAGES_WITH_BOOKING = ["/", "/communication"];
+
 export default function Footer() {
+  const showCta = !PAGES_WITH_BOOKING.includes(usePathname());
+
   // Avoid a hydration error when the build year and the visit year differ:
   // the year is updated after the page loads.
   const [currentYear, setCurrentYear] = useState(BUILD_YEAR);
@@ -80,39 +85,41 @@ export default function Footer() {
   };
 
   return (
-    <footer className={`${styles.footerWrapper} ${jakarta.className}`}>
+    <footer className={`${styles.footerWrapper}`}>
       <div className={styles.footerContainer}>
         {/* Üst Hızlı İletişim / Çağrı Kartı */}
-        <div className={styles.ctaBanner}>
-          <div className={styles.ctaText}>
-            <div className={styles.ctaBadgeRow}>
-              <span className={styles.ctaBadge}>
-                <span className={styles.statusDot} aria-hidden="true" />
-                Ücretsiz Ön Görüşme & Seviye Analizi
-              </span>
+        {showCta && (
+          <div className={styles.ctaBanner}>
+            <div className={styles.ctaText}>
+              <div className={styles.ctaBadgeRow}>
+                <span className={styles.ctaBadge}>
+                  <span className={styles.statusDot} aria-hidden="true" />
+                  Ücretsiz Ön Görüşme & Seviye Analizi
+                </span>
+              </div>
+              <h2 className={styles.ctaTitle}>
+                Matematik hedeflerine birlikte ulaşalım.
+              </h2>
+              <p className={styles.ctaSubtitle}>
+                Öğrenciye özel ders planı ve program detayları için WhatsApp üzerinden hemen bilgi
+                alabilirsin.
+              </p>
             </div>
-            <h2 className={styles.ctaTitle}>
-              Matematik hedeflerine birlikte ulaşalım.
-            </h2>
-            <p className={styles.ctaSubtitle}>
-              Öğrenciye özel ders planı ve program detayları için WhatsApp üzerinden hemen bilgi
-              alabilirsin.
-            </p>
+            <div className={styles.ctaActions}>
+              <a
+                href="https://wa.me/905073195505"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.ctaPrimaryBtn}
+              >
+                WhatsApp ile Yaz
+              </a>
+              <Link href="/ours" className={styles.ctaSecondaryBtn}>
+                Bizi Tanıyın
+              </Link>
+            </div>
           </div>
-          <div className={styles.ctaActions}>
-            <a
-              href="https://wa.me/905073195505"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.ctaPrimaryBtn}
-            >
-              WhatsApp ile Yaz
-            </a>
-            <Link href="/ours" className={styles.ctaSecondaryBtn}>
-              Bizi Tanıyın
-            </Link>
-          </div>
-        </div>
+        )}
 
         {/* Ana Link Grid Alanı */}
         <div className={styles.footerGrid}>

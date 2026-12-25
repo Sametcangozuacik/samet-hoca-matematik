@@ -62,6 +62,7 @@ const TOPICS = {
         id="university-courses"
         title="Üniversite Matematik Dersleri"
         topics={UNIVERSITY_TOPICS}
+        open
       />
     </>
   ),

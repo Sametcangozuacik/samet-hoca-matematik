@@ -10,6 +10,7 @@ import location from "../../../public/CommunicationPage/location.icon.svg";
 import phoneicon from "../../../public/footer/phoneicon.svg";
 import instagramicon from "../../../public/footer/instagramicon.svg";
 import { trackLead } from "@/components/adsTracking/adsTracking";
+import TrialBooking from "@/components/trialBooking/trialBooking";
 import styles from "./CommunicationPage.module.scss";
 
 export default function CommunicationPage() {
@@ -157,6 +158,7 @@ export default function CommunicationPage() {
     "https://wa.me/905073195505?text=Merhaba%2C%20Lokasyon%20Matematik%20e%C4%9Fitim%20programlar%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.";
 
   return (
+    <>
     <section className={styles.contactPageSection}>
       <div className={styles.headerWrapper}>
         <span className={styles.badge}>Bize Ulaşın</span>
@@ -473,5 +475,7 @@ export default function CommunicationPage() {
         </div>
       </div>
     </section>
+    <TrialBooking />
+    </>
   );
 }

@@ -1,3 +1,4 @@
+import { ARTICLES } from "@/data/articles";
 import { PROGRAMS } from "@/data/programs";
 import { SITE_URL } from "@/data/site";
 
@@ -9,7 +10,7 @@ export default function sitemap() {
     "",
     ...Object.keys(PROGRAMS).map((slug) => `/${slug}`),
     "/testler",
-    "/konu-anlatimi/ebob-ekok",
+    ...ARTICLES.map(({ path }) => path),
     "/sss",
     "/ours",
     "/communication",

@@ -1,6 +1,6 @@
 // Sample PDF tests. Files are in public/tests, grouped by grade; cover images are in public/tests/covers.
 // "title" and "description" are for search engines; cards show level, name, questions and feature.
-// "program" is the program page that also lists the test.
+// "program" is the program page that also lists the test. "featured" ones are shown on the home page.
 export const TESTS = [
   {
     file: "/tests/grade-8/probability-50-questions.pdf",
@@ -13,6 +13,7 @@ export const TESTS = [
     questions: 50,
     feature: "Cevap anahtarlı",
     cover: "/tests/covers/probability-50-questions.webp",
+    featured: true,
     program: "ortaokul",
   },
   {
@@ -39,6 +40,7 @@ export const TESTS = [
     questions: 50,
     feature: "Tamamı çözümlü",
     cover: "/tests/covers/linear-functions-skill-based-50-questions.webp",
+    featured: true,
     program: "liseye-hazirlik",
   },
   {
@@ -52,6 +54,7 @@ export const TESTS = [
     questions: 70,
     feature: "Tamamı çözümlü",
     cover: "/tests/covers/special-triangles-70-questions-solved.webp",
+    featured: true,
     program: "universite-hazirlik",
   },
   {
@@ -65,6 +68,7 @@ export const TESTS = [
     questions: 60,
     feature: "Cevap anahtarlı",
     cover: "/tests/covers/logarithm-60-questions.webp",
+    featured: true,
     program: "universite-hazirlik",
   },
   {
