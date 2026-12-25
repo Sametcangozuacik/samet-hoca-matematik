@@ -7,7 +7,7 @@ import styles from "@/components/programPage/programPage.module.scss";
 const PATH = "/konu-anlatimi/ebob-ekok";
 const TITLE = "EBOB – EKOK Nasıl Bulunur? Konu Anlatımı ve Örnekler";
 const DESCRIPTION =
-  "EBOB ve EKOK nedir, nasıl bulunur, problemde hangisi kullanılır? Çözümlü örnekler ve ücretsiz PDF testle 8. sınıf EBOB-EKOK konu anlatımı.";
+  "EBOB ve EKOK nedir, nasıl bulunur, problemde hangisi kullanılır? Bölme tablosu, sık yapılan hatalar ve çözümlü örneklerle 8. sınıf EBOB-EKOK konu anlatımı.";
 
 export const metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH });
 
@@ -161,11 +161,8 @@ export default function EbobEkok() {
 
         <h2>Şimdi sıra sende</h2>
         <p>
-          Konuyu pekiştirmek için{" "}
-          <a href="/testler/8-sinif-ebob-ekok.pdf" download>
-            8. sınıf EBOB – EKOK testini PDF olarak indirebilirsin
-          </a>
-          . Diğer sınıfların testleri <Link href="/testler">ücretsiz testler</Link> sayfasında.
+          Yukarıdaki örnekleri çözüme bakmadan bir kez de kendin çöz. 8. sınıfın diğer konuları
+          için <Link href="/testler">ücretsiz testlerimizi</Link> indirebilirsin.
         </p>
         <div className={styles.actions}>
           <a

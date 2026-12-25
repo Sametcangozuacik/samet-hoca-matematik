@@ -7,9 +7,9 @@ import { SITE_URL, breadcrumbSchema, pageMetadata } from "@/data/site";
 import styles from "@/components/programPage/programPage.module.scss";
 
 export const metadata = pageMetadata({
-  title: "Ücretsiz Matematik Testleri PDF | 5, 6, 8, 10. Sınıf ve TYT",
+  title: "Ücretsiz Matematik Testleri PDF | LGS, 9. Sınıf, TYT, AYT",
   description:
-    "Örüntüler, bölünebilme, EBOB-EKOK, sayma, faktöriyel ve TYT hareket problemleri testlerini ücretsiz PDF olarak indirin.",
+    "LGS olasılık, 9. sınıf doğrusal fonksiyonlar, TYT özel üçgenler, AYT logaritma ve limit: 8 test, 880 soru. Ücretsiz PDF indirin.",
   path: "/testler",
 });
 
@@ -40,10 +40,11 @@ export default function Tests() {
       />
       <JsonLd data={breadcrumbSchema({ name: "Ücretsiz Testler", path: "/testler" })} />
       <header className={styles.header}>
-        <span className={styles.level}>5. Sınıftan TYT’ye</span>
+        <span className={styles.level}>LGS · 9. Sınıf · TYT · AYT</span>
         <h1>Ücretsiz Matematik Testleri</h1>
         <p>
           Lokasyon Matematik’in hazırladığı testleri PDF olarak indirip çözebilirsin.
+          Cevaplar her testin içinde.
           Takıldığın soruları WhatsApp’tan sorabilirsin.
         </p>
         <div className={styles.actions}>
