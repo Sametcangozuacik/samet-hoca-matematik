@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
   path: "/sss",
 });
 
-// Ana sayfadaki Samet Hoca tanıtımıyla çeliştiği için netleşene kadar burada gösterilmiyor
+// Hidden here until clarified, because they contradict the tutor intro on the home page
 const EXCLUDED = ["egitmen-degisikligi", "egitmen-secimi"];
 
 export default function Faq() {

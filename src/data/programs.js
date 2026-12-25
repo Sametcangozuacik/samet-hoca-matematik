@@ -1,4 +1,4 @@
-// Eğitim programı sayfalarının (/ilkokul, /ortaokul ...) içerikleri
+// Content of the program pages (/ilkokul, /ortaokul ...)
 export const PROGRAMS = {
   ilkokul: {
     title: "İlkokul Matematik",
@@ -132,7 +132,7 @@ export const PROGRAMS = {
   },
 };
 
-// Bütün program sayfalarında gösterilen ortak sorular
+// Common questions shown on every program page
 export const COMMON_FAQ = [
   {
     question: "Dersler Ankara’da yüz yüze mi, online mı?",
@@ -151,7 +151,7 @@ export const COMMON_FAQ = [
   },
 ];
 
-// Sınıf konuları 2026-2027 eğitim yılı programına göredir
+// Grade topics follow the 2026-2027 curriculum
 export const GRADE_5_TOPICS = [
   "Doğal Sayılar ve Dört İşlem",
   "Kesirler",

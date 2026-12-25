@@ -156,7 +156,7 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     }
 }
 
-// Telefon ve tablet: içeriğin üstüne binmeyen alt çubuk
+// Phone and tablet: bottom bar that does not cover the content
 @media (max-width: 860px) {
     .fixedIcons {
         left: 0;

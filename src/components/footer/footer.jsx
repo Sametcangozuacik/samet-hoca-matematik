@@ -34,7 +34,7 @@ const EDUCATION_LINKS = [
 
 const ABOUT_LINKS = [
   { href: "/ours", label: "Biz Kimiz?", icon: question },
-  { href: "/testler", label: "Ücretsiz Testler", icon: bookopen },
+  { href: "/testler", label: "Örnek Testler", icon: bookopen },
   { href: "/sss", label: "Sıkça Sorulan Sorular", icon: question },
   { href: "/lighting", label: "Aydınlatma Metni", icon: lamp },
   { href: "/kvkk", label: "KVKK Politikaları", icon: policy },
@@ -67,8 +67,8 @@ const FEATURE_TAGS = [
 const BUILD_YEAR = 2026;
 
 export default function Footer() {
-  // Derleme yılı ile ziyaret yılı farklıysa hydration hatası oluşmaması için
-  // yıl, sayfa yüklendikten sonra güncellenir.
+  // Avoid a hydration error when the build year and the visit year differ:
+  // the year is updated after the page loads.
   const [currentYear, setCurrentYear] = useState(BUILD_YEAR);
 
   useEffect(() => {

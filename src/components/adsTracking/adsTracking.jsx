@@ -5,7 +5,7 @@ import Link from "next/link";
 import Script from "next/script";
 import styles from "./adsTracking.module.scss";
 
-// Google etiketi kimliği (G-... veya AW-...). Tanımlı değilse hiçbir şey yüklenmez.
+// Google tag ID (G-... or AW-...). Nothing is loaded when it is not set.
 const TAG_ID = process.env.NEXT_PUBLIC_GOOGLE_TAG_ID;
 const STORAGE_KEY = "lokasyonCookieConsent";
 
@@ -23,12 +23,12 @@ function Tracking() {
     try {
       saved = localStorage.getItem(STORAGE_KEY);
     } catch {
-      // Depolama kapalıysa tercih her ziyarette sorulur
+      // If storage is blocked, the choice is asked on every visit
     }
     setConsent(saved || "unknown");
   }, []);
 
-  // WhatsApp ve telefon tıklamalarını dönüşüm olarak bildir
+  // Report WhatsApp and phone clicks as conversions
   useEffect(() => {
     if (consent !== "granted") return;
     const handleClick = (event) => {

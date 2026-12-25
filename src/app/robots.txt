@@ -1,10 +1,10 @@
 # Lokasyon Matematik - https://lokasyonmatematik.com
-# Bütün arama motorları siteyi tarayabilir.
+# All search engines may crawl the site.
 
 User-agent: *
 Allow: /
 
-# Testlerin eski kopyaları. Güncel adresleri: /testler
+# Old copies of the tests. Current ones are listed on /testler
 Disallow: /demolesson/
 
 Sitemap: https://lokasyonmatematik.com/sitemap.xml

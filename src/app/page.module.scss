@@ -89,7 +89,7 @@ $muted: #64748b;
 }
 
 // Ana Sayfa Açılışı
-// İçerik açılış ekranının arkasında baştan görünürdür; yalnızca hafifçe yukarı kayar.
+// The content is visible behind the splash screen from the start; it only slides up slightly.
 .main {
   transform: translateY(20px);
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;

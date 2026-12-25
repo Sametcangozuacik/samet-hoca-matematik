@@ -478,7 +478,7 @@ $white: #ffffff;
 
     .accordionInner {
         overflow: hidden;
-        // Kapalı cevaplardaki bağlantılara klavye ile odaklanılmasın
+        // Keep keyboard focus away from links in collapsed answers
         visibility: hidden;
         transition: visibility 0.32s ease;
     }
@@ -677,7 +677,7 @@ $white: #ffffff;
             padding: 6px 12px;
         }
 
-        // Kategoriler tek satırda yana kaydırılır
+        // Categories scroll sideways in a single row
         .toolbar {
             display: block;
             min-width: 0;

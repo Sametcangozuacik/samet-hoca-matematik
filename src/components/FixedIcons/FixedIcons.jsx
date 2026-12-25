@@ -19,7 +19,7 @@ const LINKS = [
   },
 ];
 
-// Telefon ve tablette her sayfada alt çubuk, geniş ekranda yalnızca ana sayfada yüzen ikonlar
+// Bottom bar on every page for phone and tablet; floating icons only on the home page for wide screens
 export default function FixedIcons() {
   const isHome = usePathname() === '/';
 

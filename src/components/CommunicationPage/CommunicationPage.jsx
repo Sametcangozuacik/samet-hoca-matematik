@@ -28,7 +28,7 @@ export default function CommunicationPage() {
   const [copied, setCopied] = useState(false);
 
   function formatPhoneNumber(value) {
-    // +90 / 0090 / 90 ülke kodunu temizle (yapıştırma ve otomatik doldurma)
+    // Strip the +90 / 0090 / 90 country code (paste and autofill)
     let digits = value.replace(/\D/g, "").replace(/^0*90/, "");
     if (digits.length > 0 && digits[0] !== "0") {
       digits = "0" + digits;

@@ -147,7 +147,7 @@ function HighlightText({ text, highlight }) {
         return <>{text}</>;
     }
 
-    // Regex "i" bayrağı İ/i ve I/ı eşleşmesini bilmediği için Türkçe küçük harfle aranır
+    // The regex "i" flag cannot match İ/i and I/ı, so search on Turkish lower case
     const lowerText = text.toLocaleLowerCase("tr-TR");
     const parts = [];
     let cursor = 0;

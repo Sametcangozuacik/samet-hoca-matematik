@@ -24,7 +24,7 @@ const articleSchema = {
   publisher: { "@id": `${SITE_URL}/#organization` },
 };
 
-// [24, 36, bölen, ortak mı?]
+// [24, 36, divisor, is it common?]
 const STEPS = [
   [24, 36, 2, true],
   [12, 18, 2, true],
@@ -39,7 +39,7 @@ export default function EbobEkok() {
       <JsonLd data={articleSchema} />
       <JsonLd
         data={breadcrumbSchema(
-          { name: "Ücretsiz Testler", path: "/testler" },
+          { name: "Örnek Testler", path: "/testler" },
           { name: "EBOB – EKOK", path: PATH }
         )}
       />
@@ -162,7 +162,7 @@ export default function EbobEkok() {
         <h2>Şimdi sıra sende</h2>
         <p>
           Yukarıdaki örnekleri çözüme bakmadan bir kez de kendin çöz. 8. sınıfın diğer konuları
-          için <Link href="/testler">ücretsiz testlerimizi</Link> indirebilirsin.
+          için <Link href="/testler">örnek testlerimizi</Link> indirebilirsin.
         </p>
         <div className={styles.actions}>
           <a

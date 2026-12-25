@@ -8,7 +8,7 @@ const OG_IMAGE = {
   alt: "Lokasyon Matematik – Ankara'da birebir matematik özel ders",
 };
 
-// Her sayfanın arama sonucu ve paylaşım bilgilerini tek yerden üretir
+// Builds the search and social sharing metadata of every page in one place
 export function pageMetadata({ title, description, path }) {
   return {
     title,
@@ -32,7 +32,7 @@ export function pageMetadata({ title, description, path }) {
   };
 }
 
-// Google'a sayfanın site içindeki yerini bildirir
+// Tells Google where the page sits within the site
 export function breadcrumbSchema(...items) {
   return {
     "@context": "https://schema.org",

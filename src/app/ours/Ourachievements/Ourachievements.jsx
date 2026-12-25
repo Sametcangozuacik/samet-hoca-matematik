@@ -178,7 +178,7 @@ export default function OurAchievements({ whatsappPhone = "905073195505" }) {
             .filter((block) => block.students.length > 0);
     }, [selectedCategory, selectedYear]);
 
-    // Filtre yokken önce son iki yıl gösterilir, sayfa çok uzamaz
+    // Without a filter only the last two years show first, to keep the page short
     const isFiltering = selectedCategory !== "all" || selectedYear !== "all";
     const visibleBlocks =
         isFiltering || showAllYears ? filteredBlocks : filteredBlocks.slice(0, INITIAL_YEARS);

@@ -7,9 +7,9 @@ import { SITE_URL, breadcrumbSchema, pageMetadata } from "@/data/site";
 import styles from "@/components/programPage/programPage.module.scss";
 
 export const metadata = pageMetadata({
-  title: "Ücretsiz Matematik Testleri PDF | LGS, 9. Sınıf, TYT, AYT",
+  title: "Örnek Matematik Testleri PDF | LGS, 9. Sınıf, TYT, AYT",
   description:
-    "LGS olasılık, 9. sınıf doğrusal fonksiyonlar, TYT özel üçgenler, AYT logaritma ve limit: 8 test, 880 soru. Ücretsiz PDF indirin.",
+    "LGS olasılık, 9. sınıf doğrusal fonksiyonlar, TYT özel üçgenler, AYT logaritma ve limit: 8 test, 880 soru. Örnek testleri PDF olarak indirin.",
   path: "/testler",
 });
 
@@ -31,6 +31,8 @@ const schema = {
   })),
 };
 
+const totalQuestions = TESTS.reduce((sum, test) => sum + test.questions, 0);
+
 export default function Tests() {
   return (
     <div className={styles.page}>
@@ -38,14 +40,13 @@ export default function Tests() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-      <JsonLd data={breadcrumbSchema({ name: "Ücretsiz Testler", path: "/testler" })} />
+      <JsonLd data={breadcrumbSchema({ name: "Örnek Testler", path: "/testler" })} />
       <header className={styles.header}>
         <span className={styles.level}>LGS · 9. Sınıf · TYT · AYT</span>
-        <h1>Ücretsiz Matematik Testleri</h1>
+        <h1>Örnek Matematik Testleri</h1>
         <p>
-          Lokasyon Matematik’in hazırladığı testleri PDF olarak indirip çözebilirsin.
-          Cevaplar her testin içinde.
-          Takıldığın soruları WhatsApp’tan sorabilirsin.
+          {TESTS.length} test, {totalQuestions} soru. İndir, çöz; cevaplar her testin içinde.
+          Takıldığın soruyu WhatsApp’tan sor.
         </p>
         <div className={styles.actions}>
           <a

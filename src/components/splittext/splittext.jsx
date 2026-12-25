@@ -20,8 +20,8 @@ export default function SplitText({
 }) {
   const containerRef = useRef(null);
 
-  // from/to her render'da yeni nesne olarak gelir; effect'e bağımlılık yapılırsa
-  // animasyon üst bileşen her güncellendiğinde baştan başlar.
+  // from/to arrive as new objects on every render; as effect dependencies
+  // they would restart the animation on every parent update.
   const optionsRef = useRef(null);
   useEffect(() => {
     optionsRef.current = { delay, duration, ease, from, to, onLetterAnimationComplete };
@@ -45,7 +45,7 @@ export default function SplitText({
           ...options.to,
           duration: options.duration,
           ease: options.ease,
-          stagger: options.delay / 1000, // ms -> sn
+          stagger: options.delay / 1000, // ms -> s
           onComplete: () => optionsRef.current.onLetterAnimationComplete?.(),
         });
       },
@@ -60,7 +60,7 @@ export default function SplitText({
     };
   }, [text, splitType, threshold, rootMargin]);
 
-  // metni harf veya kelime bazlı böl (kelimeler satır sonunda bölünmez)
+  // Split the text by character or word (words never break across lines)
   const splitText = () =>
     text.split(" ").map((word, wordIndex) => (
       <React.Fragment key={wordIndex}>

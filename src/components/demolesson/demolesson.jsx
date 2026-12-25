@@ -1,50 +1,54 @@
 import React from "react";
+import Image from "next/image";
 import { TESTS } from "@/data/tests";
 import styles from "./demolesson.module.scss";
 
-function TestList({ tests }) {
+function TestCards({ tests, heading: Heading }) {
   return (
     <ul className={styles.demoLesson__list}>
-      {tests.map(({ file, title, description, pages }) => (
-        <li key={file} className={styles.demoLesson__item}>
-          <h3>{title}</h3>
-          <p>
-            {description} ({pages}&nbsp;sayfa)
-          </p>
-          <a
-            className={styles.demoLesson__button}
-            href={file}
-            download
-            aria-label={`${title} PDF indir`}
-          >
-            PDF İndir
-          </a>
+      {tests.map(({ file, title, level, name, questions, feature, cover }) => (
+        <li key={file} className={styles.demoLesson__card}>
+          <div className={styles.demoLesson__cover}>
+            <Image src={cover} alt={`${name} testinin kapağı`} width={360} height={510} unoptimized />
+          </div>
+          <div className={styles.demoLesson__body}>
+            <span className={styles.demoLesson__level}>{level}</span>
+            <Heading className={styles.demoLesson__name}>{name}</Heading>
+            <p>
+              {questions}&nbsp;soru · {feature}
+            </p>
+            <a
+              className={styles.demoLesson__button}
+              href={file}
+              download={`${name} ${questions} Soru.pdf`}
+              aria-label={`${title} PDF indir`}
+            >
+              PDF İndir
+            </a>
+          </div>
         </li>
       ))}
     </ul>
   );
 }
 
-// program verilirse yalnızca o programa ait testler, verilmezse hepsi sınıflara göre listelenir
+// With a program, only its tests are listed; without one, all tests are listed
 export default function DemoLesson({ program }) {
-  if (program) {
-    const tests = TESTS.filter((test) => test.program === program);
-    if (tests.length === 0) return null;
-
+  if (!program) {
     return (
       <section className={styles.demoLesson}>
-        <h2 className={styles.demoLesson__heading}>Ücretsiz Testler</h2>
-        <TestList tests={tests} />
+        <TestCards tests={TESTS} heading="h2" />
       </section>
     );
   }
 
-  const groups = [...new Set(TESTS.map((test) => test.group))];
+  const tests = TESTS.filter((test) => test.program === program);
+  if (tests.length === 0) return null;
 
-  return groups.map((group) => (
-    <section key={group} className={styles.demoLesson}>
-      <h2 className={styles.demoLesson__heading}>{group}</h2>
-      <TestList tests={TESTS.filter((test) => test.group === group)} />
+  return (
+    <section className={styles.demoLesson}>
+      <h2 className={styles.demoLesson__heading}>Örnek Testler</h2>
+      <TestCards tests={tests} heading="h3" />
     </section>
-  ));
+  );
 }

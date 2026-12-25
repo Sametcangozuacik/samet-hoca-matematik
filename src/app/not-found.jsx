@@ -20,7 +20,7 @@ export default function NotFound() {
             Ana Sayfaya Dön
           </Link>
           <Link href="/testler" className={styles.secondary}>
-            Ücretsiz Testler
+            Örnek Testler
           </Link>
         </div>
       </div>

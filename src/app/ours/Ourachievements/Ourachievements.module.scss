@@ -468,7 +468,7 @@ $shadow-large: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 @media (max-width: 600px) {
-  // Gri kutu içinde kutu yerine kenardan kenara içerik
+  // Edge-to-edge content instead of a box inside a grey box
   .achievementsSection {
     margin: 0;
     padding: 0.5rem 0;

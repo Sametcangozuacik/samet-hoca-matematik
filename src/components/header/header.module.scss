@@ -110,7 +110,7 @@
 
   @media (max-width: 860px) {
     width: 165px;
-    // Mobil logo dosyası kare; üst ve alt boşluğu kırpılır
+    // The mobile logo file is square; crop its top and bottom padding
     aspect-ratio: 165 / 60;
     object-fit: cover;
     object-position: 50% 43%;
@@ -368,7 +368,7 @@
   }
 }
 
-// Parmakla rahat basılabilen menü düğmesi
+// Menu button large enough to tap comfortably
 @media (max-width: 860px) {
   .hamburger {
     min-width: 44px;

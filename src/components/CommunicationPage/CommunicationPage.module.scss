@@ -730,7 +730,7 @@ $text-secondary: #64748b;
 }
 
 @media (max-width: 480px) {
-  // E-posta adresi üç satıra bölünmesin, düğmeler alta insin
+  // Keep the e-mail address from breaking into three lines; buttons wrap below
   .contactPageSection .contactCard .emailCard,
   .contactPageSection .contactCard .instagramCard {
     flex-direction: column;
@@ -753,7 +753,7 @@ $text-secondary: #64748b;
   }
 }
 
-// 16px altındaki kutulara dokununca iPhone sayfayı yakınlaştırır
+// iPhone zooms the page when an input under 16px is tapped
 @media (max-width: 860px) {
   .contactPageSection .contactCard .contactPageForm .contactPageFormInput {
     font-size: 16px;

@@ -19,7 +19,7 @@ import {
 } from "@/data/programs";
 import { pageMetadata } from "@/data/site";
 
-// Yalnızca PROGRAMS içindeki adresler açılır, diğerleri 404 döner
+// Only the slugs in PROGRAMS are served, anything else returns 404
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -59,7 +59,7 @@ const TOPICS = {
       <CoreCompetencyPage />
       <TopicList title="AYT Matematik Konuları" topics={AYT_TOPICS} />
       <TopicList
-        id="universite-dersleri"
+        id="university-courses"
         title="Üniversite Matematik Dersleri"
         topics={UNIVERSITY_TOPICS}
       />

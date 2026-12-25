@@ -555,14 +555,14 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
 
-// Alt iletişim çubuğu son satırları kapatmasın
+// Keep the bottom contact bar from covering the last lines
 @media (max-width: 860px) {
   .footerWrapper {
     padding-bottom: 64px;
   }
 }
 
-// Telefonda iki sütun: sayfa kısalır, linkler sola hizalı okunur
+// Two columns on phones: shorter page, left-aligned links
 @media (max-width: 540px) {
   .footerGrid {
     grid-template-columns: 1fr 1fr;

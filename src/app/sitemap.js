@@ -1,7 +1,7 @@
 import { PROGRAMS } from "@/data/programs";
 import { SITE_URL } from "@/data/site";
 
-// Sayfa içeriği gerçekten değiştiğinde bu tarihi güncelleyin
+// Update this date when page content really changes
 const LAST_MODIFIED = "2026-12-25";
 
 export default function sitemap() {

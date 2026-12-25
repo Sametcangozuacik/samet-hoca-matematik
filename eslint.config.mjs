@@ -4,8 +4,8 @@ const eslintConfig = [
   ...nextVitals,
   {
     rules: {
-      // URL, pencere boyutu ve tarih yalnızca tarayıcıda bilindiği için
-      // bu değerler sayfa yüklendikten sonra effect içinde okunuyor.
+      // The URL, window size and date are only known in the browser,
+      // so these values are read inside an effect after the page loads.
       "react-hooks/set-state-in-effect": "off",
     },
   },
